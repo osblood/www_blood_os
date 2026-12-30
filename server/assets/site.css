@@ -73,6 +73,10 @@ code, pre { font-family: var(--mono); font-size: .9em; }
 .prose h2 { color: var(--ink); font-size: 1.65rem; margin-top: 2.8rem; }
 .prose strong { color: var(--ink); font-weight: 600; }
 .prose ul, .prose ol { padding-left: 1.2rem; } .prose li + li { margin-top: .6rem; } .prose li::marker { color: var(--ember); }
+/* A table of a post: numbers to the right; on a phone it moves sideways by itself. */
+.prose > table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.prose > table :is(th, td) { padding: .5rem 0 .5rem 1.4rem; text-align: right; white-space: nowrap; } .prose > table :is(th, td):first-child { padding-left: 0; text-align: left; }
+.prose > table th { color: var(--ink); font-weight: 600; } .prose > table tbody tr > * { border-top: 1px solid var(--line); }
 .prose :not(pre) > code { background: #1d1917; padding: .1em .35em; border-radius: 4px; }
 
 .shots { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem; align-items: start; }

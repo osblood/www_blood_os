@@ -23,7 +23,7 @@ priv fn all_after(text: str, before: str) -> Vec<str> {
 test "every page is there, and every link and file in it" {
     provide { Pack } {
         let s = build()
-        for path in ["/", "/programs/", "/results/", "/start/", "/community/", "/about/", "/blog/", "/blog/day-one/", "/blog/router/", "/blog/sixteen-minutes/"] {
+        for path in ["/", "/programs/", "/results/", "/start/", "/community/", "/about/", "/blog/", "/blog/day-one/", "/blog/router/", "/blog/sixteen-minutes/", "/blog/speed-busy-machine/"] {
             let r = answer(s, ask(path, []))
             assert r.status == 200
             assert head(r, "content-type") == "text/html; charset=utf-8"

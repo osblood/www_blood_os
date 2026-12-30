@@ -64,7 +64,8 @@ pub fn results() -> Vec<u8> {
         v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
             txt(mut v, "h2", "", "How to read these numbers")
             v.div(class: "prose") { v =>
-                txt(mut v, "p", "", "This compares our own programs. It does not say which language is faster. Our Rust programs are built to be small (opt-level \"z\"). Built for speed they would use less processor time, and we have not measured how much.")
+                txt(mut v, "p", "", "This compares our own programs. It does not say which language is faster. Our Rust programs are built to be small (opt-level \"z\"). Built for speed, hero_reflex in Rust needed about half the processor time for much of its work.")
+                to(mut v, "/blog/speed-busy-machine/", "", "What happened when we built it for speed")
                 txt(mut v, "p", "", "When we ported a service we also knew it better than the first time. A part of the gain is that.")
                 txt(mut v, "p", "", "The machine was busy, so requests per second swing from run to run. Processor time per request swings least. The charts show the median; the reports also have the lowest and the highest.")
                 txt(mut v, "p", "", "The programs that measure are in the same repos. If you get other numbers, we would love to see them.")
