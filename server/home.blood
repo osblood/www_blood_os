@@ -55,7 +55,7 @@ priv fn heart(mut v: web.View<()>) {
             v.attr("data-bw-panel-id", p.name)
             txt(mut v, "h3", "", p.name)
             v.div { v => txt(mut v, "p", "", p.what); txt(mut v, "p", "state", p.state) }
-            code_link(mut v, p, "See the code")
+            to(mut v, "/programs/${p.name}/", "", "Look inside")
         }
     }
 }
@@ -68,7 +68,7 @@ pub fn spots_css() -> str {
     out
 }
 
-pub fn home(all: Vec<Post>) -> Vec<u8> {
+pub fn home(all: Vec<Post>, ideas: Vec<Article>) -> Vec<u8> {
     page("Blood OS: we saw Blood, and fell in love on day one", "Hero OS, ported to the language Blood by the OurWorld open-source team. What runs, what we measured, and how to join.", "/") { v =>
         v.section(class: "band hero") { v => v.div(class: "inner") { v =>
             v.div(class: "stack") { v =>
@@ -78,7 +78,7 @@ pub fn home(all: Vec<Post>) -> Vec<u8> {
                     to(mut v, BLOOD, "", "Blood")
                     v.text(", and began to port parts of it. Here is all of it: the code, the results, and what does not work yet.")
                 }
-                v.div(class: "acts") { v => to(mut v, "/start/", "btn main", "Try it"); to(mut v, "/community/", "btn", "Join us") }
+                v.div(class: "acts") { v => to(mut v, "/start/", "btn main", "Try it"); to(mut v, "/programs/", "btn", "See the programs"); to(mut v, "/why/", "btn", "Why we built this") }
             }
             heart(mut v)
         } }
@@ -98,10 +98,23 @@ pub fn home(all: Vec<Post>) -> Vec<u8> {
                 txt(mut v, "p", "lead", "These are pictures of the programs themselves. They are drawn on the graphics card by Blood.")
             }
             v.div(class: "shots") { v =>
-                picture(mut v, Picture { file: "office-sheet.webp", w: "1280", h: "820", alt: "Blood Office with a household budget in a sheet and a chart beside it", line: "hoffice with an Excel file: formulas, colours and a chart." })
-                picture(mut v, Picture { file: "office-slides.webp", w: "1280", h: "820", alt: "Blood Office with a presentation of six slides", line: "The same program with slides." })
-                picture(mut v, Picture { file: "navigator.webp", w: "1280", h: "820", alt: "The start page of the Navigator, dark with red buttons", line: "hnav, the Navigator, made with PoraUI." })
+                picture(mut v, Picture { file: "board-full.webp", alt: "A whiteboard with notes, a flow chart, a mind map, a kanban board and a calendar", line: "hboard: a wall for your ideas." })
+                picture(mut v, Picture { file: "biz-map.webp", alt: "A company in the middle with 22 links around it", line: "hbiz: how everything in a company hangs together." })
+                picture(mut v, Picture { file: "office-sheet.webp", alt: "Blood Office with a household budget in a sheet and a chart beside it", line: "hoffice: a real Excel file." })
             }
+            v.div(class: "acts below") { v => to(mut v, "/programs/", "btn", "All seventeen programs")
+            }
+        } }
+
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head stack") { v =>
+                txt(mut v, "h2", "", "And under the hood")
+                txt(mut v, "p", "lead", "A network without a middle, flows that are compiled, agents that ask first. Each idea has a page.")
+            }
+            v.ul(class: "cards ideas") { v =>
+                for a in chosen(ideas, ["network", "router", "reflex"]) { v.li { v => v.link("/tech/${a.slug}/") { v => txt(mut v, "h3", "", a.title); txt(mut v, "p", "", a.line) } } }
+            }
+            v.div(class: "acts below") { v => to(mut v, "/tech/", "btn", "How it all works") }
         } }
 
         v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>

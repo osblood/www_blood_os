@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""The drawings of the pages under /tech/, all in one style. Writes server/assets/draw-<name>.svg."""
+import pathlib
+OUT = pathlib.Path(__file__).resolve().parent.parent / "server/assets"
+RED, INK, DIM, LINE, BOX, EDGE = "#ff4258", "#f4f1ee", "#c9c3bc", "#4a4440", "#161413", "#3a3431"
+
+
+def esc(s): return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+class Drawing:
+    def __init__(self, name, width, height, says):
+        self.name, self.out = name, [
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" font-family="ui-monospace, Menlo, Consolas, \'DejaVu Sans Mono\', monospace" role="img" aria-label="{esc(says)}">',
+            f'<defs><marker id="r" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="{RED}"/></marker><marker id="d" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="{DIM}"/></marker></defs>',
+            f'<rect width="{width}" height="{height}" fill="#0a0a0a"/>']
+
+    def text(self, x, y, s, size=14, fill=DIM, bold=False, middle=False):
+        self.out.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}"{" font-weight=\"600\"" if bold else ""}{" text-anchor=\"middle\"" if middle else ""}>{esc(s)}</text>')
+
+    def head(self, x, y, s):
+        self.out.append(f'<rect x="{x}" y="{y}" width="{len(s) * 8.6 + 16:.0f}" height="24" fill="{RED}"/>')
+        self.text(x + 8, y + 17, s, 14, "#0a0a0a", True)
+
+    def box(self, x, y, w, h, title, lines=(), red=False):
+        self.out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{BOX}" stroke="{RED if red else EDGE}" stroke-width="{2 if red else 1.5}"/>')
+        self.text(x + 14, y + 26, title, 15, INK, True)
+        for i, l in enumerate(lines): self.text(x + 14, y + 49 + i * 20, l, 13)
+
+    def line(self, *points, red=True, dash=False, start=False):
+        color, m = (RED, "r") if red else (DIM, "d")
+        self.out.append(f'<polyline points="{" ".join(f"{x},{y}" for x, y in points)}" fill="none" stroke="{color}" stroke-width="2"{" stroke-dasharray=\"5 5\"" if dash else ""} marker-end="url(#{m})"{f" marker-start=\"url(#{m}s)\"" if start else ""}/>')
+
+    def save(self): (OUT / f"draw-{self.name}.svg").write_text("\n".join(self.out + ["</svg>", ""]))
+
+
+d = Drawing("map", 960, 470, "The parts of Blood OS and how they stand on each other")
+d.head(20, 20, "YOU"); d.box(20, 54, 210, 76, "Windows", ["PoraUI, on the GPU"]); d.box(250, 54, 210, 76, "Agents", ["behind a gate"]); d.box(480, 54, 210, 76, "The web", ["through the proxy"]); d.box(710, 54, 230, 76, "Another Hero", ["over the mesh"])
+d.box(20, 180, 920, 80, "The router", ["who calls, what they may do, where it goes, and in which form"], True)
+for x in (125, 355, 585, 825): d.line((x, 130), (x, 178))
+d.head(20, 290, "SERVICES, ONE FILE EACH")
+for i, (a, b) in enumerate([("Reflex", "checked flows"), ("Whiteboard", "boards"), ("Planner", "projects"), ("Business", "13 domains"), ("Office", "documents"), ("Foundry", "history")]): d.box(20 + i * 155, 324, 145, 70, a, [b], a == "Reflex")
+d.line((480, 260), (480, 322)); d.text(20, 436, "Every service has a schema. The types, the client, the tools for agents and the"); d.text(20, 456, "documentation are made from it."); d.save()
+
+d = Drawing("network", 960, 460, "Two Heroes connect to each other over the mesh")
+d.head(20, 20, "HERO OF ANN"); d.head(690, 20, "HERO OF BOB")
+d.box(20, 58, 250, 92, "hchat", ["opens a socket on its own", "machine, as always"]); d.box(20, 210, 250, 130, "Router", ["key: her identity", "a Mycelium node inside", "encrypts end to end"], True)
+d.box(690, 210, 250, 130, "Router", ["key: his identity", "checks the grant of her key", "then passes the call on"], True); d.box(690, 58, 250, 92, "hcommunicator", ["answers, as to any", "caller it knows"])
+d.line((145, 150), (145, 208)); d.line((815, 210), (815, 152))
+d.line((270, 250), (688, 250)); d.text(480, 238, "direct link, when there is one", 13, INK, False, True)
+for x, y in ((400, 330), (480, 380), (560, 330)): d.out.append(f'<circle cx="{x}" cy="{y}" r="17" fill="{BOX}" stroke="{DIM}" stroke-width="1.5"/>')
+d.line((270, 310), (381, 328), red=False, dash=True); d.line((414, 340), (464, 371), red=False, dash=True); d.line((496, 371), (546, 340), red=False, dash=True); d.line((579, 328), (688, 310), red=False, dash=True)
+d.text(480, 424, "else through other nodes, which see only sealed packets", 13, DIM, False, True); d.save()
+
+d = Drawing("reflex", 960, 400, "From a sentence to a run: a model writes, a compiler checks, a machine runs")
+for i, (t, l, red) in enumerate([("You ask", ["in plain words", "or write a flow", "yourself"], False), ("A model writes", ["one short flow,", "only calls to", "services"], False), ("Compiler checks", ["names, types,", "missing values,", "rights"], True), ("Reflex runs it", ["in parallel, with", "retries, every step", "in the log"], True)]):
+    d.box(20 + i * 238, 60, 206, 124, t, l, red)
+    if i: d.line((20 + i * 238 - 32, 122), (20 + i * 238 - 2, 122))
+d.head(20, 20, "THE FIRST TIME")
+d.line((599, 184), (599, 226), (361, 226), (361, 186), red=False); d.text(480, 246, "wrong? line, reason and fix go back", 13, DIM, False, True)
+d.head(20, 280, "THE NEXT TIME"); d.box(20, 318, 206, 56, "You ask again"); d.box(258, 318, 444, 56, "The stored flow, with today's values"); d.box(734, 318, 206, 56, "Reflex runs it", (), True); d.line((226, 346), (256, 346)); d.line((702, 346), (732, 346)); d.save()
+
+d = Drawing("schema", 960, 380, "One schema becomes types, client, tools, documentation and storage")
+d.box(20, 110, 230, 150, "The schema", ["what there is", "what can be called", "who may call it", "what is stored"], True); d.box(320, 150, 170, 70, "hoschema", ["makes the rest"]); d.line((250, 185), (318, 185))
+for i, (a, b) in enumerate([("Types and ids", "the same in Rust and Blood"), ("Client", "for windows and services"), ("Rows in SQLite", "get, set, find, export"), ("Tools for agents", "MCP, by the router"), ("Documentation", "OpenRPC, and pages")]):
+    d.box(570, 16 + i * 71, 370, 60, a, [b]); d.line((490, 185), (530, 185), (530, 46 + i * 71), (568, 46 + i * 71), red=False)
+d.head(20, 300, "YOU WRITE"); d.text(20, 350, "what the methods do, and nothing else", 14, INK); d.save()
+
+d = Drawing("gate", 960, 440, "The questions of the gate, in order")
+d.head(20, 16, "THE MODEL ASKS FOR A CALL")
+for i, (q, a, c) in enumerate([("Is the employee at work, and inside the limits?", "no: refused", RED), ("Is it a method that no agent ever gets?", "yes: refused", RED), ("Does a right name this method, and does it fit?", "no: refused", RED), ("Did it read something from outside?", "yes: a person decides", "#f0b54a"), ("Is it trusted to do this alone?", "no: a person decides", "#f0b54a")]):
+    y = 56 + i * 64; d.box(20, y, 520, 44, q); d.line((280, y + 44), (280, y + 62)); d.line((540, y + 22), (618, y + 22), red=False); d.out.append(f'<rect x="620" y="{y}" width="320" height="44" rx="6" fill="{BOX}" stroke="{c}" stroke-width="1.5"/>'); d.text(634, y + 27, a, 14, c)
+d.box(20, 376, 520, 48, "Written in the log, called, and the answer written too", (), True); d.save()
+
+d = Drawing("room", 960, 330, "What a command can reach in the room")
+d.box(330, 40, 300, 240, "The room", ["any command, no question", "", "starts in 28 ms", "limits on memory, disk", "and time", "", "forty ways out tried:", "none works"], True)
+d.box(20, 40, 240, 104, "Can be read", ["the system, compilers,", "the packages that the", "project names"]); d.box(20, 176, 240, 104, "Can be written", ["the work folder,", "an empty home,", "an empty /tmp"]); d.line((260, 92), (328, 92), red=False); d.line((330, 228), (262, 228), red=False)
+d.box(700, 40, 240, 240, "Is not there", ["your home", "your keys", "sockets of services", "the network", "other projects", "other programs"]); d.out.append(f'<path d="M650 145l30 30M680 145l-30 30" stroke="{RED}" stroke-width="4"/>'); d.save()
+
+d = Drawing("groups", 960, 380, "Members of a group compare what they have and fetch what they lack")
+import math
+d.head(20, 20, "EACH MEMBER KEEPS A LIST")
+for i, (n, l) in enumerate([("Ann", "Ann 1-214  Bob 1-87"), ("Bob", "Ann 1-210  Bob 1-87")]): d.box(20, 64 + i * 130, 330, 80, n, [l], i == 0)
+d.line((185, 144), (185, 192)); d.text(200, 174, "gives 211 to 214", 13, INK); d.text(20, 320, "So a message that is missing"); d.text(20, 342, "can be named and fetched.")
+c = [(680 + 135 * math.sin(k * math.pi / 3.5), 195 - 135 * math.cos(k * math.pi / 3.5)) for k in range(7)]
+def link(a, b, **k):
+    (x, y), (u, v) = c[a], c[b]; n = math.hypot(u - x, v - y); d.line((round(x + (u - x) * 26 / n), round(y + (v - y) * 26 / n)), (round(u - (u - x) * 28 / n), round(v - (v - y) * 28 / n)), **k)
+link(0, 2); link(0, 5)
+for a, b in ((2, 3), (2, 1), (5, 4), (5, 6)): link(a, b, red=False, dash=True)
+for k, (x, y) in enumerate(c): d.out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="23" fill="{BOX}" stroke="{RED if k in (0, 2, 5) else DIM}" stroke-width="2"/>'); d.text(round(x), round(y) + 5, "ABCDEFG"[k], 15, INK, True, True)
+d.text(680, 366, "red: three copies, now it is safe", 13, DIM, False, True); d.save()
+
+d = Drawing("window", 960, 330, "A window that draws on the graphics card, or in memory for a test")
+d.box(20, 60, 250, 150, "State and draw", ["what the window knows", "draw makes the picture", "a message changes it"], True)
+d.box(380, 30, 250, 90, "The graphics card", ["for you, on the screen"]); d.box(380, 170, 250, 90, "Memory", ["for a test or an agent,", "without a screen"])
+d.line((270, 110), (324, 110), (324, 75), (378, 75)); d.line((270, 160), (324, 160), (324, 215), (378, 215))
+d.box(710, 145, 230, 140, "Can do", ["read every element", "click and type", "take a picture", "check the layout"]); d.line((630, 215), (708, 215)); d.text(20, 304, "Nearly every picture of a window on this site was made in memory."); d.save()
+
+d = Drawing("web", 960, 330, "How this page came to you")
+for i, (t, l, r) in enumerate([("Your browser", ["https"], False), ("Front door", ["certificate", "still in Rust"], False), ("Blood proxy", ["finds the door for", "this name"], True), ("Two routers", ["of two accounts,", "each with a key"], False), ("This site", ["one Blood program,", "no HTTP inside"], True)]):
+    d.box(20 + i * 188, 70, 164, 110, t, l, r)
+    if i: d.line((20 + i * 188 - 24, 125), (20 + i * 188 - 2, 125))
+d.head(20, 20, "HOW THIS PAGE CAME TO YOU"); d.text(20, 232, "The program that made this page has one Unix socket and opens no port."); d.text(20, 254, "It reads nothing from the disk: every page was made when it started."); d.save()

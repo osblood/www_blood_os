@@ -1,11 +1,11 @@
-/// The files inside the program: style, fonts, pictures and the texts of the blog.
+/// The files inside the program: style, fonts, pictures and the texts.
 namespace www
 
 /// The C side. Only `main` or a test can provide it.
 pub shareable extern service Pack { fn copy(mut out: [u8], at: u64) -> u64 = "www_pack_copy" }
 
 /// `url`: where it is served; empty when it is not.
-pub struct File { pub name: str, pub url: str, pub at: u64, pub size: u64 }
+pub struct File { pub name: str, pub url: str, pub at: u64, pub size: u64, pub w: u32 = 0, pub h: u32 = 0 }
 
 pub fn file(name: str) -> Vec<u8> needs { Pack } {
     for f in files_in() {
@@ -22,4 +22,10 @@ pub fn file(name: str) -> Vec<u8> needs { Pack } {
 pub fn at(name: str) -> str {
     for f in files_in() { if f.name == "assets/$name" { return f.url.clone() } }
     "/missing/$name"
+}
+
+/// How wide and high a picture is.
+pub fn extent(name: str) -> (u32, u32) {
+    for f in files_in() { if f.name == "assets/$name" { return (f.w, f.h) } }
+    (0, 0)
 }

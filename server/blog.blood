@@ -4,8 +4,6 @@ namespace www
 
 pub struct Post { pub slug: str, pub title: str = "", pub line: str = "", pub date: str = "", pub by: str = "", pub text: str = "" }
 
-priv const FENCE: str = "```chart\n"
-
 pub fn post_of(name: str, text: str) -> Option<Post> {
     // posts/2026-12-28-day-one.md
     if name.len() < 21 || !name.starts_with("posts/") || !name.ends_with(".md") { return .None }
@@ -52,22 +50,6 @@ pub fn blog(all: Vec<Post>) -> Vec<u8> {
     }
 }
 
-/// The Markdown, and the charts in it.
-pub fn body(mut v: web.View<()>, text: str) {
-    let rest = text.clone()
-    while true {
-        let start: Option<u64> = try rest.find(FENCE)
-        let .Some(i) = start else { break }
-        v.html(web.Html.trusted(md.to_html(rest[0..i])))
-        let after = rest[i + FENCE.len()..rest.len()].clone()
-        let end = after.find("```") ?? after.len()
-        let lines = after[0..end].clone()
-        if chart_of(lines) is .Some(c) { draw(mut v, c) }
-        rest = after[std.num.min(end + 3, after.len())..after.len()].clone()
-    }
-    v.html(web.Html.trusted(md.to_html(rest)))
-}
-
 pub fn blog_post(p: Post) -> Vec<u8> {
     page("${p.title}: Blood OS", p.line, "/blog/") { v =>
         v.el("article", class: "post") { v =>
@@ -76,7 +58,7 @@ pub fn blog_post(p: Post) -> Vec<u8> {
                 txt(mut v, "p", "lead", p.line)
                 txt(mut v, "p", "by", "${p.date}. ${p.by}")
             } }
-            v.section(class: "band") { v => v.div(class: "inner") { v => v.div(class: "prose") { v => body(mut v, p.text) } } }
+            v.section(class: "band") { v => v.div(class: "inner") { v => body(mut v, p.text) } }
         }
         v.section(class: "band") { v => v.div(class: "inner acts") { v =>
             to(mut v, "/blog/", "btn", "All posts")

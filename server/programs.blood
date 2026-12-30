@@ -26,10 +26,10 @@ pub fn all_programs() -> Vec<Program> {
         Program { name: "hcommunicator", repo: "blood_communicator", group: WORK, what: "Contacts, calendar, mail and messages, with four windows: hmail, hchat, hcal and hcontacts.", state: "Works, and does it in another way than the Rust one." },
         Program { name: "hcode", repo: "blood_code", group: WORK, what: "A workbench for code: repositories, files, changes, jobs and skills.", state: "A port of hero_code, with a window." },
         Program { name: "hrouter", repo: "blood_router", group: BASE, what: "The heart. It finds the service that you ask for, checks who asks, and passes the call on.", state: "Runs beside the Rust one. Some parts are not ported yet." },
-        Program { name: "hproxy", repo: "blood_proxy", group: BASE, what: "The way in from the web. It gives a service a name, and lets visitors in.", state: "Runs beside the Rust one. It has no certificates of its own yet." },
+        Program { name: "hproxy", repo: "blood_proxy", group: BASE, what: "The way in from the web. It gives a service a name, and lets visitors in.", state: "Runs beside the Rust one. It is in front of this site. Its certificates were only tried against a test server." },
         Program { name: "hfoundry", repo: "blood_foundry", group: BASE, what: "A repository with its whole history in one SQLite file.", state: "Reads and writes the same files as the Rust one." },
         Program { name: "hreflex", repo: "blood_reflex", group: BASE, what: "Turns a request into a checked flow, and runs it.", state: "Does the real work on one of our own machines since 30 December 2026." },
-        Program { name: "blood_agent", repo: "blood_agent", group: BASE, what: "An agent with a job. What it wants to write or send waits for your yes.", state: "Early. The first four phases of its plan work." },
+        Program { name: "blood_agent", repo: "blood_agent", group: BASE, what: "An agent with a job. What it wants to write or send waits for your yes.", state: "Early. Phases 1 to 5 of its plan work." },
         Program { name: "hdocs", repo: "blood_doc_generator", group: MAKE, what: "Books from folders of Markdown: HTML, EPUB, Word and PDF. It made our manual.", state: "Works." },
         Program { name: "hpub", repo: "blood_publisher", group: MAKE, what: "Finds the books in your repositories, and keeps them on the web, up to date.", state: "Works." },
         Program { name: "hlab", repo: "blood_lab", group: MAKE, what: "Installs and builds all the rest, and brings it up to date.", state: "Works. This is where you start." },
@@ -38,30 +38,67 @@ pub fn all_programs() -> Vec<Program> {
     ]
 }
 
-pub fn code_link(mut v: web.View<()>, p: Program, s: str) {
-    let label = "The code of ${p.name}"
-    v.el("a", label: label) { v => v.attr("href", "$FORGE/${p.repo}"); v.text(s) }
+/// A test sees to it that every page is of a program in the list.
+pub fn program_of(name: str) -> Program {
+    for p in all_programs() { if p.name == name { return p.clone() } }
+    all_programs()[0].clone()
 }
 
-pub fn programs() -> Vec<u8> {
-    page("Programs: Blood OS", "What we ported to Blood so far, and how far each program is.", "/programs/") { v =>
-        opening(mut v, Title { before: "What runs in ", marked: "Blood", after: " today." }, "Each of these is one program file with its server, its commands and its schemas inside. The names are what you type. Under each one stands how far it really is.")
-        v.section(class: "band") { v => v.div(class: "inner") { v =>
-            for g in [WORK, BASE, MAKE] {
-                v.div(class: "group") { v =>
-                    txt(mut v, "h2", "", g)
-                    v.ul(class: "list") { v =>
-                        for p in all_programs() {
-                            if p.group != g { continue }
-                            v.li { v =>
-                                txt(mut v, "h3", "", p.name)
-                                v.div { v => txt(mut v, "p", "", p.what); txt(mut v, "p", "state", p.state) }
-                                code_link(mut v, p, "Code")
-                            }
-                        }
+pub fn code_link(mut v: web.View<()>, p: Program, s: str, class: str) {
+    let label = "The code of ${p.name}"
+    v.el("a", label: label, class: class) { v => v.attr("href", "$FORGE/${p.repo}"); v.text(s) }
+}
+
+/// All programs as cards, each with its picture.
+pub fn programs(all: Vec<Article>) -> Vec<u8> {
+    page("Programs: Blood OS", "Seventeen programs in Blood, each with pictures, what it does, and how far it is.", "/programs/") { v =>
+        opening(mut v, Title { before: "Seventeen programs, ", marked: "one heart", after: "." }, "Each of these is one file with its server, its commands and its screens inside. Press on one to see it. The data in the pictures is invented, the programs are real.")
+        for g in [WORK, BASE, MAKE] {
+            v.section(class: "band") { v => v.div(class: "inner") { v =>
+                v.div(class: "head") { v => txt(mut v, "h2", "", g) }
+                v.ul(class: "cards") { v =>
+                    for p in all_programs() {
+                        if p.group != g { continue }
+                        for a in all { if a.slug == p.name { card(mut v, p, a) } }
                     }
                 }
+            } }
+        }
+    }
+}
+
+priv fn card(mut v: web.View<()>, p: Program, a: Article) {
+    v.li { v => v.link("/programs/${p.name}/") { v =>
+        img(mut v, Picture { file: a.shot.clone(), alt: "", line: "" }, true)
+        txt(mut v, "h3", "", p.name)
+        txt(mut v, "p", "say-it", a.title)
+        txt(mut v, "p", "", p.state)
+    } }
+}
+
+/// The page of one program.
+pub fn program_page(all: Vec<Article>, tech: Vec<Article>, a: Article) -> Vec<u8> {
+    let p = program_of(a.slug)
+    let next = after(all, a.slug)
+    page("${p.name}: Blood OS", a.line, "/programs/") { v =>
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "stack") { v =>
+                to(mut v, "/programs/", "up", "All programs")
+                txt(mut v, "p", "name", p.name)
+                txt(mut v, "h1", "", a.title)
+                txt(mut v, "p", "lead", a.line)
+                v.div(class: "acts") { v => to(mut v, "/start/", "btn main", "Try it"); code_link(mut v, p, "See the code", "btn") }
             }
+            v.div(class: "large") { v => picture(mut v, Picture { file: a.shot.clone(), alt: a.alt.clone(), line: "" }) }
         } }
+        v.section(class: "band") { v => v.div(class: "inner story") { v => body(mut v, a.text) } }
+        v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
+            v.div(class: "stack") { v =>
+                txt(mut v, "h2", "", "How far it is")
+                txt(mut v, "p", "lead", p.state)
+            }
+            v.div { v => related(mut v, "How it works inside", "/tech/", chosen(tech, a.more)) }
+        } }
+        onward(mut v, "/programs/", next.slug, next.title)
     }
 }

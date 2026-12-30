@@ -1,0 +1,172 @@
+/// Pages that are one Markdown file each: the programs (server/apps), the technology (server/tech), and server/words.
+/// On top stand lines `title:`, `line:` and what the kind needs, then `---`. A block ```chart becomes bars,
+/// ```pictures one figure for each line `file | what is on it | caption`, and ```drawing one wide drawing.
+namespace www
+
+pub struct Article {
+    pub slug: str, pub title: str = "", pub line: str = "", pub text: str = ""
+    /// The large picture on top, and what is on it.
+    pub shot: str = "", pub alt: str = ""
+    /// Of a program: pages about technology. Of technology: programs.
+    pub more: Vec<str> = []
+}
+
+/// `tech/02-network.md` is `network`: the number is only for the order.
+priv fn slug_of(name: str) -> str {
+    let s = name[(name.find("/") ?? 0) + 1..name.len() - 3].clone()
+    if s.len() > 3 && s[2..3] == "-" { s[3..s.len()].clone() } else { s }
+}
+
+pub fn article_of(name: str, text: str) -> Option<Article> {
+    let a = Article { slug: slug_of(name) }
+    let cut: Option<u64> = try text.find("\n---\n")
+    let .Some(i) = cut else { return .None }
+    let head = text[0..i].clone()
+    for l in head.split("\n") {
+        let colon = l.find(": ") ?? continue
+        let what = l[colon + 2..l.len()].clone()
+        match l[0..colon] {
+            "title" => a.title = what
+            "line" => a.line = what
+            "shot" => a.shot = what
+            "alt" => a.alt = what
+            "tech" | "apps" => a.more = [w.clone() for w in what.split(",")]
+            _ => return .None
+        }
+    }
+    a.text = text[i + 5..text.len()].clone()
+    if a.title.is_empty() || a.line.is_empty() { .None } else { .Some(a) }
+}
+
+/// Those of one folder, by the names of the files.
+pub fn articles(folder: str) -> Vec<Article> needs { Pack } {
+    let out: Vec<Article> = []
+    for f in files_in() {
+        if f.name.starts_with("$folder/") && article_of(f.name, std.text.from_utf8_lossy(file(f.name))) is .Some(a) { out.push(a) }
+    }
+    out
+}
+
+/// The programs in the order of their list.
+pub fn in_order(all: Vec<Article>) -> Vec<Article> {
+    let out: Vec<Article> = []
+    for p in all_programs() { for a in all { if a.slug == p.name { out.push(a.clone()) } } }
+    out
+}
+
+pub fn chosen(all: Vec<Article>, names: Vec<str>) -> Vec<Article> {
+    let out: Vec<Article> = []
+    for n in names { for a in all { if a.slug == n { out.push(a.clone()) } } }
+    out
+}
+
+/// The one after it; after the last comes the first.
+pub fn after(all: Vec<Article>, slug: str) -> Article {
+    for i in 0..all.len() { if all[i].slug == slug { return all[(i + 1) % all.len()].clone() } }
+    all[0].clone()
+}
+
+/// A line of a block: a file, what is on it, and a caption.
+pub fn picture_of(line: str) -> Option<Picture> {
+    let p = [std.text.trim(x).clone() for x in line.split("|")]
+    if p.len() != 3 || p[0].is_empty() || p[1].is_empty() { return .None }
+    .Some(Picture { file: p[0].clone(), alt: p[1].clone(), line: p[2].clone() })
+}
+
+priv fn words(mut v: web.View<()>, text: str) {
+    if std.text.trim(text).is_empty() { return }
+    // The rules for the browser forbid a style in the page, so a column to the right gets a class.
+    let html = md.to_html(text).replace(" style=\"text-align:right\"", " class=\"num\"").replace(" style=\"text-align: right\"", " class=\"num\"").replace("<a href=\"/manual/\"", "<a target=\"_blank\" rel=\"noopener\" href=\"/manual/\"")
+    v.div(class: "prose") { v => v.html(web.Html.trusted(html)) }
+}
+
+priv fn block(mut v: web.View<()>, kind: str, lines: str) {
+    if kind == "chart" {
+        if chart_of(lines) is .Some(c) { v.div(class: "prose") { v => draw(mut v, c) } }
+        return
+    }
+    let all: Vec<Picture> = []
+    for l in lines.split("\n") { if picture_of(l) is .Some(p) { all.push(p) } }
+    v.div(class: if kind == "drawing" { "drawing" } else { "pics" }) { v => for p in all { picture(mut v, p) } }
+}
+
+/// The first block that is ours: where it begins, and its kind.
+priv fn next_block(text: str) -> Option<(u64, str)> {
+    let best: Option<(u64, str)> = .None
+    for kind in ["chart", "pictures", "drawing"] {
+        let at: Option<u64> = try text.find("```$kind\n")
+        let .Some(i) = at else { continue }
+        let sooner = if best is .Some(b) { i < b.0 } else { true }
+        if sooner { best = .Some((i, kind.clone())) }
+    }
+    best
+}
+
+/// Markdown with our blocks in it.
+pub fn body(mut v: web.View<()>, text: str) {
+    let rest = text.clone()
+    while true {
+        let .Some((i, kind)) = next_block(rest) else { break }
+        words(mut v, rest[0..i])
+        let inside = rest[i + kind.len() + 4..rest.len()].clone()
+        let end = inside.find("```") ?? inside.len()
+        block(mut v, kind, inside[0..end])
+        rest = inside[std.num.min(end + 3, inside.len())..inside.len()].clone()
+    }
+    words(mut v, rest)
+}
+
+pub fn related(mut v: web.View<()>, name: str, base: str, all: Vec<Article>) {
+    txt(mut v, "h2", "small", name)
+    v.ul(class: "more") { v =>
+        for a in all { v.li { v => v.link("$base${a.slug}/") { v =>
+            txt(mut v, "h3", "", if base == "/tech/" { a.title } else { a.slug })
+            txt(mut v, "p", "", if base == "/tech/" { a.line } else { a.title })
+        } } }
+    }
+}
+
+/// The last band: to the next page of its kind.
+pub fn onward(mut v: web.View<()>, base: str, slug: str, name: str) {
+    v.section(class: "band close") { v => v.div(class: "inner") { v =>
+        v.link("$base$slug/", class: "next") { v =>
+            txt(mut v, "span", "", if base == "/tech/" { "Next" } else { "Next: $slug" })
+            txt(mut v, "h2", "", name)
+        }
+    } }
+}
+
+pub fn tech(all: Vec<Article>) -> Vec<u8> {
+    page("How it works: Blood OS", "The router, the network without a middle, flows that are compiled, one file for each program, and more.", "/tech/") { v =>
+        opening(mut v, Title { before: "What makes it ", marked: "tick", after: "." }, "Nine ideas under the hood, each on one page. No page asks that you can program, and each says what does not work.")
+        v.section(class: "band") { v => v.div(class: "inner") { v => v.div(class: "drawing") { v =>
+            picture(mut v, Picture { file: "draw-map.svg", alt: "Windows, agents, the web and other Heroes go through the router to the services", line: "The whole of it. You, an agent, a website and a friend all come in by the same door." })
+        } } }
+        v.section(class: "band") { v => v.div(class: "inner") { v => v.ul(class: "cards ideas") { v =>
+            for a in all { v.li { v => v.link("/tech/${a.slug}/") { v => txt(mut v, "h2", "", a.title); txt(mut v, "p", "", a.line) } } }
+        } } }
+        join(mut v)
+    }
+}
+
+pub fn tech_page(all: Vec<Article>, apps: Vec<Article>, a: Article) -> Vec<u8> {
+    let next = after(all, a.slug)
+    page("${a.title}: Blood OS", a.line, "/tech/") { v =>
+        v.section(class: "band") { v => v.div(class: "inner stack") { v =>
+            to(mut v, "/tech/", "up", "How it works")
+            txt(mut v, "h1", "", a.title)
+            txt(mut v, "p", "lead", a.line)
+        } }
+        v.section(class: "band") { v => v.div(class: "inner story") { v => body(mut v, a.text) } }
+        v.section(class: "band") { v => v.div(class: "inner") { v => related(mut v, "See it at work", "/programs/", chosen(apps, a.more)) } }
+        onward(mut v, "/tech/", next.slug, next.title)
+    }
+}
+
+pub fn why(a: Article) -> Vec<u8> {
+    page("Why we built this: Blood OS", a.line, "/why/") { v =>
+        opening(mut v, Title { before: "Your computer should ", marked: "work for you", after: "." }, a.line)
+        v.section(class: "band") { v => v.div(class: "inner story") { v => body(mut v, a.text) } }
+        join(mut v)
+    }
+}

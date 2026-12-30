@@ -42,8 +42,14 @@ pub fn build() -> Site needs { Pack } {
     s.add(page_of("/spots.css", "text/css; charset=utf-8", std.bytes.of_str(spots_css())))
     let html = "text/html; charset=utf-8"
     let posts = posts()
-    s.add(page_of("/", html, home(posts)))
-    s.add(page_of("/programs/", html, programs()))
+    s.add(page_of("/", html, home(posts, articles("tech"))))
+    let apps = in_order(articles("apps"))
+    let ideas = articles("tech")
+    s.add(page_of("/programs/", html, programs(apps)))
+    for a in apps { s.add(page_of("/programs/${a.slug}/", html, program_page(apps, ideas, a))) }
+    s.add(page_of("/tech/", html, tech(ideas)))
+    for a in ideas { s.add(page_of("/tech/${a.slug}/", html, tech_page(ideas, apps, a))) }
+    for a in articles("words") { if a.slug == "why" { s.add(page_of("/why/", html, why(a))) } }
     s.add(page_of("/results/", html, results()))
     s.add(page_of("/start/", html, start()))
     s.add(page_of("/community/", html, community()))

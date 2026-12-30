@@ -23,7 +23,7 @@ priv fn all_after(text: str, before: str) -> Vec<str> {
 test "every page is there, and every link and file in it" {
     provide { Pack } {
         let s = build()
-        for path in ["/", "/programs/", "/results/", "/start/", "/community/", "/about/", "/blog/", "/blog/day-one/", "/blog/router/", "/blog/sixteen-minutes/", "/blog/speed-busy-machine/"] {
+        for path in ["/", "/programs/", "/results/", "/start/", "/community/", "/about/", "/blog/", "/blog/day-one/", "/blog/router/", "/blog/sixteen-minutes/", "/blog/speed-busy-machine/", "/why/", "/tech/", "/tech/network/", "/tech/reflex/", "/programs/hnav/", "/programs/hoschema/"] {
             let r = answer(s, ask(path, []))
             assert r.status == 200
             assert head(r, "content-type") == "text/html; charset=utf-8"
@@ -38,6 +38,8 @@ test "every page is there, and every link and file in it" {
             // The rules for the browser forbid a style in the page.
             assert !text.contains(" style=\"")
             assert text.split("<h1").len() <= 2
+            // The manual opens beside the site, from everywhere.
+            assert text.split("href=\"/manual/\"").len() == text.split("target=\"_blank\"").len()
         }
     }
 }
@@ -98,4 +100,38 @@ test "numbers and charts" {
     assert chart_of("title: T\nrow: a | x | 2\n") is .None
     assert chart_of("row: a | 1 | 2\n") is .None
     assert post_of("posts/2026-12-28-x.md", "title: only this\n---\ntext") is .None
+}
+
+test "every program has its page, and every page all that it names" {
+    provide { Pack } {
+        let apps = in_order(articles("apps"))
+        let ideas = articles("tech")
+        assert apps.len() == all_programs().len()
+        assert ideas.len() == 9 && ideas[0].slug == "router"
+        let files: u64 = 0
+        for f in files_in() { if f.name.starts_with("apps/") || f.name.starts_with("tech/") || f.name.starts_with("words/") { files += 1 } }
+        assert files == apps.len() + ideas.len() + articles("words").len()
+        for a in apps {
+            if extent(a.shot).0 == 0 || a.alt.is_empty() { assert a.slug == "" }
+            if a.more.is_empty() || chosen(ideas, a.more).len() != a.more.len() { assert a.slug == "" }
+        }
+        for a in ideas { if a.more.is_empty() || chosen(apps, a.more).len() != a.more.len() { assert a.slug == "" } }
+        let all = apps
+        for a in ideas { all.push(a.clone()) }
+        for a in articles("words") { all.push(a.clone()) }
+        for a in all {
+            for kind in ["pictures", "drawing"] {
+                for part in a.text.split("```$kind\n")[1..] {
+                    let lines = part[0..part.find("\n```") ?? 0].clone()
+                    for l in lines.split("\n") { if picture_of(l) is .Some(p) && extent(p.file).0 > 0 { continue } else { assert "${a.slug}: $l" == "" } }
+                }
+            }
+            for part in a.text.split("```chart\n")[1..] {
+                let lines = part[0..part.find("```") ?? 0].clone()
+                assert chart_of(lines) is .Some(_)
+            }
+        }
+        assert article_of("apps/x.md", "title: t\nline: l\nwrong: w\n---\n") is .None
+        assert picture_of("a.webp | b") is .None
+    }
 }

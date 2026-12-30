@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" role="img" aria-label="What a command can reach in the room">
+<defs><marker id="r" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#ff4258"/></marker><marker id="d" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#c9c3bc"/></marker></defs>
+<rect width="960" height="330" fill="#0a0a0a"/>
+<rect x="330" y="40" width="300" height="240" rx="6" fill="#161413" stroke="#ff4258" stroke-width="2"/>
+<text x="344" y="66" font-size="15" fill="#f4f1ee" font-weight="600">The room</text>
+<text x="344" y="89" font-size="13" fill="#c9c3bc">any command, no question</text>
+<text x="344" y="109" font-size="13" fill="#c9c3bc"></text>
+<text x="344" y="129" font-size="13" fill="#c9c3bc">starts in 28 ms</text>
+<text x="344" y="149" font-size="13" fill="#c9c3bc">limits on memory, disk</text>
+<text x="344" y="169" font-size="13" fill="#c9c3bc">and time</text>
+<text x="344" y="189" font-size="13" fill="#c9c3bc"></text>
+<text x="344" y="209" font-size="13" fill="#c9c3bc">forty ways out tried:</text>
+<text x="344" y="229" font-size="13" fill="#c9c3bc">none works</text>
+<rect x="20" y="40" width="240" height="104" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="34" y="66" font-size="15" fill="#f4f1ee" font-weight="600">Can be read</text>
+<text x="34" y="89" font-size="13" fill="#c9c3bc">the system, compilers,</text>
+<text x="34" y="109" font-size="13" fill="#c9c3bc">the packages that the</text>
+<text x="34" y="129" font-size="13" fill="#c9c3bc">project names</text>
+<rect x="20" y="176" width="240" height="104" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="34" y="202" font-size="15" fill="#f4f1ee" font-weight="600">Can be written</text>
+<text x="34" y="225" font-size="13" fill="#c9c3bc">the work folder,</text>
+<text x="34" y="245" font-size="13" fill="#c9c3bc">an empty home,</text>
+<text x="34" y="265" font-size="13" fill="#c9c3bc">an empty /tmp</text>
+<polyline points="260,92 328,92" fill="none" stroke="#c9c3bc" stroke-width="2" marker-end="url(#d)"/>
+<polyline points="330,228 262,228" fill="none" stroke="#c9c3bc" stroke-width="2" marker-end="url(#d)"/>
+<rect x="700" y="40" width="240" height="240" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="714" y="66" font-size="15" fill="#f4f1ee" font-weight="600">Is not there</text>
+<text x="714" y="89" font-size="13" fill="#c9c3bc">your home</text>
+<text x="714" y="109" font-size="13" fill="#c9c3bc">your keys</text>
+<text x="714" y="129" font-size="13" fill="#c9c3bc">sockets of services</text>
+<text x="714" y="149" font-size="13" fill="#c9c3bc">the network</text>
+<text x="714" y="169" font-size="13" fill="#c9c3bc">other projects</text>
+<text x="714" y="189" font-size="13" fill="#c9c3bc">other programs</text>
+<path d="M650 145l30 30M680 145l-30 30" stroke="#ff4258" stroke-width="4"/>
+</svg>

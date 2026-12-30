@@ -7,7 +7,14 @@ pub const PORA: str = "https://porabuild.com"
 
 pub fn txt(mut v: web.View<()>, tag: str, class: str, s: str) { v.el(tag, class: class) { v => v.text(s) } }
 
-pub fn to(mut v: web.View<()>, href: str, class: str, s: str) { v.link(href, class: class) { v => v.text(s) } }
+/// The manual is a book of its own, with its own menu, so it opens beside this site.
+pub const MANUAL: str = "/manual/"
+
+priv fn beside(mut v: web.View<()>, href: str) {
+    if href == MANUAL { v.attr("target", "_blank"); v.attr("rel", "noopener") }
+}
+
+pub fn to(mut v: web.View<()>, href: str, class: str, s: str) { v.link(href, class: class) { v => beside(mut v, href); v.text(s) } }
 
 /// A title with some words on red.
 pub struct Title { pub before: str, pub marked: str, pub after: str = "" }
@@ -15,7 +22,7 @@ pub struct Title { pub before: str, pub marked: str, pub after: str = "" }
 /// A thing with a name, a line about it, and a link.
 pub struct Item { pub name: str, pub line: str, pub href: str, pub link: str }
 
-pub struct Picture { pub file: str, pub w: str, pub h: str, pub alt: str, pub line: str }
+pub struct Picture { pub file: str, pub alt: str, pub line: str }
 
 pub fn title(mut v: web.View<()>, tag: str, t: Title) {
     v.el(tag) { v =>
@@ -33,10 +40,20 @@ pub fn opening(mut v: web.View<()>, t: Title, lead: str) {
     } }
 }
 
+/// The picture with its own width and height.
+pub fn img(mut v: web.View<()>, p: Picture, lazy: bool) {
+    let (w, h) = extent(p.file)
+    v.el("img") { v =>
+        v.attr("src", at(p.file)); v.attr("alt", p.alt); v.attr("width", "$w"); v.attr("height", "$h")
+        if lazy { v.attr("loading", "lazy") }
+    }
+}
+
+/// A press on it shows it as large as it is.
 pub fn picture(mut v: web.View<()>, p: Picture) {
     v.el("figure") { v =>
-        v.el("img") { v => v.attr("src", at(p.file)); v.attr("alt", p.alt); v.attr("width", p.w); v.attr("height", p.h); v.attr("loading", "lazy") }
-        txt(mut v, "figcaption", "", p.line)
+        v.link(at(p.file)) { v => img(mut v, p, true) }
+        if !p.line.is_empty() { txt(mut v, "figcaption", "", p.line) }
     }
 }
 
@@ -56,12 +73,12 @@ priv fn drop(mut v: web.View<()>) {
 }
 
 priv fn top(mut v: web.View<()>, here: str) {
-    let all: Vec<(str, str)> = [("/programs/", "Programs"), ("/results/", "Results"), ("/blog/", "Blog"), ("/manual/", "Manual"), ("/start/", "Start"), ("/community/", "Community")]
+    let all: Vec<(str, str)> = [("/why/", "Why"), ("/programs/", "Programs"), ("/tech/", "Tech"), ("/results/", "Results"), ("/blog/", "Blog"), (MANUAL, "Manual ↗"), ("/start/", "Start"), ("/community/", "Community")]
     v.header(class: "top") { v =>
         v.link("/", class: "brand") { v => drop(mut v); v.span { v => v.text("Blood OS") } }
         v.nav(label: "Main") { v =>
             for (path, name) in all {
-                v.link(path) { v => if path == here { v.attr("aria-current", "page") }; v.text(name) }
+                v.link(path) { v => beside(mut v, path); if path == here { v.attr("aria-current", "page") }; v.text(name) }
             }
         }
     }
@@ -81,7 +98,7 @@ priv fn foot(mut v: web.View<()>) {
             v.p { v => v.text("Made by the open-source team of "); to(mut v, "https://ourworld.tf", "", "OurWorld"); v.text(". Apache 2.0, copyright 2026 Incubaid NV, Belgium.") }
             v.p { v => v.text("Blood is made by Anomaly, and PoraUI by Porabuild. We are fans, and not part of either.") }
         }
-        links(mut v, "Here", [("/programs/", "Programs"), ("/results/", "Results"), ("/blog/", "Blog"), ("/manual/", "Manual"), ("/about/", "Who we are")])
+        links(mut v, "Here", [("/why/", "Why we built this"), ("/programs/", "Programs"), ("/tech/", "How it works"), ("/results/", "Results"), ("/blog/", "Blog"), (MANUAL, "Manual, in a new tab"), ("/about/", "Who we are")])
         links(mut v, "Built with", [(BLOOD, "The language Blood"), ("https://porabuild.com/poraui", "PoraUI"), ("https://github.com/anomalyco/blood-web", "blood-web")])
         links(mut v, "Take part", [("/start/", "Start"), ("/community/", "Community"), (FORGE, "All our code"), ("$FORGE/www_blood_os", "The code of this site")])
     } }

@@ -1,0 +1,46 @@
+title: One heart for all calls
+line: A service only does its work. Who asks, from where, and in which language is the job of the router.
+apps: hrouter,hproxy
+---
+```drawing
+draw-call.svg | How a call travels to a service | Programs go straight to the service. All others go through the router.
+```
+
+## The idea
+
+Most systems give every service a web server, a login, JSON, a rate limit and documentation. So the same hard things are made twenty times, and twenty times a bit wrong.
+
+Our services have **one Unix socket** and a small binary protocol. No port, no HTTP, no JSON, no login. All of that is in one place, and that place is tested a lot.
+
+## What you get for free
+
+When a service starts, the router asks it once: what can you do? The service carries the answer in its own program. From that the router makes:
+
+| For | What |
+|---|---|
+| a script | JSON-RPC at `/local/<service>/api/<domain>/rpc` |
+| an AI agent | every method as a tool over MCP, and `find_tool` to search in them |
+| a developer | clients in Python and JavaScript, OpenRPC, and pages to read |
+| Reflex | the exact types, to check a flow against |
+| another Hero | the same service, over the network |
+
+The machine in the picture has 8,479 methods. Nobody wrote a tool for an agent by hand.
+
+```pictures
+router-mcp.webp | Services with their number of tools | The gateway for agents.
+router-overview.webp | The overview of the router | 34 services, found by themselves.
+```
+
+## Who are you?
+
+A caller opens a session at the router and sends it along. The service asks the router whose session that is, and then decides by itself what this person may do. A new method is **closed** until somebody opens it.
+
+An agent goes in by the same door as you. There is no back door for it.
+
+## Models are a service too
+
+Chat with a model goes through the router as well. The keys stay there, encrypted. When a provider is down, it takes the next one. A service asks for "a good writer" or "a cheap one", and you decide in one place which model that is.
+
+## How fast is it?
+
+With 64 connections, 95 microseconds of processor time for a call, and our Rust router 693. Up to 21,698 calls a second in the middle run, on two cores of a busy machine. [How we measured it](/blog/router/).

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" role="img" aria-label="One schema becomes types, client, tools, documentation and storage">
+<defs><marker id="r" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#ff4258"/></marker><marker id="d" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#c9c3bc"/></marker></defs>
+<rect width="960" height="380" fill="#0a0a0a"/>
+<rect x="20" y="110" width="230" height="150" rx="6" fill="#161413" stroke="#ff4258" stroke-width="2"/>
+<text x="34" y="136" font-size="15" fill="#f4f1ee" font-weight="600">The schema</text>
+<text x="34" y="159" font-size="13" fill="#c9c3bc">what there is</text>
+<text x="34" y="179" font-size="13" fill="#c9c3bc">what can be called</text>
+<text x="34" y="199" font-size="13" fill="#c9c3bc">who may call it</text>
+<text x="34" y="219" font-size="13" fill="#c9c3bc">what is stored</text>
+<rect x="320" y="150" width="170" height="70" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="334" y="176" font-size="15" fill="#f4f1ee" font-weight="600">hoschema</text>
+<text x="334" y="199" font-size="13" fill="#c9c3bc">makes the rest</text>
+<polyline points="250,185 318,185" fill="none" stroke="#ff4258" stroke-width="2" marker-end="url(#r)"/>
+<rect x="570" y="16" width="370" height="60" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="584" y="42" font-size="15" fill="#f4f1ee" font-weight="600">Types and ids</text>
+<text x="584" y="65" font-size="13" fill="#c9c3bc">the same in Rust and Blood</text>
+<polyline points="490,185 530,185 530,46 568,46" fill="none" stroke="#c9c3bc" stroke-width="2" marker-end="url(#d)"/>
+<rect x="570" y="87" width="370" height="60" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="584" y="113" font-size="15" fill="#f4f1ee" font-weight="600">Client</text>
+<text x="584" y="136" font-size="13" fill="#c9c3bc">for windows and services</text>
+<polyline points="490,185 530,185 530,117 568,117" fill="none" stroke="#c9c3bc" stroke-width="2" marker-end="url(#d)"/>
+<rect x="570" y="158" width="370" height="60" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="584" y="184" font-size="15" fill="#f4f1ee" font-weight="600">Rows in SQLite</text>
+<text x="584" y="207" font-size="13" fill="#c9c3bc">get, set, find, export</text>
+<polyline points="490,185 530,185 530,188 568,188" fill="none" stroke="#c9c3bc" stroke-width="2" marker-end="url(#d)"/>
+<rect x="570" y="229" width="370" height="60" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="584" y="255" font-size="15" fill="#f4f1ee" font-weight="600">Tools for agents</text>
+<text x="584" y="278" font-size="13" fill="#c9c3bc">MCP, by the router</text>
+<polyline points="490,185 530,185 530,259 568,259" fill="none" stroke="#c9c3bc" stroke-width="2" marker-end="url(#d)"/>
+<rect x="570" y="300" width="370" height="60" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="584" y="326" font-size="15" fill="#f4f1ee" font-weight="600">Documentation</text>
+<text x="584" y="349" font-size="13" fill="#c9c3bc">OpenRPC, and pages</text>
+<polyline points="490,185 530,185 530,330 568,330" fill="none" stroke="#c9c3bc" stroke-width="2" marker-end="url(#d)"/>
+<rect x="20" y="300" width="93" height="24" fill="#ff4258"/>
+<text x="28" y="317" font-size="14" fill="#0a0a0a" font-weight="600">YOU WRITE</text>
+<text x="20" y="350" font-size="14" fill="#f4f1ee">what the methods do, and nothing else</text>
+</svg>
