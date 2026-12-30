@@ -16,6 +16,12 @@ hmycelium ping 4c2:91f:...        # there and back, wherever it stands
 hmycelium set interface myc0      # from now on: for all programs
 ```
 
+## Years in production, in Rust
+
+This idea is not new for us. We built [Mycelium](https://github.com/threefoldtech/mycelium) in Rust, and worked on it **in production for years**. The hard questions of such a network were answered there: how nodes find the way, what happens when a link breaks, how a packet stays closed for everybody in between.
+
+So the Blood version does not start from an idea. It starts from a protocol that has proven itself, and it keeps to that protocol. What is new is the program, not the network.
+
 ## All your programs, unchanged
 
 That last line is the exciting one. It makes a **network interface**, as if you had put a second network card in the machine. From then on `ssh`, a browser, a database, a game: every program that knows IPv6 reaches your other machines. It does not notice that there is encryption, or that the packets go over three other nodes.
@@ -31,7 +37,7 @@ There is no middle that knows the map. Each node tells its neighbours whom it ca
 - **In between they see nothing.** A packet is sealed for the node that it goes to. Those on the way pass on what they cannot read.
 - **On the same network** two nodes find each other by themselves, and talk directly.
 
-And because the rules are those of [Mycelium](https://github.com/threefoldtech/mycelium), by ThreeFold, a node in Blood stands in the same network as the nodes in Rust that run all over the world.
+And because the rules are the same, a node in Blood stands in one network with the nodes in Rust that have been running for years.
 
 ## Messages, for when no connection fits
 
@@ -47,6 +53,6 @@ It asks for few rights. The interface can be made once by the administrator, for
 
 ## How far it is
 
-Brand new: the first version is of **30 December 2026**. The test starts three nodes on one machine, two with their own network interface and one between them, and sends pings, large packets, messages of 16 MB and a traceroute over them. It also reaches the node in Rust on that machine.
+The network has years behind it, this program does not: its first version is of **30 December 2026**. For work that must not stop, the one in Rust is still the one to take. The test starts three nodes on one machine, two with their own network interface and one between them, and sends pings, large packets, messages of 16 MB and a traceroute over them. It also reaches the node in Rust on that machine.
 
 What is not there: other systems than Linux for the interface, QUIC, private networks and names. And nobody from outside has reviewed the encryption yet. So try it, look into it, and do not trust your life to it.

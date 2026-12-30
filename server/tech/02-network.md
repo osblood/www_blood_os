@@ -14,7 +14,7 @@ In our network a Hero **is** its key. It is made at the first start and stays th
 
 ## Mycelium, inside the router
 
-This is [Mycelium](https://github.com/threefoldtech/mycelium), the network of ThreeFold. It was written in Rust. We wrote the part that we need again in Blood, and it lives **inside** the router. So there is nothing to install, it needs no rights of root, and it changes nothing in the network of your machine.
+This is [Mycelium](https://github.com/threefoldtech/mycelium), the network of ThreeFold. We built it in Rust, and worked on it in production for years. Now we wrote the part that we need again in Blood, and it lives **inside** the router. So there is nothing to install, it needs no rights of root, and it changes nothing in the network of your machine.
 
 - **It finds the way by itself.** Nodes tell each other whom they can reach and how fast. When a link breaks, packets take another way.
 - **It finds the neighbours.** Two Heroes on one network see each other and link directly. In our test that took two seconds.
