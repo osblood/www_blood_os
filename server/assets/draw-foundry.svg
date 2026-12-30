@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" role="img" aria-label="Three Heroes that each hold the whole repository">
+<defs><marker id="r" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#ff4258"/></marker><marker id="d" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#c9c3bc"/></marker></defs>
+<rect width="960" height="400" fill="#0a0a0a"/>
+<rect x="20" y="30" width="290" height="116" rx="6" fill="#161413" stroke="#ff4258" stroke-width="2"/>
+<text x="34" y="56" font-size="15" fill="#f4f1ee" font-weight="600">Your Hero</text>
+<text x="34" y="79" font-size="13" fill="#c9c3bc">at home</text>
+<text x="34" y="99" font-size="13" fill="#c9c3bc">code, history, issues,</text>
+<text x="34" y="119" font-size="13" fill="#c9c3bc">board: all of it</text>
+<rect x="650" y="30" width="290" height="116" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="664" y="56" font-size="15" fill="#f4f1ee" font-weight="600">A friend</text>
+<text x="664" y="79" font-size="13" fill="#c9c3bc">another country</text>
+<text x="664" y="99" font-size="13" fill="#c9c3bc">code, history, issues,</text>
+<text x="664" y="119" font-size="13" fill="#c9c3bc">board: all of it</text>
+<rect x="335" y="250" width="290" height="116" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="349" y="276" font-size="15" fill="#f4f1ee" font-weight="600">The office</text>
+<text x="349" y="299" font-size="13" fill="#c9c3bc">off since Friday</text>
+<text x="349" y="319" font-size="13" fill="#c9c3bc">code, history, issues,</text>
+<text x="349" y="339" font-size="13" fill="#c9c3bc">board: all of it</text>
+<polyline points="310,75 648,75" fill="none" stroke="#ff4258" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="650,105 312,105" fill="none" stroke="#ff4258" stroke-width="2" marker-end="url(#r)"/>
+<text x="480" y="62" font-size="13" fill="#f4f1ee" text-anchor="middle">over Mycelium, key to key</text>
+<polyline points="165,146 165,308 333,308" fill="none" stroke="#c9c3bc" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#d)"/>
+<polyline points="795,146 795,308 627,308" fill="none" stroke="#c9c3bc" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#d)"/>
+<text x="480" y="390" font-size="13" fill="#c9c3bc" text-anchor="middle">when it is back, it gets what it missed from whoever is there</text>
+</svg>

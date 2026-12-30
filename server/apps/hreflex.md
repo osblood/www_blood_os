@@ -10,7 +10,7 @@ An agent that thinks at each step is slow, costs money each time, and does it a 
 
 ```pictures
 reflex-ask.webp | The page where one asks in plain words | Ask in plain words, and choose how far it may go.
-reflex-runs.webp | A list of runs that succeeded | Every run is kept, with each step.
+reflex-runs.webp | A list of runs that succeeded | Each run with its steps. They are kept for a day, unless you want it longer.
 reflex-catalog.webp | A catalogue of services and actions | What a flow can call: all that the router knows.
 ```
 

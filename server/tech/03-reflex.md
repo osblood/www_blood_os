@@ -1,6 +1,6 @@
 title: Intelligence that you compile
 line: Let a model think once, check what it wrote, and then run it without a model. That is Reflex.
-apps: hreflex,blood_agent
+apps: hreflex,hagent
 ---
 ```drawing
 draw-reflex.svg | From a sentence to a run | A model takes part the first time. After that it is not needed.
@@ -42,7 +42,7 @@ It also checks that each method exists, that the types fit, that a list is not e
 
 ```pictures
 reflex-editor.webp | The editor with a valid flow | The same flow, repaired: valid, and drawn as steps.
-reflex-runs.webp | The list of runs | Every run stays, with what each step did.
+reflex-runs.webp | The list of runs | Each run, with what each step did. They are kept for a day, unless you want it longer.
 ```
 
 ## And then it runs

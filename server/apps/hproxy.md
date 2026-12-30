@@ -17,7 +17,7 @@ hproxy check          # what does not work, and why
 
 ## Strangers stay strangers
 
-Visitors can write anything in a request. "I am the owner", for instance. The proxy takes away every line that says who somebody is, and tells the service: this is a stranger. A path that can be read in two ways is refused, because that is how people get in where they should not be.
+Visitors can write anything in a request. "I am the owner", for instance. The proxy takes away every line that says who somebody is, and tells a service here: this is a stranger. A door to another Hero is different: there your visitors may do what that Hero allows yours, so its owner should allow little. A path that can be read in two ways is refused, because that is how people get in where they should not be.
 
 A door to a name that is public must say which services it gives. Another door cannot even be stored.
 
@@ -25,8 +25,10 @@ A door to a name that is public must say which services it gives. Another door c
 
 One thread reads, decides and passes on, for everybody at the same time. A visitor with a slow phone does not hold up others, and does not fill the memory.
 
+On most of our tests it needs about a quarter of the processor time of the Rust proxy, for example 69 microseconds against 325. The Rust one is built to be small, not fast. After the load Blood holds more memory: 79 MB against 33.
+
 We sent **306 requests** to it and to the Rust proxy, and compared the answers. Many of them are the kind that a browser never sends.
 
 ## How far it is
 
-It runs in front of this site. Certificates work too, but were only tried against a test server. So for now our Rust proxy stands before it for the `https` part.
+It runs in front of this site. It can get certificates of Let's Encrypt too, but so far that was only tried with their test service. So for now our Rust proxy stands before it for the `https` part.

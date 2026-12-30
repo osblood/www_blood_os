@@ -885,7 +885,7 @@ html,body{-webkit-font-smoothing:antialiased}
 </ol>
 <h2 id="sec-7">Blood beside Rust</h2>
 <p>Most services here keep the contract of the Hero service in Rust: the same methods, the same ids, the same stored files. So the two can run beside each other, and we can compare them on the same work. Whiteboards, mail and the agent have a contract of their own.</p>
-<p>Two programs of a Blood OS install are the Rust ones: <code>hero_router</code>, and <code>hero_proc</code>, which keeps the others running. There is a router in Blood, but it is not live yet. The proxy that our own Heroes use, <code>hero_proxy</code>, is also still the one in Rust.</p>
+<p>Two programs of a Blood OS install are the Rust ones: <code>hero_router</code>, and <code>hero_proc</code>, which keeps the others running. There is a router in Blood too. It does the work on one of our own Heroes since 30 December 2026, but an install does not bring it yet. The proxy that our own Heroes use, <code>hero_proxy</code>, is also still the one in Rust.</p>
 
 </section>
 <section class="doc-page" id="page-3" data-title="Quick Start">
@@ -1015,7 +1015,7 @@ html,body{-webkit-font-smoothing:antialiased}
 <tbody>
 <tr>
 <td><strong><code>hfoundry</code></strong></td>
-<td>Keeps repositories. Each one is a single SQLite file with its whole history</td>
+<td>Peer-to-peer code management: repositories, issues and boards that go from Hero to Hero, with their whole history</td>
 </tr>
 <tr>
 <td><strong><code>hcode</code></strong></td>
@@ -1041,7 +1041,7 @@ html,body{-webkit-font-smoothing:antialiased}
 </thead>
 <tbody>
 <tr>
-<td><strong><code>blood_agent</code></strong></td>
+<td><strong><code>hagent</code></strong></td>
 <td>An agent with a name and a job. What it wants to write or send waits for your yes, and you see exactly what it would send</td>
 </tr>
 <tr>
@@ -1073,7 +1073,11 @@ html,body{-webkit-font-smoothing:antialiased}
 </tr>
 <tr>
 <td><strong><code>hrouter</code></strong></td>
-<td>The router in Blood. It works, but is not live yet: the one in Rust does the work today</td>
+<td>The router in Blood. It does the work on one of our own Heroes since 30 December 2026; the others still use the one in Rust</td>
+</tr>
+<tr>
+<td><strong><code>hproc</code></strong></td>
+<td>Being written: keeps services running, does jobs, and holds the logs. Today the one in Rust does this everywhere</td>
 </tr>
 </tbody>
 </table></div>
@@ -1125,7 +1129,7 @@ html,body{-webkit-font-smoothing:antialiased}
 </tr>
 <tr>
 <td>router</td>
-<td>all 21 domains are there, and it is measured and tested. <strong>It is not live</strong>: our Heroes run the router in Rust</td>
+<td>all 21 domains are there, and it is measured and tested. It does the work on one of our own Heroes since 30 December 2026; the others run the router in Rust</td>
 </tr>
 <tr>
 <td>proxy</td>
@@ -1318,7 +1322,7 @@ html,body{-webkit-font-smoothing:antialiased}
 </tr>
 <tr>
 <td><code>core</code></td>
-<td>minimal, and <code>hero_reflex</code>, <code>hfoundry</code>, <code>hcode</code>, <code>hdocs</code>, <code>hoffice</code>, <code>blood_agent</code>, <code>hnav</code></td>
+<td>minimal, and <code>hero_reflex</code>, <code>hfoundry</code>, <code>hcode</code>, <code>hdocs</code>, <code>hoffice</code>, <code>hagent</code>, <code>hnav</code></td>
 </tr>
 <tr>
 <td><code>workstation</code></td>
@@ -2767,7 +2771,7 @@ service NotesService {
 </tr>
 <tr>
 <td><a href="https://forge.ourworld.tf/blood_code/blood_agent" target="_blank" rel="noopener noreferrer">blood_agent</a></td>
-<td><code>blood_agent</code></td>
+<td><code>hagent</code></td>
 <td>The agent</td>
 </tr>
 </tbody>
@@ -2790,7 +2794,7 @@ service NotesService {
 <tr>
 <td><a href="https://forge.ourworld.tf/blood_code/blood_router" target="_blank" rel="noopener noreferrer">blood_router</a></td>
 <td><code>hrouter</code></td>
-<td>Services, users and calls. Not in use yet: our Heroes run the router in Rust</td>
+<td>Services, users and calls. In use on one of our Heroes; the others run the router in Rust</td>
 </tr>
 <tr>
 <td><a href="https://forge.ourworld.tf/blood_code/blood_proxy" target="_blank" rel="noopener noreferrer">blood_proxy</a></td>

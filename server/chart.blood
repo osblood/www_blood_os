@@ -2,7 +2,8 @@
 namespace www
 
 pub struct Row { pub name: str, pub blood: u64, pub rust: u64 }
-pub struct Chart { pub title: str, pub rows: Vec<Row> }
+/// The two names are ours and that of what stands beside it.
+pub struct Chart { pub title: str, pub rows: Vec<Row>, pub ours: str = "Blood", pub theirs: str = "Rust" }
 
 /// 12345 as 12,345.
 pub fn number(n: u64) -> str {
@@ -33,7 +34,7 @@ pub fn draw(mut v: web.View<()>, c: Chart) {
     for r in c.rows { most = std.num.max(most, std.num.max(r.blood, r.rust)) }
     v.div(class: "chart") { v =>
         txt(mut v, "p", "name", c.title)
-        v.div(class: "key", decorative: true) { v => txt(mut v, "span", "b", "Blood"); txt(mut v, "span", "", "Rust") }
+        v.div(class: "key", decorative: true) { v => txt(mut v, "span", "b", c.ours); txt(mut v, "span", "", c.theirs) }
         v.el("table") { v =>
             txt(mut v, "caption", "hid", c.title)
             v.el("tbody") { v =>
@@ -41,7 +42,7 @@ pub fn draw(mut v: web.View<()>, c: Chart) {
                     v.el("tr") { v =>
                         v.el("th") { v => v.attr("scope", "row"); v.text(r.name) }
                         v.el("td") { v =>
-                            txt(mut v, "span", "hid", "Blood ${number(r.blood)}, Rust ${number(r.rust)}")
+                            txt(mut v, "span", "hid", "${c.ours} ${number(r.blood)}, ${c.theirs} ${number(r.rust)}")
                             v.el("svg", decorative: true) { v =>
                                 bar(mut v, "blood", "2", "15", r.blood, most)
                                 bar(mut v, "rust", "24", "37", r.rust, most)
@@ -54,7 +55,7 @@ pub fn draw(mut v: web.View<()>, c: Chart) {
     }
 }
 
-/// `title: ..` and lines `row: name | blood | rust`. Nothing when a line is wrong: a test looks at every post.
+/// `title: ..`, if wanted `names: ours | theirs`, and lines `row: name | blood | rust`. Nothing when a line is wrong: a test looks at every post.
 pub fn chart_of(text: str) -> Option<Chart> {
     let c = Chart { title: "", rows: [] }
     for line in text.split("\n") {
@@ -65,6 +66,12 @@ pub fn chart_of(text: str) -> Option<Chart> {
             let blood = std.num.parse_u64(w[1]) ?? return .None
             let rust = std.num.parse_u64(w[2]) ?? return .None
             c.rows.push(Row { name: w[0].clone(), blood, rust })
+        } else if line.starts_with("names: ") {
+            let cells = line[7..line.len()].clone()
+            let w = [x.trim().clone() for x in cells.split("|")]
+            if w.len() != 2 { return .None }
+            c.ours = w[0].clone()
+            c.theirs = w[1].clone()
         } else if !line.trim().is_empty() { return .None }
     }
     if c.title.is_empty() || c.rows.is_empty() { .None } else { .Some(c) }

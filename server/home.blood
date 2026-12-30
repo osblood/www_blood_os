@@ -3,16 +3,15 @@ namespace www
 
 priv struct Spot { priv p: Program, priv x: u64, priv y: u64 }
 
-/// Seven programs left and right of the heart, on a field of 1000 by 520; those in the middle stand further out.
+/// Eight programs left of the heart and the others right, on a field of 1000 by 520; those in the middle stand further out.
 priv fn spots() -> Vec<Spot> {
+    let around = [p.clone() for p in all_programs() if p.shown && p.name != "hrouter"]
+    let left: [u64] = [240, 160, 200, 110, 110, 200, 160, 240]
+    let right: [u64] = [235, 150, 200, 110, 200, 150, 235]
     let out: Vec<Spot> = []
-    let ins: [u64] = [235, 150, 200, 110, 200, 150, 235]
     let n: u64 = 0
-    for p in all_programs() {
-        if !p.shown || p.name == "hrouter" { continue }
-        let row = n % 7
-        let x = if n < 7 { ins[row] } else { 1000 - ins[row] }
-        out.push(Spot { p: p.clone(), x, y: 30 + row * 77 })
+    for p in around {
+        out.push(if n < 8 { Spot { p: p.clone(), x: left[n], y: 30 + n * 66 } } else { Spot { p: p.clone(), x: 1000 - right[(n - 8) % 7], y: 30 + (n - 8) * 77 } })
         n += 1
     }
     out
@@ -102,7 +101,7 @@ pub fn home(all: Vec<Post>, ideas: Vec<Article>) -> Vec<u8> {
                 picture(mut v, Picture { file: "biz-map.webp", alt: "A company in the middle with 22 links around it", line: "hbiz: how everything in a company hangs together." })
                 picture(mut v, Picture { file: "office-sheet.webp", alt: "Blood Office with a household budget in a sheet and a chart beside it", line: "hoffice: a real Excel file." })
             }
-            v.div(class: "acts below") { v => to(mut v, "/programs/", "btn", "All seventeen programs")
+            v.div(class: "acts below") { v => to(mut v, "/programs/", "btn", "All eighteen programs")
             }
         } }
 

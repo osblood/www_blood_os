@@ -1,6 +1,6 @@
 title: Agents that ask first
 line: Assume that a model can be talked into anything. Then build it so that this does not matter.
-apps: blood_agent,hreflex
+apps: hagent,hreflex
 ---
 ## The rule
 

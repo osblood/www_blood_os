@@ -101,3 +101,10 @@ for i, (t, l, r) in enumerate([("Your browser", ["https"], False), ("Front door"
     d.box(20 + i * 188, 70, 164, 110, t, l, r)
     if i: d.line((20 + i * 188 - 24, 125), (20 + i * 188 - 2, 125))
 d.head(20, 20, "HOW THIS PAGE CAME TO YOU"); d.text(20, 232, "The program that made this page has one Unix socket and opens no port."); d.text(20, 254, "It reads nothing from the disk: every page was made when it started."); d.save()
+
+d = Drawing("foundry", 960, 400, "Three Heroes that each hold the whole repository")
+for x, y, n, t in [(20, 30, "Your Hero", "at home"), (650, 30, "A friend", "another country"), (335, 250, "The office", "off since Friday")]:
+    d.box(x, y, 290, 116, n, [t, "code, history, issues,", "board: all of it"], n == "Your Hero")
+d.line((310, 75), (648, 75)); d.line((650, 105), (312, 105)); d.text(480, 62, "over Mycelium, key to key", 13, INK, False, True)
+d.line((165, 146), (165, 308), (333, 308), red=False, dash=True); d.line((795, 146), (795, 308), (627, 308), red=False, dash=True)
+d.text(480, 390, "when it is back, it gets what it missed from whoever is there", 13, DIM, False, True); d.save()
