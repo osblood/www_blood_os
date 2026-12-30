@@ -136,11 +136,11 @@ test "every program has its page, and every page all that it names" {
     }
 }
 
-test "every picture of a window has one for a light page, but those of programs that have no dark look" {
+test "every picture of a window has one for a light page, but those of which there is only one" {
     for f in files_in() {
         if !f.name.ends_with(".webp") || f.name.ends_with("-light.webp") { continue }
         let name = f.name["assets/".len()..f.name.len()].clone()
-        if name.starts_with("office-") || name == "pub-site.webp" { continue }
+        if name.starts_with("office-") || name == "pub-site.webp" || name == "voice-window.webp" { continue }
         assert light_of(name) != name
         assert extent(light_of(name)) == extent(name)
     }
