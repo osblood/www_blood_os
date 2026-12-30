@@ -1,0 +1,7 @@
+target/
+/lib/
+server/gen/
+server/stamp.blood
+# made by scripts/assets.py from server/assets and server/posts
+server/pack.bin
+server/pack_files.blood

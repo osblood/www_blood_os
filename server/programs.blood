@@ -1,0 +1,67 @@
+/// The programs that we have in Blood. This list is also the heart on the first page.
+namespace www
+
+pub struct Program {
+    /// What you type.
+    pub name: str,
+    pub repo: str,
+    pub what: str,
+    pub state: str,
+    pub group: str,
+    /// Has a place around the heart.
+    pub shown: bool = true,
+}
+
+priv const WORK: str = "To work with"
+priv const BASE: str = "Underneath"
+priv const MAKE: str = "To build with"
+
+pub fn all_programs() -> Vec<Program> {
+    [
+        Program { name: "hnav", repo: "blood_navigator", group: WORK, what: "The Navigator: one native window for all services, files and books of your Hero. No web view.", state: "Works. Its window is drawn with PoraUI." },
+        Program { name: "hoffice", repo: "blood_office", group: WORK, what: "Word, Excel and PowerPoint files, for people and for agents. What you do not change stays in the file, byte for byte.", state: "Reads, edits and saves all three. Not all of Office is there." },
+        Program { name: "hboard", repo: "blood_whiteboard", group: WORK, what: "Whiteboards to work on together, with comments, votes and versions.", state: "Works, on a new and shorter contract of its own." },
+        Program { name: "hplanner", repo: "blood_planner", group: WORK, what: "Projects, boards, plans, money and time.", state: "Same calls and same stored file as the Rust one." },
+        Program { name: "hbiz", repo: "blood_business", group: WORK, what: "Customers, deals, contracts, invoices, books and people. Our largest service, with 13 domains.", state: "Same calls and same stored file as the Rust one." },
+        Program { name: "hcommunicator", repo: "blood_communicator", group: WORK, what: "Contacts, calendar, mail and messages, with four windows: hmail, hchat, hcal and hcontacts.", state: "Works, and does it in another way than the Rust one." },
+        Program { name: "hcode", repo: "blood_code", group: WORK, what: "A workbench for code: repositories, files, changes, jobs and skills.", state: "A port of hero_code, with a window." },
+        Program { name: "hrouter", repo: "blood_router", group: BASE, what: "The heart. It finds the service that you ask for, checks who asks, and passes the call on.", state: "Runs beside the Rust one. Some parts are not ported yet." },
+        Program { name: "hproxy", repo: "blood_proxy", group: BASE, what: "The way in from the web. It gives a service a name, and lets visitors in.", state: "Runs beside the Rust one. It has no certificates of its own yet." },
+        Program { name: "hfoundry", repo: "blood_foundry", group: BASE, what: "A repository with its whole history in one SQLite file.", state: "Reads and writes the same files as the Rust one." },
+        Program { name: "hreflex", repo: "blood_reflex", group: BASE, what: "Turns a request into a checked flow, and runs it.", state: "Does the real work on one of our own machines since 30 December 2026." },
+        Program { name: "blood_agent", repo: "blood_agent", group: BASE, what: "An agent with a job. What it wants to write or send waits for your yes.", state: "Early. The first four phases of its plan work." },
+        Program { name: "hdocs", repo: "blood_doc_generator", group: MAKE, what: "Books from folders of Markdown: HTML, EPUB, Word and PDF. It made our manual.", state: "Works." },
+        Program { name: "hpub", repo: "blood_publisher", group: MAKE, what: "Finds the books in your repositories, and keeps them on the web, up to date.", state: "Works." },
+        Program { name: "hlab", repo: "blood_lab", group: MAKE, what: "Installs and builds all the rest, and brings it up to date.", state: "Works. This is where you start." },
+        Program { name: "hoschema", repo: "blood_oschema", group: MAKE, what: "Makes a service, its client and its list of methods from a schema.", state: "Works. Our services are made with it.", shown: false },
+        Program { name: "blood_buildmaster", repo: "blood_buildmaster", group: MAKE, what: "Takes a request for a build, keeps the log, and can try the result in a fresh container.", state: "Works.", shown: false },
+    ]
+}
+
+pub fn code_link(mut v: web.View<()>, p: Program, s: str) {
+    let label = "The code of ${p.name}"
+    v.el("a", label: label) { v => v.attr("href", "$FORGE/${p.repo}"); v.text(s) }
+}
+
+pub fn programs() -> Vec<u8> {
+    page("Programs: Blood OS", "What we ported to Blood so far, and how far each program is.", "/programs/") { v =>
+        opening(mut v, Title { before: "What runs in ", marked: "Blood", after: " today." }, "Each of these is one program file with its server, its commands and its schemas inside. The names are what you type. Under each one stands how far it really is.")
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            for g in [WORK, BASE, MAKE] {
+                v.div(class: "group") { v =>
+                    txt(mut v, "h2", "", g)
+                    v.ul(class: "list") { v =>
+                        for p in all_programs() {
+                            if p.group != g { continue }
+                            v.li { v =>
+                                txt(mut v, "h3", "", p.name)
+                                v.div { v => txt(mut v, "p", "", p.what); txt(mut v, "p", "state", p.state) }
+                                code_link(mut v, p, "Code")
+                            }
+                        }
+                    }
+                }
+            }
+        } }
+    }
+}

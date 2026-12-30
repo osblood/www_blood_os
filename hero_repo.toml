@@ -1,0 +1,31 @@
+# hero_repo.toml — www_blood_os
+
+name        = "www_blood_os"
+display     = "Blood OS website"
+description = "The public website of Blood OS, made with blood-web and served over binary RPC."
+status      = "construction"
+forge_org   = "blood_code"
+forge_repo  = "www_blood_os"
+forge_repo_branch = "development"
+
+[[services]]
+name = "www_blood_os"
+# The code is in server/. hero_router looks for the schemas here, in `oschema`, a link to `oschemas`.
+path = "services/www_blood_os"
+display = "Blood OS website"
+description = "The public website of Blood OS, made with blood-web and served over binary RPC."
+version = "0.1.0"
+status = "construction"
+prefix = ""
+purpose = ["rpc"]
+implementation = "other"
+# It has one socket, rpc_bin.sock, and that is not declared: hero_router would take another name than
+# `rpc` as another service. Without one it takes the name of the repo.
+sockets = []
+dioxuswidgets = []
+dependencies = []
+
+[[services.binaries]]
+name = "www_blood_os"
+server_args = ["--server"]
+description = "The server (--server) and the command line."

@@ -1,0 +1,101 @@
+/// The whole site as a visitor gets it.
+namespace www
+
+priv fn ask(path: str, move headers: Vec<webrpc.http.Header>) -> webrpc.Ask { webrpc.Ask { method: "GET", path: path.clone(), query: "", headers, body: [] } }
+
+priv fn head(r: webrpc.Reply, name: str) -> str {
+    for h in r.headers { if h.name == name { return h.value.clone() } }
+    ""
+}
+
+/// All that stands in `text` between `before` and the next quote.
+priv fn all_after(text: str, before: str) -> Vec<str> {
+    let out: Vec<str> = []
+    let parts = text.split(before)
+    let first = true
+    for p in parts {
+        if first { first = false; continue }
+        out.push(p[0..p.find("\"") ?? p.len()].clone())
+    }
+    out
+}
+
+test "every page is there, and every link and file in it" {
+    provide { Pack } {
+        let s = build()
+        for path in ["/", "/programs/", "/results/", "/start/", "/community/", "/about/", "/blog/", "/blog/day-one/", "/blog/router/", "/blog/sixteen-minutes/"] {
+            let r = answer(s, ask(path, []))
+            assert r.status == 200
+            assert head(r, "content-type") == "text/html; charset=utf-8"
+        }
+        for (path, p) in s.pages.entries() {
+            if !p.kind.starts_with("text/html") || p.book { continue }
+            let text = std.text.from_utf8_lossy(p.plain)
+            for to in all_after(text, "href=\"") {
+                if to.starts_with("/") && !s.pages.contains(to) { assert "$path: $to" == "" }
+            }
+            for to in all_after(text, "src=\"") { if !s.pages.contains(to) { assert "$path: $to" == "" } }
+            // The rules for the browser forbid a style in the page.
+            assert !text.contains(" style=\"")
+            assert text.split("<h1").len() <= 2
+        }
+    }
+}
+
+test "every post is read, and every chart in it" {
+    provide { Pack } {
+        let files: u64 = 0
+        for f in files_in() {
+            if !f.name.starts_with("posts/") { continue }
+            files += 1
+            let text = std.text.from_utf8_lossy(file(f.name))
+            assert post_of(f.name, text) is .Some(_)
+            for part in text.split("```chart\n")[1..] {
+                let lines = part[0..part.find("```") ?? 0].clone()
+                assert chart_of(lines) is .Some(_)
+            }
+        }
+        assert files == posts().len()
+        assert posts()[posts().len() - 1].slug == "day-one"
+    }
+}
+
+test "a page that is not there, another method, a missing slash" {
+    provide { Pack } {
+        let s = build()
+        assert answer(s, ask("/nope", [])).status == 404
+        assert answer(s, ask("/../etc/passwd", [])).status == 404
+        let post = ask("/", [])
+        post.method = "POST"
+        assert answer(s, post).status == 405
+        let r = answer(s, ask("/blog", []))
+        assert r.status >= 301 && r.status <= 308
+        assert head(r, "location") == "/blog/"
+    }
+}
+
+test "a browser keeps what it has, and gets it packed when it can" {
+    provide { Pack } {
+        let s = build()
+        let gz = webrpc.header("accept-encoding", "gzip, br")
+        let small = answer(s, ask("/", [gz.clone()]))
+        assert head(small, "content-encoding") == "gzip"
+        let plain = answer(s, ask("/", []))
+        assert head(plain, "content-encoding") == ""
+        assert head(plain, "etag") != head(small, "etag")
+        let again = answer(s, ask("/", [webrpc.header("if-none-match", head(plain, "etag"))]))
+        assert again.status == 304
+        assert answer(s, ask("/", [webrpc.header("if-none-match", "\"old\"")])).status == 200
+        assert head(answer(s, ask(at("site.css"), [])), "cache-control").contains("immutable")
+        assert head(plain, "content-security-policy").contains("script-src 'self'")
+    }
+}
+
+test "numbers and charts" {
+    assert number(7) == "7" && number(999) == "999" && number(1000) == "1,000" && number(1234567) == "1,234,567"
+    assert chart_of("title: T\nrow: a | 1 | 2\n") is .Some(_)
+    assert chart_of("title: T\nrow: a | 1\n") is .None
+    assert chart_of("title: T\nrow: a | x | 2\n") is .None
+    assert chart_of("row: a | 1 | 2\n") is .None
+    assert post_of("posts/2026-12-28-x.md", "title: only this\n---\ntext") is .None
+}

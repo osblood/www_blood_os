@@ -1,0 +1,100 @@
+/// The wiring of the service, and its own commands. The standard commands are in the library `command_line`.
+namespace www
+
+pub const NAME: str = "www_blood_os"
+pub const VERSION: str = "0.1.0"
+priv const ABOUT: str = "The website of Blood OS"
+
+priv const OWN: str = "
+  pages                what is on the site
+  fetch PATH           what the running site answers
+  export DIR           write the whole site as files, for any web server
+"
+
+/// `COMMIT` is in `stamp.blood`, which `make` writes.
+priv fn about(carried: rpcbin.Carried) -> command_line.About { command_line.About { name: NAME, version: VERSION, line: ABOUT, commit: COMMIT, own: OWN, carried: carried.clone() } }
+
+priv layer Web(s: Site): webrpc.Site { fn answer(ask: webrpc.Ask) -> webrpc.Reply fails { rpcbin.Fault } { www.answer(s, ask) } }
+
+/// Everybody may read the site, and there is nothing else here to call.
+priv layer App(s: Site, held: std.sync.Mutex<webrpc.http.Held>): rpcbin.Handler needs { std.sys.Fs, std.sys.Clock, std.sys.Random } {
+    fn run(index: u64, who: rpcbin.SessionInfo, params: Vec<u8>) -> Vec<u8> fails { rpcbin.Fault, rpcbin.Malformed } {
+        provide { Web(s) } { provide { webrpc.http.HttpApi.Live(held) } { webrpc.rpc_dispatch(index, who, params)? } }
+    }
+    fn follow(index: u64, who: rpcbin.SessionInfo, query: rpcbin.Query) -> rpcbin.Follow fails { rpcbin.Fault, rpcbin.Malformed } { rpcbin.no_stream()? }
+}
+
+priv fn run(server: rpcbin.Server, s: Site, held: view std.sync.Mutex<webrpc.http.Held>, bus: rpcbin.Bus, watch: std.sys.SignalWatcher) -> u8
+    needs { std.sys.Signals, std.sys.Net, std.sys.Fs, std.sys.Clock, std.sys.Poll, std.sys.Random, std.sys.Stdio, std.tasks.Tasks }
+{ provide { App(s, held) } { rpcbin.serve_until_told(server, bus, watch) } }
+
+priv fn serve(about: command_line.About) -> u8
+    needs { Pack, std.sys.Signals, std.sys.Env, std.sys.Net, std.sys.Fs, std.sys.Clock, std.sys.Poll, std.sys.Random, std.sys.Stdio, std.tasks.Tasks }
+{
+    let server = rpcbin.Server { path: rpcbin.socket_of(NAME), router: rpcbin.router(), service: NAME, version: VERSION, commit: about.commit_bytes(), methods: webrpc.rpc_methods(NAME), carried: about.carried.clone() }
+    let watch = rpcbin.stop_signals() catch { std.sys.IoError { kind, .. } => { std.sys.Stdio.eprintln("$NAME: $kind"); return 1 } }
+    let held = std.sync.Mutex.new(webrpc.http.Held.new())
+    let bus = rpcbin.Bus.new()
+    let code = run(server, build(), held, bus, watch)
+    rpcbin.Bus.close(move bus)
+    webrpc.http.Held.close(std.sync.Mutex.into_inner(move held))
+    std.sys.Signals.close(move watch) ?? ()
+    code
+}
+
+/// The site as files. Its redirects and headers are not in it.
+priv fn export(dir: str) -> u8 needs { Pack, std.sys.Fs, std.sys.Stdio } {
+    let s = build()
+    try {
+        for (path, p) in s.pages.entries() {
+            let to = if path == "/404" { "$dir/404.html" } else if path.ends_with("/") { "$dir${path}index.html" } else { "$dir$path" }
+            std.sys.Fs.make_dir_all(to[0..to.rfind("/") ?? 0])?
+            std.sys.Fs.write(to, p.plain)?
+        }
+    } catch { std.sys.IoError { kind, path } => { std.sys.Stdio.eprintln("$path: $kind"); return 1 } }
+    command_line.say("${s.pages.len()} files in $dir")
+    0
+}
+
+priv fn fetch(path: str) -> u8 needs { webrpc.http.HttpApi, std.sys.Stdio } fails { rpcbin.Fault } {
+    let r = webrpc.http.HttpApi.http_request(webrpc.http.Request { method: "GET", path: path.clone(), body: rpcbin.Bin { bytes: [] } })?
+    std.sys.Stdio.eprintln("${r.status}")
+    for h in r.headers { std.sys.Stdio.eprintln("${h.name}: ${h.value}") }
+    std.sys.Stdio.write_out(r.body.bytes) ?? ()
+    if r.more is .Some(more) {
+        let at = r.body.bytes.len()
+        while true {
+            let part = webrpc.http.HttpApi.http_read(webrpc.http.BodyRead { more: more.clone(), offset: at })?
+            std.sys.Stdio.write_out(part.data.bytes) ?? ()
+            at += part.data.bytes.len()
+            if part.last { break }
+        }
+    }
+    if r.status < 400 { 0 } else { 1 }
+}
+
+priv fn call(path: str) -> u8 needs { std.sys.Net, std.sys.Env, std.sys.Stdio } {
+    try {
+        let peer = command_line.connect(NAME)?
+        defer { command_line.disconnect(peer) ?? () }
+        provide { webrpc.http.HttpApi.Remote(peer) } { fetch(path)? }
+    } catch { rpcbin.Fault { text, .. } => { std.sys.Stdio.eprintln(text); 1 } }
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host, std.tasks.PoolTasks, Pack } {
+        let args = std.os.args()
+        let about = about(provide { Inside } { carried() })
+        if command_line.standard(about, args) is .Some(code) { return code }
+        if args == ["--server"] { return provide { std.sys.Signals.Live } { serve(about) } }
+        if args == ["pages"] {
+            let all = [p.clone() for (p, _) in build().pages.entries()]
+            all.sort_by { a, b => std.text.cmp(a, b) }
+            for p in all { command_line.say(p) }
+            return 0
+        }
+        if args.len() == 2 && args[0] == "fetch" { return call(args[1]) }
+        if args.len() == 2 && args[0] == "export" { return export(args[1]) }
+        command_line.wrong_command(NAME)
+    }
+}

@@ -1,0 +1,86 @@
+/// The blog. A post is one file in server/posts, `<date>-<name>.md`: lines `title:`, `line:`, `date:` and `by:`,
+/// a line `---`, and Markdown. A block ```chart becomes bars, see chart.blood.
+namespace www
+
+pub struct Post { pub slug: str, pub title: str = "", pub line: str = "", pub date: str = "", pub by: str = "", pub text: str = "" }
+
+priv const FENCE: str = "```chart\n"
+
+pub fn post_of(name: str, text: str) -> Option<Post> {
+    // posts/2026-12-28-day-one.md
+    if name.len() < 21 || !name.starts_with("posts/") || !name.ends_with(".md") { return .None }
+    let p = Post { slug: name[17..name.len() - 3].clone() }
+    let cut: Option<u64> = try text.find("\n---\n")
+    let .Some(i) = cut else { return .None }
+    let head = text[0..i].clone()
+    for l in head.split("\n") {
+        if l.starts_with("title: ") { p.title = l[7..l.len()].clone() }
+        if l.starts_with("line: ") { p.line = l[6..l.len()].clone() }
+        if l.starts_with("date: ") { p.date = l[6..l.len()].clone() }
+        if l.starts_with("by: ") { p.by = l[4..l.len()].clone() }
+    }
+    p.text = text[i + 5..text.len()].clone()
+    if p.title.is_empty() || p.line.is_empty() || p.date.is_empty() || p.by.is_empty() { .None } else { .Some(p) }
+}
+
+/// The newest first.
+pub fn posts() -> Vec<Post> needs { Pack } {
+    let all: Vec<(str, Post)> = []
+    for f in files_in() {
+        if f.name.starts_with("posts/") && post_of(f.name, std.text.from_utf8_lossy(file(f.name))) is .Some(p) { all.push((f.name.clone(), p)) }
+    }
+    all.sort_by { a, b => std.text.cmp(b.0, a.0) }
+    [p.clone() for (_, p) in all]
+}
+
+pub fn list(mut v: web.View<()>, all: Vec<Post>, most: u64) {
+    v.ul(class: "posts") { v =>
+        for i in 0..std.num.min(most, all.len()) {
+            let p = all[i].clone()
+            v.li { v => v.link("/blog/${p.slug}/") { v =>
+                txt(mut v, "time", "", p.date)
+                v.div { v => txt(mut v, "h3", "", p.title); txt(mut v, "p", "", p.line) }
+            } }
+        }
+    }
+}
+
+pub fn blog(all: Vec<Post>) -> Vec<u8> {
+    page("Blog: Blood OS", "What we build in Blood, what we measure, and what goes wrong.", "/blog/") { v =>
+        opening(mut v, Title { before: "Notes from the ", marked: "port", after: "." }, "What we build, what we measure and what goes wrong. With the numbers that do not flatter us.")
+        v.section(class: "band") { v => v.div(class: "inner") { v => list(mut v, all, 1000) } }
+    }
+}
+
+/// The Markdown, and the charts in it.
+pub fn body(mut v: web.View<()>, text: str) {
+    let rest = text.clone()
+    while true {
+        let start: Option<u64> = try rest.find(FENCE)
+        let .Some(i) = start else { break }
+        v.html(web.Html.trusted(md.to_html(rest[0..i])))
+        let after = rest[i + FENCE.len()..rest.len()].clone()
+        let end = after.find("```") ?? after.len()
+        let lines = after[0..end].clone()
+        if chart_of(lines) is .Some(c) { draw(mut v, c) }
+        rest = after[std.num.min(end + 3, after.len())..after.len()].clone()
+    }
+    v.html(web.Html.trusted(md.to_html(rest)))
+}
+
+pub fn blog_post(p: Post) -> Vec<u8> {
+    page("${p.title}: Blood OS", p.line, "/blog/") { v =>
+        v.el("article", class: "post") { v =>
+            v.section(class: "band") { v => v.div(class: "inner stack") { v =>
+                txt(mut v, "h1", "", p.title)
+                txt(mut v, "p", "lead", p.line)
+                txt(mut v, "p", "by", "${p.date}. ${p.by}")
+            } }
+            v.section(class: "band") { v => v.div(class: "inner") { v => v.div(class: "prose") { v => body(mut v, p.text) } } }
+        }
+        v.section(class: "band") { v => v.div(class: "inner acts") { v =>
+            to(mut v, "/blog/", "btn", "All posts")
+            to(mut v, "$FORGE/www_blood_os/issues", "btn", "Tell us what you think")
+        } }
+    }
+}

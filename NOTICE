@@ -1,0 +1,9 @@
+www_blood_os
+Copyright 2026 Incubaid NV, Belgium
+
+Written by Incubaid NV, Belgium, and first published in December 2026.
+Licensed under the Apache License, Version 2.0: see LICENSE.
+
+server/assets/blood-tap.js is from blood-web, Copyright (c) 2026 Anomaly, MIT: licences/blood-web-MIT.txt.
+server/assets/geist.woff2 and geist-mono.woff2 are Geist, Copyright 2024 The Geist Project Authors, SIL Open
+Font License 1.1: licences/geist-OFL.txt.

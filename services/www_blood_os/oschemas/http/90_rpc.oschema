@@ -1,0 +1,10 @@
+service HttpApi {
+  version:     "1.0.0"
+  description: "An HTTP server as calls"
+
+  http_request(req: Request)     -> Response
+  http_read(req: BodyRead)       -> BodyPart error: Gone
+  http_upload(part: UploadPart)  -> str error: Gone | TooLarge   # id, for the next part and for Request.upload
+  http_drop(id: str)             -> bool                         # frees a body or an upload early
+  http_follow(follow: str)       @sse(emits = ["http.data", "http.end"], filter = "follow", done = "http.end")  # data: {"text": str}
+}

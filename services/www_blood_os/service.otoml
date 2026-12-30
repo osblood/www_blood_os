@@ -1,0 +1,16 @@
+format      = "hero.service/1"
+name        = "www_blood_os"
+title       = "Blood OS website"
+line        = "The website of Blood OS"
+description = "The public website of Blood OS: what we ported to the language Blood, what we measured, the blog and how to join. A hero_proxy or blood_proxy puts a name on it."
+status      = "construction"
+tags        = []
+
+[[programs]]
+name = "www_blood_os"
+kind = "daemon"
+dir  = "server"
+line = "The server (--server) and the command line."
+
+[run]
+args = ["--server"]

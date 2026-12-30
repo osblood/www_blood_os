@@ -1,0 +1,112 @@
+/// What every page has: the head, the bar on top, the foot; and the small pieces that pages are made of.
+namespace www
+
+pub const FORGE: str = "https://forge.ourworld.tf/blood_code"
+pub const BLOOD: str = "https://blood-lang.org"
+pub const PORA: str = "https://porabuild.com"
+
+pub fn txt(mut v: web.View<()>, tag: str, class: str, s: str) { v.el(tag, class: class) { v => v.text(s) } }
+
+pub fn to(mut v: web.View<()>, href: str, class: str, s: str) { v.link(href, class: class) { v => v.text(s) } }
+
+/// A title with some words on red.
+pub struct Title { pub before: str, pub marked: str, pub after: str = "" }
+
+/// A thing with a name, a line about it, and a link.
+pub struct Item { pub name: str, pub line: str, pub href: str, pub link: str }
+
+pub struct Picture { pub file: str, pub w: str, pub h: str, pub alt: str, pub line: str }
+
+pub fn title(mut v: web.View<()>, tag: str, t: Title) {
+    v.el(tag) { v =>
+        v.text(t.before)
+        txt(mut v, "span", "mark", t.marked)
+        v.text(t.after)
+    }
+}
+
+/// The opening of a page that is not the first.
+pub fn opening(mut v: web.View<()>, t: Title, lead: str) {
+    v.section(class: "band") { v => v.div(class: "inner stack") { v =>
+        title(mut v, "h1", t)
+        txt(mut v, "p", "lead", lead)
+    } }
+}
+
+pub fn picture(mut v: web.View<()>, p: Picture) {
+    v.el("figure") { v =>
+        v.el("img") { v => v.attr("src", at(p.file)); v.attr("alt", p.alt); v.attr("width", p.w); v.attr("height", p.h); v.attr("loading", "lazy") }
+        txt(mut v, "figcaption", "", p.line)
+    }
+}
+
+/// Lines to type, with a button that copies them.
+pub fn command(mut v: web.View<()>, lines: str) {
+    v.div(class: "cmd") { v =>
+        v.pre { v => v.code { v => v.text(lines) } }
+        v.el("button", label: "Copy these lines") { v => v.attr("type", "button"); v.tap(.Copy { text: lines.clone(), done: "Copied" }); v.text("Copy") }
+    }
+}
+
+priv fn drop(mut v: web.View<()>) {
+    v.el("svg", decorative: true) { v =>
+        v.attr("viewBox", "0 0 20 26")
+        v.el("path") { v => v.attr("d", "M10 0C6 7.500 0 12 0 17a10 9.500 0 0 0 20 0C20 12 14 7.500 10 0Z"); v.attr("fill", "#dc1f3a") }
+    }
+}
+
+priv fn top(mut v: web.View<()>, here: str) {
+    let all: Vec<(str, str)> = [("/programs/", "Programs"), ("/results/", "Results"), ("/blog/", "Blog"), ("/start/", "Start"), ("/community/", "Community")]
+    v.header(class: "top") { v =>
+        v.link("/", class: "brand") { v => drop(mut v); v.span { v => v.text("Blood OS") } }
+        v.nav(label: "Main") { v =>
+            for (path, name) in all {
+                v.link(path) { v => if path == here { v.attr("aria-current", "page") }; v.text(name) }
+            }
+        }
+    }
+}
+
+priv fn links(mut v: web.View<()>, name: str, all: Vec<(str, str)>) {
+    v.div { v =>
+        txt(mut v, "h2", "", name)
+        v.ul { v => for (href, s) in all { v.li { v => to(mut v, href, "", s) } } }
+    }
+}
+
+priv fn foot(mut v: web.View<()>) {
+    v.footer(class: "foot") { v => v.div(class: "inner") { v =>
+        v.div { v =>
+            txt(mut v, "h2", "", "Blood OS")
+            v.p { v => v.text("Made by the open-source team of "); to(mut v, "https://ourworld.tf", "", "OurWorld"); v.text(". Apache 2.0, copyright 2026 Incubaid NV, Belgium.") }
+            v.p { v => v.text("Blood is made by Anomaly, and PoraUI by Porabuild. We are fans, and not part of either.") }
+        }
+        links(mut v, "Here", [("/programs/", "Programs"), ("/results/", "Results"), ("/blog/", "Blog"), ("/manual/", "Manual"), ("/about/", "Who we are")])
+        links(mut v, "Built with", [(BLOOD, "The language Blood"), ("https://porabuild.com/poraui", "PoraUI"), ("https://github.com/anomalyco/blood-web", "blood-web")])
+        links(mut v, "Take part", [("/start/", "Start"), ("/community/", "Community"), (FORGE, "All our code"), ("$FORGE/www_blood_os", "The code of this site")])
+    } }
+}
+
+/// A whole page. `here`: its place in the bar on top.
+pub fn page(name: str, line: str, here: str, body: (mut web.View<()>) -> ()) -> Vec<u8> {
+    let head = web.Head {
+        title: name, description: line, color_scheme: "dark", theme_color: "#0a0a0a",
+        styles: [at("site.css"), "/spots.css"], preload_fonts: [at("geist.woff2")],
+        icons: web.Icons { svg: "/favicon.svg" },
+        social: web.Social { site_name: "Blood OS" },
+        more: [web.Head.Tag { kind: "script", attrs: [("src", at("blood-tap.js")), ("defer", "")], body: "" }],
+    }
+    web.page_bytes(head) { v =>
+        to(mut v, "#main", "skip", "Go to the text")
+        top(mut v, here)
+        v.main(id: "main") { v => body(mut v) }
+        foot(mut v)
+    }
+}
+
+pub fn not_there() -> Vec<u8> {
+    page("Not found: Blood OS", "This page is not here.", "") { v =>
+        opening(mut v, Title { before: "This page has ", marked: "bled out", after: "." }, "There is nothing at this address. The first page knows the way.")
+        v.section(class: "band") { v => v.div(class: "inner") { v => to(mut v, "/", "btn main", "Go to the first page") } }
+    }
+}

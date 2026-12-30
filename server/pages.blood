@@ -1,0 +1,155 @@
+/// Results, start, community and who we are.
+namespace www
+
+priv fn step(mut v: web.View<()>, name: str, line: str, lines: str) {
+    v.li { v => v.div(class: "stack") { v =>
+        txt(mut v, "h2", "", name)
+        txt(mut v, "p", "", line)
+        if !lines.is_empty() { command(mut v, lines) }
+    } }
+}
+
+priv fn point(mut v: web.View<()>, i: Item) {
+    v.li { v =>
+        txt(mut v, "h3", "", i.name)
+        txt(mut v, "p", "", i.line)
+        to(mut v, i.href, "", i.link)
+    }
+}
+
+pub fn results() -> Vec<u8> {
+    page("Results: Blood OS", "Blood and Rust side by side: the router, the proxy and hero_reflex, with where Blood does worse.", "/results/") { v =>
+        opening(mut v, Title { before: "Blood and Rust, ", marked: "side by side", after: "." }, "The same service in two languages, with the same requests. All of this was measured on 30 December 2026, on one machine with 16 processors that also did other work.")
+        v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
+            v.div(class: "stack") { v =>
+                txt(mut v, "h2", "", "The proxy")
+                txt(mut v, "p", "lead", "Every visitor of a website of ours comes through it. For a small answer it needs between a fifth and a third of the processor time.")
+                to(mut v, "$FORGE/blood_proxy/src/branch/development/docs/performance.md", "", "All numbers of the proxy")
+            }
+            draw(mut v, Chart { title: "Processor time per request, in microseconds. Lower is better.", rows: [
+                Row { name: "100 bytes, 8 visitors", blood: 69, rust: 325 }, Row { name: "100 bytes, 256 visitors", blood: 81, rust: 284 },
+                Row { name: "file of 4 kB", blood: 92, rust: 351 }, Row { name: "1 MB from a web server", blood: 577, rust: 1533 },
+            ] })
+        } }
+        v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
+            v.div(class: "stack") { v =>
+                txt(mut v, "h2", "", "The router")
+                txt(mut v, "p", "lead", "It also builds in about half a minute from nothing, against about ten minutes for the Rust one. That one holds more code.")
+                to(mut v, "/blog/router/", "", "The story of the router")
+            }
+            draw(mut v, Chart { title: "Size and memory of the router, in MB. Lower is better.", rows: [
+                Row { name: "the program", blood: 24, rust: 141 }, Row { name: "memory at rest", blood: 49, rust: 184 }, Row { name: "memory after the load", blood: 65, rust: 158 },
+            ] })
+        } }
+        v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
+            v.div(class: "stack") { v =>
+                txt(mut v, "h2", "", "hero_reflex")
+                txt(mut v, "p", "lead", "It checks and runs flows. We let 24 callers work on it for sixteen minutes without a pause.")
+                to(mut v, "/blog/sixteen-minutes/", "", "What happened in those sixteen minutes")
+            }
+            draw(mut v, Chart { title: "Requests per second, 8 callers. Higher is better.", rows: [
+                Row { name: "read a flow", blood: 1543, rust: 1412 }, Row { name: "list 100 flows", blood: 672, rust: 302 },
+                Row { name: "check a flow", blood: 159, rust: 81 }, Row { name: "find 50 log lines", blood: 453, rust: 44 },
+            ] })
+        } }
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head") { v => title(mut v, "h2", Title { before: "Where Blood does ", marked: "worse", after: "" }) }
+            v.ul(class: "list") { v =>
+                point(mut v, Item { name: "Many at once", line: "After the long test, hero_reflex answered 642 small calls per second from 128 callers. Rust answered 5,283.", href: "$FORGE/blood_reflex/src/branch/development/docs/stability.md", link: "Report" })
+                point(mut v, Item { name: "Disk", line: "hero_reflex took 463 MB after sixteen minutes and Rust 97 MB. It had finished almost five times as many runs.", href: "$FORGE/blood_reflex/src/branch/development/docs/stability.md", link: "Report" })
+                point(mut v, Item { name: "Memory", line: "After its load test the proxy holds 79 MB. The Rust one holds 33 MB.", href: "$FORGE/blood_proxy/src/branch/development/docs/performance.md", link: "Report" })
+                point(mut v, Item { name: "Threads", line: "The Blood router has 224 threads and the Rust one 12.", href: "$FORGE/blood_router/src/branch/development/docs/performance.md", link: "Report" })
+            }
+        } }
+        v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
+            txt(mut v, "h2", "", "How to read these numbers")
+            v.div(class: "prose") { v =>
+                txt(mut v, "p", "", "This compares our own programs. It does not say which language is faster. Our Rust programs are built to be small (opt-level \"z\"). Built for speed they would use less processor time, and we have not measured how much.")
+                txt(mut v, "p", "", "When we ported a service we also knew it better than the first time. A part of the gain is that.")
+                txt(mut v, "p", "", "The machine was busy, so requests per second swing from run to run. Processor time per request swings least. The charts show the median; the reports also have the lowest and the highest.")
+                txt(mut v, "p", "", "The programs that measure are in the same repos. If you get other numbers, we would love to see them.")
+            }
+        } }
+        join(mut v)
+    }
+}
+
+pub fn start() -> Vec<u8> {
+    page("Start: Blood OS", "Install Blood OS on Linux or a Mac, or read the code first.", "/start/") { v =>
+        opening(mut v, Title { before: "From nothing to ", marked: "running", after: "." }, "Blood is pre-alpha, and so are we. Use a machine or an account where it does no harm when something breaks.")
+        v.section(class: "band") { v => v.div(class: "inner") { v => v.el("ol", class: "steps") { v =>
+            step(mut v, "Read the script", "It installs the language Blood, gets the repos that it needs, and builds hlab. A dry run only says what it would do.",
+                "curl -sSfL \"https://forge.ourworld.tf/api/v1/repos/blood_code/blood_lab/raw/scripts/hlab_build.sh?ref=development\" -o hlab_build.sh\nless hlab_build.sh\nbash hlab_build.sh --dry-run --only-hlab")
+            step(mut v, "Build hlab", "hlab is the tool that gets, builds and starts all the rest. All goes in ~/hero, and Blood itself in ~/.blood.", "bash hlab_build.sh --only-hlab")
+            step(mut v, "Install something", "Begin with the whiteboard, or see what else there is.", "~/hero/bin/hlab deployments\n~/hero/bin/hlab install hboard")
+            step(mut v, "Read on", "The manual tells how the parts fit together, how to call a service, and how to write one.", "")
+        }
+        v.div(class: "acts") { v => to(mut v, "/manual/", "btn main", "Open the manual"); to(mut v, FORGE, "btn", "All repos") } } }
+        v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
+            txt(mut v, "h2", "", "Or begin with this website")
+            v.div(class: "stack") { v =>
+                txt(mut v, "p", "lead", "It is a good one to read first: one small Blood program with all pages, fonts and pictures inside. It opens no port and reads no file. A proxy asks it for a page over a socket, and it answers.")
+                to(mut v, "$FORGE/www_blood_os", "", "The code of this site")
+            }
+        } }
+        join(mut v)
+    }
+}
+
+pub fn community() -> Vec<u8> {
+    page("Community: Blood OS", "How to take part in Blood OS: try, tell, measure, port, write.", "/community/") { v =>
+        opening(mut v, Title { before: "Come and ", marked: "bleed", after: " with us." }, "You do not have to be good at Blood. We began in December 2026 too, so we are all new here.")
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head") { v => txt(mut v, "h2", "", "Ways to take part") }
+            v.ul(class: "list") { v =>
+                point(mut v, Item { name: "Try it", line: "Install one program and use it for ten minutes. What you did not understand is worth as much to us as a crash.", href: "/start/", link: "Start" })
+                point(mut v, Item { name: "Tell us", line: "Open an issue in the repo of the program, with what you did and what you saw. If you are not sure where, use the one of this website.", href: "$FORGE/www_blood_os/issues", link: "Issues" })
+                point(mut v, Item { name: "Measure", line: "Run our tests on your machine. Numbers that are worse than ours are very welcome.", href: "/results/", link: "Results" })
+                point(mut v, Item { name: "Port a piece", line: "Pick a part that says that it is not there yet, and tell us in an issue that you begin.", href: "/programs/", link: "Programs" })
+                point(mut v, Item { name: "Write", line: "Write about what you learned with Blood. A post for this blog is one Markdown file.", href: "$FORGE/www_blood_os/src/branch/development/server/posts", link: "Posts" })
+                point(mut v, Item { name: "Say hello", line: "To write to a person at OurWorld, use e-mail.", href: "mailto:info@ourworld.tf", link: "info@ourworld.tf" })
+            }
+        } }
+        v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
+            txt(mut v, "h2", "", "How we treat each other")
+            v.div(class: "prose") { v =>
+                txt(mut v, "p", "", "Be kind, and be exact. Questions are fine, also simple ones. We say what we know, and we say when we do not know.")
+                txt(mut v, "p", "", "We show numbers with the way they were made. We thank the people whose work we use. Rust served us well and still runs most of Hero OS, so there is no language war here.")
+                v.p { v => v.text("For the language itself, go to its makers: the "); to(mut v, "https://discord.gg/blood-lang", "", "Discord of Blood"); v.text(" and its "); to(mut v, "https://github.com/anomalyco/blood", "", "repo"); v.text(". They ask for issues, and do not take pull requests.") }
+            }
+        } }
+        v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
+            txt(mut v, "h2", "", "What you may do with it")
+            v.div(class: "prose") { v =>
+                txt(mut v, "p", "", "Our Blood code is under the Apache License 2.0. Use it, change it, sell what you make with it. Keep the licence and the names in it.")
+                txt(mut v, "p", "", "What we use from others keeps its own licence. It is named in the file NOTICE of each repo.")
+            }
+        } }
+    }
+}
+
+pub fn about_us() -> Vec<u8> {
+    page("Who we are: Blood OS", "Blood OS is made by the open-source team of OurWorld.", "/about/") { v =>
+        opening(mut v, Title { before: "We are the open-source team of ", marked: "OurWorld", after: "." }, "OurWorld builds ventures for a digital world that people and communities can own themselves. We write open software for it.")
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head stack") { v =>
+                txt(mut v, "h2", "", "Our neighbours")
+                txt(mut v, "p", "lead", "OurWorld invents in its Labs, and brings that to a region with partners there. These are the companies closest to this work.")
+            }
+            v.div(class: "who") { v =>
+                thanks(mut v, Item { name: "Lhumina", line: "The home of Hero OS: an operating system made for agents and people together. Blood OS is a port of parts of it.", href: "https://lhumina.com", link: "lhumina.com" })
+                thanks(mut v, Item { name: "GeoMind", line: "Infrastructure software: an operating system for bare metal, and storage and networks that repair themselves.", href: "https://geomind.io", link: "geomind.io" })
+                thanks(mut v, Item { name: "Granite", line: "A joint venture of OurWorld and Bifrost Studio, for a sovereign cloud in Europe. Its first container went live in Copenhagen in December 2026.", href: "https://graniteinfra.ai", link: "graniteinfra.ai" })
+            }
+        } }
+        v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
+            txt(mut v, "h2", "", "Why in the open")
+            v.div(class: "prose") { v =>
+                txt(mut v, "p", "", "If your work and your data live on software, you should be able to read it, change it and keep it. So the code is open, and so are the results that we are not proud of.")
+                txt(mut v, "p", "", "Blood OS is an experiment of our team. It is not a product that you can buy, and Hero OS in Rust goes on.")
+                v.p { v => v.text("The copyright is with Incubaid NV, Belgium, whose work goes on in OurWorld. More about all of us is on "); to(mut v, "https://ourworld.tf", "", "ourworld.tf"); v.text(".") }
+            }
+        } }
+        join(mut v)
+    }
+}

@@ -1,0 +1,4 @@
+Workspace {
+    toolchain: "0.0.28"
+    members: ["server", "lib/rpcbin", "lib/command_line", "lib/webrpc"]
+}

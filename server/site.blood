@@ -1,0 +1,90 @@
+/// All pages and files, made once when the program starts, and the answer to a visitor. Nothing is read from
+/// the disk and nothing is kept about who comes by.
+namespace www
+
+pub struct Page {
+    pub path: str,
+    pub kind: str,
+    pub plain: Vec<u8>,
+    /// Empty when it is not worth it.
+    pub gz: Vec<u8> = [],
+    pub tag: str,
+    /// It has its hash in its address.
+    pub for_ever: bool = false,
+    pub status: u16 = 200,
+    /// A book made by hdocs, with style and scripts inside.
+    pub book: bool = false,
+}
+
+pub struct Site { pub pages: Map<str, Page> }
+
+priv const SAFE: str = "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+priv const SAFE_BOOK: str = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
+priv fn is_text(kind: str) -> bool { kind.starts_with("text/") || kind == "image/svg+xml" }
+
+priv fn page_of(path: str, kind: str, move plain: Vec<u8>) -> Page {
+    let tag = std.enc.hex_str(std.crypto.sha256(plain)[0..8])
+    let gz: Vec<u8> = if is_text(kind) { std.compress.gzip.compress(plain) } else { [] }
+    Page { path: path.clone(), kind: kind.clone(), plain, gz, tag }
+}
+
+priv fn Site.add(mut s: Site, move p: Page) { let _ = s.pages.insert(p.path.clone(), p) }
+
+pub fn build() -> Site needs { Pack } {
+    let s = Site { pages: Map.new() }
+    for f in files_in() {
+        if f.url.is_empty() || f.name == "assets/manual.html" { continue }
+        let p = page_of(f.url, webrpc.kind_of(f.name), file(f.name))
+        p.for_ever = true
+        s.add(p)
+    }
+    s.add(page_of("/spots.css", "text/css; charset=utf-8", std.bytes.of_str(spots_css())))
+    let html = "text/html; charset=utf-8"
+    let posts = posts()
+    s.add(page_of("/", html, home(posts)))
+    s.add(page_of("/programs/", html, programs()))
+    s.add(page_of("/results/", html, results()))
+    s.add(page_of("/start/", html, start()))
+    s.add(page_of("/community/", html, community()))
+    s.add(page_of("/about/", html, about_us()))
+    s.add(page_of("/blog/", html, blog(posts)))
+    for p in posts { s.add(page_of("/blog/${p.slug}/", html, blog_post(p))) }
+    let book = file("assets/manual.html")
+    if book.len() > 0 {
+        let b = page_of("/manual/", html, book)
+        b.book = true
+        s.add(b)
+    }
+    let none = page_of("/404", html, not_there())
+    none.status = 404
+    s.add(none)
+    s.add(page_of("/robots.txt", "text/plain; charset=utf-8", std.bytes.of_str("User-agent: *\nAllow: /\n")))
+    s.add(page_of("/favicon.svg", "image/svg+xml", file("assets/favicon.svg")))
+    s
+}
+
+/// `/blog` is meant to be `/blog/`.
+priv fn with_slash(s: Site, path: str) -> bool { !path.ends_with("/") && s.pages.contains("$path/") }
+
+pub fn answer(s: Site, ask: webrpc.Ask) -> webrpc.Reply {
+    if ask.method != "GET" && ask.method != "HEAD" { return webrpc.read_only() }
+    if with_slash(s, ask.path) { return webrpc.redirect("${ask.path}/") }
+    let p = s.pages.get_cloned(ask.path) ?? (s.pages.get_cloned("/404") ?? return webrpc.not_found())
+    let small = p.gz.len() > 0 && webrpc.takes_gzip(ask)
+    let tag = "\"${p.tag}${if small { "-gz" } else { "" }}\""
+    let headers = [
+        webrpc.header("etag", tag),
+        webrpc.header("cache-control", if p.for_ever { "public, max-age=31536000, immutable" } else { "no-cache" }),
+        webrpc.header("x-content-type-options", "nosniff"),
+        webrpc.header("referrer-policy", "strict-origin-when-cross-origin"),
+    ].to_vec()
+    if p.gz.len() > 0 { headers.push(webrpc.header("vary", "accept-encoding")) }
+    if p.kind.starts_with("text/html") { headers.push(webrpc.header("content-security-policy", if p.book { SAFE_BOOK } else { SAFE })) }
+    if p.status == 200 && ask.header("if-none-match") is .Some(have) && have.contains(tag) {
+        return webrpc.Reply { status: 304, headers, body: .Bytes { all: [] } }
+    }
+    headers.push(webrpc.header("content-type", p.kind))
+    if small { headers.push(webrpc.header("content-encoding", "gzip")) }
+    webrpc.Reply { status: p.status, headers, body: .Bytes { all: if small { p.gz.clone() } else { p.plain.clone() } } }
+}

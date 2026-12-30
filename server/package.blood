@@ -1,0 +1,14 @@
+/// The website of Blood OS as one program: its pages, its files, its server and its command line.
+Package {
+    name: "www"
+    entry: "www.main"
+    ffi: Ffi { symbols: ["hero_carried_*", "www_pack_*"], common: Link { c_sources: ["gen/carried.c", "pack.c"], include_dirs: ["gen", "."] } }
+    deps: [
+        Dep { name: "rpcbin" },
+        Dep { name: "command_line" },
+        Dep { name: "webrpc", caps: [.Fs, .Net, .Clock, .Random] },
+        Dep { name: "md", source: .Blood },
+        // No fork: this commit was tried on Blood 0.0.28, with all of its own tests.
+        Dep { name: "web", source: .Git { url: "https://github.com/anomalyco/blood-web.git", rev: "0d84474afe4b0c062e522461d82d74a4041ed02d", path: "pkg/web" } },
+    ]
+}

@@ -1,0 +1,48 @@
+# http — an HTTP server behind binary RPC: who calls it ends TLS and speaks HTTP to the browser
+
+Header = {
+  name:  str  # lower case
+  value: str
+}
+
+Request = {
+  method:  str       # GET, HEAD, POST, ..
+  path:    str       # as sent, still %-encoded; starts with /
+  query?:  str       # without ?
+  headers: [Header]
+  body:    obin      # at most 1 MiB, else upload
+  upload?: str       # id of http_upload; body is then empty
+}
+
+Response = {
+  status:  u16
+  headers: [Header]
+  body:    obin      # the first part
+  more?:   str       # the rest: http_read from body.len; ?=this is all
+  follow?: str       # never ends: http_follow gives what comes after body
+}
+
+BodyRead = {
+  more:   str
+  offset: u64
+}
+
+BodyPart = {
+  data: obin
+  last: bool
+}
+
+UploadPart = {
+  upload?: str   # ?=a new one
+  data:    obin  # at most 1 MiB
+}
+
+# -32000: unknown, or not used for a minute
+Gone = {
+  message: str
+}
+
+# -32001
+TooLarge = {
+  message: str
+}

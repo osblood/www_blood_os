@@ -1,0 +1,25 @@
+/// The files inside the program: style, fonts, pictures and the texts of the blog.
+namespace www
+
+/// The C side. Only `main` or a test can provide it.
+pub shareable extern service Pack { fn copy(mut out: [u8], at: u64) -> u64 = "www_pack_copy" }
+
+/// `url`: where it is served; empty when it is not.
+pub struct File { pub name: str, pub url: str, pub at: u64, pub size: u64 }
+
+pub fn file(name: str) -> Vec<u8> needs { Pack } {
+    for f in files_in() {
+        if f.name == name {
+            let out: Vec<u8> = Vec.filled(f.size, 0u8)
+            let _ = Pack.copy(mut out, f.at)
+            return out
+        }
+    }
+    []
+}
+
+/// The address of a file of server/assets. A test sees to it that every name is there.
+pub fn at(name: str) -> str {
+    for f in files_in() { if f.name == "assets/$name" { return f.url.clone() } }
+    "/missing/$name"
+}
