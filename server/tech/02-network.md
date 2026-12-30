@@ -1,6 +1,6 @@
 title: A network without a middle
 line: Two Heroes find each other, prove who they are, and call each other's services. No cloud, no VPN, no fixed address.
-apps: hrouter,hcommunicator
+apps: hmycelium,hrouter,hfoundry,hcommunicator
 ---
 ```drawing
 draw-network.svg | Two Heroes over the mesh | The window of Ann opens a socket on her own machine. It does not know that Bob is far away.
@@ -41,6 +41,10 @@ Knowing a key gives nothing. Bob must allow the key of Ann, and he says what for
 
 **This is not a race between two languages.** The Rust routers had discovery off, so their messages left the machine. It shows what a direct link is worth. Through both Blood routers we made 81,195 calls to a service of the other Hero, up to 7,230 a second, and none got lost.
 
+## And for every other program
+
+The node in the router carries the calls of Heroes. Since 30 December 2026 there is also [hmycelium](/programs/hmycelium/), the node as a program of its own. It gives the whole machine a network interface, so `ssh`, a browser or a database can use the network too, without knowing it.
+
 ## What is not in it
 
-QUIC, a network card for all programs, private networks and names. Those are in the Rust Mycelium. And between two machines far apart we have measured much less than on one.
+QUIC, private networks and names. Those are in the Rust Mycelium. And between two machines far apart we have measured much less than on one.

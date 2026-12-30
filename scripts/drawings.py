@@ -116,5 +116,14 @@ d.line((310, 75), (648, 75)); d.line((650, 105), (312, 105)); d.text(480, 62, "o
 d.line((165, 146), (165, 308), (333, 308), red=False, dash=True); d.line((795, 146), (795, 308), (627, 308), red=False, dash=True)
 d.text(480, 390, "when it is back, it gets what it missed from whoever is there", 13, DIM, False, True); d.save()
 
+d = Drawing("mycelium", 960, 470, "Two machines reach each other by the address of their key, over a node in between")
+d.head(20, 20, "YOUR LAPTOP, ON A TRAIN"); d.head(660, 20, "YOUR SERVER, AT HOME")
+d.box(20, 56, 280, 84, "Any program", ["ssh, a browser, a game,", "or one of ours"]); d.box(660, 56, 280, 84, "Any program", ["a database, a web page,", "or one of ours"])
+d.box(20, 186, 280, 126, "hmycelium", ["address from its key:", "4c2:91f:7a0:...", "seals each packet"], True); d.box(660, 186, 280, 126, "hmycelium", ["address from its key:", "5e1:3d8:b44:...", "opens each packet"], True)
+d.line((160, 140), (160, 184)); d.line((800, 186), (800, 142))
+d.line((300, 226), (658, 226)); d.text(480, 214, "directly, when that is possible", 13, INK, False, True)
+d.box(370, 330, 220, 84, "A node between", ["passes on what it", "cannot read"]); d.line((160, 312), (160, 372), (368, 372), red=False, dash=True); d.line((590, 372), (800, 372), (800, 314), red=False, dash=True)
+d.text(480, 450, "no company, no list of who is who, no address that somebody hands out", 13, DIM, False, True); d.save()
+
 for name in ("binary", "call"):  # drawn by hand
     (OUT / f"draw-{name}-light.svg").write_text(re.sub("#[0-9a-f]{6}", lambda m: LIGHT[m[0]], (OUT / f"draw-{name}.svg").read_text()))
