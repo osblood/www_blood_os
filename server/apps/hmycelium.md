@@ -45,6 +45,27 @@ A program can also send a message to a key: up to 16 MB, on a topic, with an ans
 
 [Foundry](/programs/hfoundry/) brings code from one Hero to another with messages like these, through the node in the router.
 
+## Measured beside the one in Rust
+
+Both nodes on one machine, one processor core for each, in the same minutes.
+
+```chart
+title: TCP through the network, in Mbit per second. Higher is better.
+row: one stream | 896 | 158
+row: eight streams | 904 | 131
+row: one stream, far away | 214 | 172
+```
+
+```chart
+title: 64 bytes there and back, in microseconds. Lower is better.
+row: the median | 77 | 269
+row: the slowest 1% | 1532 | 3112
+```
+
+"Far away" is made on the same machine: 20 ms there and back, and one packet in a thousand gets lost. There the link sets the limit, and the lead is small. **The slowest 1% of the answers under load is then worse than in Rust: 246 ms against 98.**
+
+Read this with care. The machine was busy, and between runs the numbers differ by a factor of two. The order stayed the same. We do not know why the Rust program needs so much processor time here; it may do better elsewhere. With real network cards we have not measured. [All numbers, and how they were made](https://forge.ourworld.tf/blood_code/blood_mycelium/src/branch/development/docs/blood_mycelium_manual/08_measured.md).
+
 ## Small enough to read
 
 The whole node is some 3,600 lines, with its tests. It is a **library** first, so another program in Blood can have the network inside, without anything to install. The service around it is only a few hundred lines more.
@@ -55,4 +76,6 @@ It asks for few rights. The interface can be made once by the administrator, for
 
 The network has years behind it, this program does not: its first version is of **30 December 2026**. For work that must not stop, the one in Rust is still the one to take. The test starts three nodes on one machine, two with their own network interface and one between them, and sends pings, large packets, messages of 16 MB and a traceroute over them. It also reaches the node in Rust on that machine.
 
-What is not there: other systems than Linux for the interface, QUIC, private networks and names. And nobody from outside has reviewed the encryption yet. So try it, look into it, and do not trust your life to it.
+Not tested yet: two machines in different places, a Mac, and running for a long time.
+
+What is not there: other systems than Linux for the interface, QUIC, private networks and names. Nobody from outside has reviewed the encryption yet. It also has no forward secrecy: who gets hold of a key later can read what was recorded before. So try it, look into it, and do not trust your life to it.
