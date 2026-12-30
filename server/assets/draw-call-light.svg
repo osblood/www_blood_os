@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" role="img" aria-label="How a call travels to a Blood service">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#dc1f3a"/></marker></defs>
+<rect width="960" height="430" fill="#ffffff"/>
+<rect x="20" y="20" width="86" height="22" fill="#dc1f3a"/>
+<text x="28" y="36" font-size="13" fill="#ffffff" font-weight="bold">WHO CALLS</text>
+<rect x="350" y="20" width="102" height="22" fill="#dc1f3a"/>
+<text x="358" y="36" font-size="13" fill="#ffffff" font-weight="bold">HERO_ROUTER</text>
+<rect x="680" y="20" width="102" height="22" fill="#dc1f3a"/>
+<text x="688" y="36" font-size="13" fill="#ffffff" font-weight="bold">THE SERVICE</text>
+<rect x="20" y="60" width="250" height="72" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1"/>
+<text x="34" y="86" font-size="15" fill="#17120f" font-weight="bold">A program or window</text>
+<text x="34" y="110" font-size="13" fill="#3a322d">binary, no JSON</text>
+<rect x="20" y="152" width="250" height="72" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1"/>
+<text x="34" y="178" font-size="15" fill="#17120f" font-weight="bold">A script or an agent</text>
+<text x="34" y="202" font-size="13" fill="#3a322d">JSON-RPC, or MCP</text>
+<rect x="20" y="244" width="250" height="72" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1"/>
+<text x="34" y="270" font-size="15" fill="#17120f" font-weight="bold">Another Hero</text>
+<text x="34" y="294" font-size="13" fill="#3a322d">through its own router</text>
+<rect x="350" y="152" width="250" height="164" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1"/>
+<text x="364" y="178" font-size="15" fill="#17120f" font-weight="bold">JSON to binary</text>
+<text x="364" y="202" font-size="13" fill="#3a322d">/local/&lt;service&gt;/</text>
+<text x="364" y="222" font-size="13" fill="#3a322d">  api/&lt;domain&gt;/rpc</text>
+<text x="364" y="242" font-size="13" fill="#3a322d">asks the service for its</text>
+<text x="364" y="262" font-size="13" fill="#3a322d">definitions, knows who</text>
+<text x="364" y="282" font-size="13" fill="#3a322d">calls and what they may</text>
+<rect x="680" y="60" width="260" height="256" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="2"/>
+<text x="694" y="86" font-size="15" fill="#17120f" font-weight="bold">hboard</text>
+<text x="694" y="110" font-size="13" fill="#3a322d">rpc_bin.sock</text>
+<text x="694" y="130" font-size="13" fill="#3a322d">one socket, all domains</text>
+<text x="694" y="150" font-size="13" fill="#3a322d"></text>
+<text x="694" y="170" font-size="13" fill="#3a322d">the methods</text>
+<text x="694" y="190" font-size="13" fill="#3a322d">the rows, in SQLite</text>
+<text x="694" y="210" font-size="13" fill="#3a322d">the schemas it carries</text>
+<text x="694" y="230" font-size="13" fill="#3a322d"></text>
+<text x="694" y="250" font-size="13" fill="#3a322d">no HTTP, no JSON inside</text>
+<line x1="270" y1="96" x2="678" y2="96" stroke="#dc1f3a" stroke-width="2" marker-end="url(#a)"/>
+<line x1="270" y1="188" x2="348" y2="188" stroke="#dc1f3a" stroke-width="2" marker-end="url(#a)"/>
+<line x1="270" y1="280" x2="348" y2="280" stroke="#dc1f3a" stroke-width="2" marker-end="url(#a)"/>
+<line x1="600" y1="230" x2="678" y2="230" stroke="#dc1f3a" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="362" font-size="13" fill="#5a504a">A program on the same machine can go straight to the socket. It asks the router who a</text>
+<text x="20" y="382" font-size="13" fill="#5a504a">caller is. hero_proc starts each service and watches it, and is not on the path of a call.</text>
+</svg>

@@ -24,6 +24,8 @@ pub fn at(name: str) -> str {
     "/missing/$name"
 }
 
+pub fn is_there(name: str) -> bool { [f.name.clone() for f in files_in()].contains("assets/$name") }
+
 /// How wide and high a picture is.
 pub fn extent(name: str) -> (u32, u32) {
     for f in files_in() { if f.name == "assets/$name" { return (f.w, f.h) } }

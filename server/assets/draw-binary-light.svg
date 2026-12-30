@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" role="img" aria-label="One binary for each service">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#dc1f3a"/></marker></defs>
+<rect width="960" height="360" fill="#ffffff"/>
+<rect x="20" y="20" width="102" height="22" fill="#dc1f3a"/>
+<text x="28" y="36" font-size="13" fill="#ffffff" font-weight="bold">IN THE REPO</text>
+<rect x="400" y="20" width="79" height="22" fill="#dc1f3a"/>
+<text x="408" y="36" font-size="13" fill="#ffffff" font-weight="bold">ONE FILE</text>
+<rect x="740" y="20" width="126" height="22" fill="#dc1f3a"/>
+<text x="748" y="36" font-size="13" fill="#ffffff" font-weight="bold">WHAT IT CAN DO</text>
+<rect x="20" y="60" width="230" height="38" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1"/>
+<text x="34" y="85" font-size="14" fill="#17120f">schemas</text>
+<line x1="250" y1="79" x2="398" y2="190" stroke="#cfc5bf" stroke-width="2"/>
+<rect x="20" y="110" width="230" height="38" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1"/>
+<text x="34" y="135" font-size="14" fill="#17120f">screens (happs)</text>
+<line x1="250" y1="129" x2="398" y2="190" stroke="#cfc5bf" stroke-width="2"/>
+<rect x="20" y="160" width="230" height="38" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1"/>
+<text x="34" y="185" font-size="14" fill="#17120f">flows</text>
+<line x1="250" y1="179" x2="398" y2="190" stroke="#cfc5bf" stroke-width="2"/>
+<rect x="20" y="210" width="230" height="38" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1"/>
+<text x="34" y="235" font-size="14" fill="#17120f">your methods</text>
+<line x1="250" y1="229" x2="398" y2="190" stroke="#cfc5bf" stroke-width="2"/>
+<rect x="20" y="260" width="230" height="38" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1"/>
+<text x="34" y="285" font-size="14" fill="#17120f">shared libraries</text>
+<line x1="250" y1="279" x2="398" y2="190" stroke="#cfc5bf" stroke-width="2"/>
+<rect x="400" y="60" width="220" height="250" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="2"/>
+<text x="510" y="170" font-size="22" fill="#17120f" font-weight="bold" text-anchor="middle">hplanner</text>
+<text x="510" y="198" font-size="13" fill="#5a504a" text-anchor="middle">~/hero/bin/hplanner</text>
+<line x1="250" y1="190" x2="396" y2="190" stroke="#dc1f3a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="740" y="60" width="200" height="38" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1"/>
+<text x="752" y="77" font-size="13" fill="#dc1f3a" font-weight="bold">--server</text>
+<text x="752" y="92" font-size="12" fill="#3a322d">answers calls</text>
+<rect x="740" y="110" width="200" height="38" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1"/>
+<text x="752" y="127" font-size="13" fill="#dc1f3a" font-weight="bold">--start</text>
+<text x="752" y="142" font-size="12" fill="#3a322d">under hero_proc</text>
+<rect x="740" y="160" width="200" height="38" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1"/>
+<text x="752" y="177" font-size="13" fill="#dc1f3a" font-weight="bold">--status</text>
+<text x="752" y="192" font-size="12" fill="#3a322d">does it run?</text>
+<rect x="740" y="210" width="200" height="38" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1"/>
+<text x="752" y="227" font-size="13" fill="#dc1f3a" font-weight="bold">--meta</text>
+<text x="752" y="242" font-size="12" fill="#3a322d">what is inside</text>
+<rect x="740" y="260" width="200" height="38" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1"/>
+<text x="752" y="277" font-size="13" fill="#dc1f3a" font-weight="bold">its own words</text>
+<text x="752" y="292" font-size="12" fill="#3a322d">for people</text>
+<line x1="620" y1="190" x2="736" y2="190" stroke="#dc1f3a" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="342" font-size="13" fill="#5a504a">Copy the file to another machine, and all of the service is there.</text>
+</svg>

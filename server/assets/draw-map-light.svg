@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" role="img" aria-label="The parts of Blood OS and how they stand on each other">
+<defs><marker id="r" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#dc1f3a"/></marker><marker id="d" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#5a504a"/></marker></defs>
+<rect width="960" height="470" fill="#ffffff"/>
+<rect x="20" y="20" width="42" height="24" fill="#dc1f3a"/>
+<text x="28" y="37" font-size="14" fill="#ffffff" font-weight="600">YOU</text>
+<rect x="20" y="54" width="210" height="76" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="80" font-size="15" fill="#17120f" font-weight="600">Windows</text>
+<text x="34" y="103" font-size="13" fill="#5a504a">PoraUI, on the GPU</text>
+<rect x="250" y="54" width="210" height="76" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="264" y="80" font-size="15" fill="#17120f" font-weight="600">Agents</text>
+<text x="264" y="103" font-size="13" fill="#5a504a">behind a gate</text>
+<rect x="480" y="54" width="210" height="76" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="494" y="80" font-size="15" fill="#17120f" font-weight="600">The web</text>
+<text x="494" y="103" font-size="13" fill="#5a504a">through the proxy</text>
+<rect x="710" y="54" width="230" height="76" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="724" y="80" font-size="15" fill="#17120f" font-weight="600">Another Hero</text>
+<text x="724" y="103" font-size="13" fill="#5a504a">over the mesh</text>
+<rect x="20" y="180" width="920" height="80" rx="6" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="2"/>
+<text x="34" y="206" font-size="15" fill="#17120f" font-weight="600">The router</text>
+<text x="34" y="229" font-size="13" fill="#5a504a">who calls, what they may do, where it goes, and in which form</text>
+<polyline points="125,130 125,178" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="355,130 355,178" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="585,130 585,178" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="825,130 825,178" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<rect x="20" y="290" width="214" height="24" fill="#dc1f3a"/>
+<text x="28" y="307" font-size="14" fill="#ffffff" font-weight="600">SERVICES, ONE FILE EACH</text>
+<rect x="20" y="324" width="145" height="70" rx="6" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="2"/>
+<text x="34" y="350" font-size="15" fill="#17120f" font-weight="600">Reflex</text>
+<text x="34" y="373" font-size="13" fill="#5a504a">checked flows</text>
+<rect x="175" y="324" width="145" height="70" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="189" y="350" font-size="15" fill="#17120f" font-weight="600">Whiteboard</text>
+<text x="189" y="373" font-size="13" fill="#5a504a">boards</text>
+<rect x="330" y="324" width="145" height="70" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="344" y="350" font-size="15" fill="#17120f" font-weight="600">Planner</text>
+<text x="344" y="373" font-size="13" fill="#5a504a">projects</text>
+<rect x="485" y="324" width="145" height="70" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="499" y="350" font-size="15" fill="#17120f" font-weight="600">Business</text>
+<text x="499" y="373" font-size="13" fill="#5a504a">13 domains</text>
+<rect x="640" y="324" width="145" height="70" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="654" y="350" font-size="15" fill="#17120f" font-weight="600">Office</text>
+<text x="654" y="373" font-size="13" fill="#5a504a">documents</text>
+<rect x="795" y="324" width="145" height="70" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="809" y="350" font-size="15" fill="#17120f" font-weight="600">Foundry</text>
+<text x="809" y="373" font-size="13" fill="#5a504a">history</text>
+<polyline points="480,260 480,322" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<text x="20" y="436" font-size="14" fill="#5a504a">Every service has a schema. The types, the client, the tools for agents and the</text>
+<text x="20" y="456" font-size="14" fill="#5a504a">documentation are made from it.</text>
+</svg>

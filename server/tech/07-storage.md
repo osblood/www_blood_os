@@ -8,11 +8,11 @@ Each service keeps its rows in **SQLite**. It is on every phone in the world, it
 
 ## And then with history
 
-[Foundry](/programs/hfoundry/) is a repository with all its versions, in one SQLite file. Think of Git, with issues and a board, but as one file.
+[Foundry](/programs/hfoundry/) keeps code with all its versions, issues and a board, and brings them from Hero to Hero. No company sits in the middle. Every Hero has all of it.
 
 ```pictures
 foundry-code.webp | The code page of Foundry | Code, with its history.
-foundry-issues.webp | Issues in Foundry | Issues, in the same file.
+foundry-issues.webp | Issues in Foundry | Issues, which travel with the code.
 ```
 
 - **Everything is named by the hash of its content.** Change one letter, and it has another name. So nothing can change unseen.

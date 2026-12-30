@@ -24,11 +24,11 @@ When a service starts, the router asks it once: what can you do? The service car
 | Reflex | the exact types, to check a flow against |
 | another Hero | the same service, over the network |
 
-The machine in the picture has 8,479 methods. Nobody wrote a tool for an agent by hand.
+The machine in the picture has some 8,900 methods. Nobody wrote a tool for an agent by hand.
 
 ```pictures
 router-mcp.webp | Services with their number of tools | The gateway for agents.
-router-overview.webp | The overview of the router | 34 services, found by themselves.
+router-overview.webp | The overview of the router | 39 services, found by themselves.
 ```
 
 ## Who are you?

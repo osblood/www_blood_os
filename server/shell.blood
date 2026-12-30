@@ -40,19 +40,37 @@ pub fn opening(mut v: web.View<()>, t: Title, lead: str) {
     } }
 }
 
-/// The picture with its own width and height.
-pub fn img(mut v: web.View<()>, p: Picture, lazy: bool) {
-    let (w, h) = extent(p.file)
-    v.el("img") { v =>
-        v.attr("src", at(p.file)); v.attr("alt", p.alt); v.attr("width", "$w"); v.attr("height", "$h")
-        if lazy { v.attr("loading", "lazy") }
+/// The same picture for a light page. A file of its own, NAME-light: when there is none, the one picture is for both.
+pub fn light_of(file: str) -> str {
+    let dot = file.find(".") ?? file.len()
+    let name = "${file[0..dot]}-light${file[dot..file.len()]}"
+    if is_there(name) { name } else { file.clone() }
+}
+
+/// The picture with its own width and height, for a dark and for a light page. The style shows one of the two, and
+/// a browser does not fetch a lazy picture that is not shown.
+pub fn img(mut v: web.View<()>, p: Picture) {
+    let light = light_of(p.file)
+    if light == p.file { one(mut v, p.file, p.alt, ""); return }
+    one(mut v, p.file, p.alt, "in-dark")
+    one(mut v, light, p.alt, "in-light")
+}
+
+priv fn one(mut v: web.View<()>, file: str, alt: str, class: str) {
+    let (w, h) = extent(file)
+    v.el("img", class: class) { v =>
+        v.attr("src", at(file)); v.attr("alt", alt); v.attr("width", "$w"); v.attr("height", "$h"); v.attr("loading", "lazy")
     }
 }
 
 /// A press on it shows it as large as it is.
 pub fn picture(mut v: web.View<()>, p: Picture) {
     v.el("figure") { v =>
-        v.link(at(p.file)) { v => img(mut v, p, true) }
+        let light = light_of(p.file)
+        if light == p.file { v.link(at(p.file)) { v => one(mut v, p.file, p.alt, "") } } else {
+            v.link(at(p.file), class: "in-dark") { v => one(mut v, p.file, p.alt, "") }
+            v.link(at(light), class: "in-light") { v => one(mut v, light, p.alt, "") }
+        }
         if !p.line.is_empty() { txt(mut v, "figcaption", "", p.line) }
     }
 }
@@ -81,7 +99,16 @@ priv fn top(mut v: web.View<()>, here: str) {
                 v.link(path) { v => beside(mut v, path); if path == here { v.attr("aria-current", "page") }; v.text(name) }
             }
         }
+        shade(mut v, "dark", "Dark")
+        shade(mut v, "light", "Light")
     }
+}
+
+/// Goes to the other shade, and keeps it. Without a choice the page follows the computer.
+priv fn shade(mut v: web.View<()>, to: str, name: str) {
+    let class = "shade to-$to"
+    let label = "$name page"
+    v.el("button", class: class.clone(), label: label.clone()) { v => v.attr("type", "button"); v.attr("data-shade-to", to); v.text(name) }
 }
 
 priv fn links(mut v: web.View<()>, name: str, all: Vec<(str, str)>) {
@@ -107,11 +134,12 @@ priv fn foot(mut v: web.View<()>) {
 /// A whole page. `here`: its place in the bar on top.
 pub fn page(name: str, line: str, here: str, body: (mut web.View<()>) -> ()) -> Vec<u8> {
     let head = web.Head {
-        title: name, description: line, color_scheme: "dark", theme_color: "#0a0a0a",
+        title: name, description: line, color_scheme: "light dark", theme_color: "#0a0a0a",
         styles: [at("site.css"), "/spots.css"], preload_fonts: [at("geist.woff2")],
         icons: web.Icons { svg: "/favicon.svg" },
         social: web.Social { site_name: "Blood OS" },
-        more: [web.Head.Tag { kind: "script", attrs: [("src", at("blood-tap.js")), ("defer", "")], body: "" }],
+        // Not deferred: the choice must be there before the first picture of the page.
+        more: [web.Head.Tag { kind: "script", attrs: [("src", at("shade.js"))], body: "" }, web.Head.Tag { kind: "script", attrs: [("src", at("blood-tap.js")), ("defer", "")], body: "" }],
     }
     web.page_bytes(head) { v =>
         to(mut v, "#main", "skip", "Go to the text")

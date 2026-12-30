@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """The drawings of the pages under /tech/, all in one style. Writes server/assets/draw-<name>.svg."""
-import pathlib
+import pathlib, re
 OUT = pathlib.Path(__file__).resolve().parent.parent / "server/assets"
 RED, INK, DIM, LINE, BOX, EDGE = "#ff4258", "#f4f1ee", "#c9c3bc", "#4a4440", "#161413", "#3a3431"
+
+# Each colour on a light page. Every colour of a drawing must be in here.
+LIGHT = {"#ff4258": "#dc1f3a", "#f4f1ee": "#17120f", "#c9c3bc": "#5a504a", "#4a4440": "#b3a9a2", "#161413": "#f7f4f2", "#3a3431": "#cfc5bf", "#0a0a0a": "#ffffff", "#f0b54a": "#8a5a00",
+    "#161618": "#f7f4f2", "#343230": "#cfc5bf", "#94918b": "#5a504a", "#d8d5cf": "#3a322d", "#f4f2ee": "#17120f"}
 
 
 def esc(s): return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -31,7 +35,10 @@ class Drawing:
         color, m = (RED, "r") if red else (DIM, "d")
         self.out.append(f'<polyline points="{" ".join(f"{x},{y}" for x, y in points)}" fill="none" stroke="{color}" stroke-width="2"{" stroke-dasharray=\"5 5\"" if dash else ""} marker-end="url(#{m})"{f" marker-start=\"url(#{m}s)\"" if start else ""}/>')
 
-    def save(self): (OUT / f"draw-{self.name}.svg").write_text("\n".join(self.out + ["</svg>", ""]))
+    def save(self):
+        text = "\n".join(self.out + ["</svg>", ""])
+        (OUT / f"draw-{self.name}.svg").write_text(text)
+        (OUT / f"draw-{self.name}-light.svg").write_text(re.sub("#[0-9a-f]{6}", lambda m: LIGHT[m[0]], text))
 
 
 d = Drawing("map", 960, 470, "The parts of Blood OS and how they stand on each other")
@@ -108,3 +115,6 @@ for x, y, n, t in [(20, 30, "Your Hero", "at home"), (650, 30, "A friend", "anot
 d.line((310, 75), (648, 75)); d.line((650, 105), (312, 105)); d.text(480, 62, "over Mycelium, key to key", 13, INK, False, True)
 d.line((165, 146), (165, 308), (333, 308), red=False, dash=True); d.line((795, 146), (795, 308), (627, 308), red=False, dash=True)
 d.text(480, 390, "when it is back, it gets what it missed from whoever is there", 13, DIM, False, True); d.save()
+
+for name in ("binary", "call"):  # drawn by hand
+    (OUT / f"draw-{name}-light.svg").write_text(re.sub("#[0-9a-f]{6}", lambda m: LIGHT[m[0]], (OUT / f"draw-{name}.svg").read_text()))

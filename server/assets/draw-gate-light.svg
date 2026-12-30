@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" role="img" aria-label="The questions of the gate, in order">
+<defs><marker id="r" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#dc1f3a"/></marker><marker id="d" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#5a504a"/></marker></defs>
+<rect width="960" height="440" fill="#ffffff"/>
+<rect x="20" y="16" width="231" height="24" fill="#dc1f3a"/>
+<text x="28" y="33" font-size="14" fill="#ffffff" font-weight="600">THE MODEL ASKS FOR A CALL</text>
+<rect x="20" y="56" width="520" height="44" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="82" font-size="15" fill="#17120f" font-weight="600">Is the employee at work, and inside the limits?</text>
+<polyline points="280,100 280,118" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="540,78 618,78" fill="none" stroke="#5a504a" stroke-width="2" marker-end="url(#d)"/>
+<rect x="620" y="56" width="320" height="44" rx="6" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="1.5"/>
+<text x="634" y="83" font-size="14" fill="#dc1f3a">no: refused</text>
+<rect x="20" y="120" width="520" height="44" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="146" font-size="15" fill="#17120f" font-weight="600">Is it a method that no agent ever gets?</text>
+<polyline points="280,164 280,182" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="540,142 618,142" fill="none" stroke="#5a504a" stroke-width="2" marker-end="url(#d)"/>
+<rect x="620" y="120" width="320" height="44" rx="6" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="1.5"/>
+<text x="634" y="147" font-size="14" fill="#dc1f3a">yes: refused</text>
+<rect x="20" y="184" width="520" height="44" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="210" font-size="15" fill="#17120f" font-weight="600">Does a right name this method, and does it fit?</text>
+<polyline points="280,228 280,246" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="540,206 618,206" fill="none" stroke="#5a504a" stroke-width="2" marker-end="url(#d)"/>
+<rect x="620" y="184" width="320" height="44" rx="6" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="1.5"/>
+<text x="634" y="211" font-size="14" fill="#dc1f3a">no: refused</text>
+<rect x="20" y="248" width="520" height="44" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="274" font-size="15" fill="#17120f" font-weight="600">Did it read something from outside?</text>
+<polyline points="280,292 280,310" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="540,270 618,270" fill="none" stroke="#5a504a" stroke-width="2" marker-end="url(#d)"/>
+<rect x="620" y="248" width="320" height="44" rx="6" fill="#f7f4f2" stroke="#8a5a00" stroke-width="1.5"/>
+<text x="634" y="275" font-size="14" fill="#8a5a00">yes: a person decides</text>
+<rect x="20" y="312" width="520" height="44" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="338" font-size="15" fill="#17120f" font-weight="600">Is it trusted to do this alone?</text>
+<polyline points="280,356 280,374" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="540,334 618,334" fill="none" stroke="#5a504a" stroke-width="2" marker-end="url(#d)"/>
+<rect x="620" y="312" width="320" height="44" rx="6" fill="#f7f4f2" stroke="#8a5a00" stroke-width="1.5"/>
+<text x="634" y="339" font-size="14" fill="#8a5a00">no: a person decides</text>
+<rect x="20" y="376" width="520" height="48" rx="6" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="2"/>
+<text x="34" y="402" font-size="15" fill="#17120f" font-weight="600">Written in the log, called, and the answer written too</text>
+</svg>

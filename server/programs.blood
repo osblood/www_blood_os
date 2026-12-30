@@ -73,7 +73,7 @@ pub fn programs(all: Vec<Article>) -> Vec<u8> {
 
 priv fn card(mut v: web.View<()>, p: Program, a: Article) {
     v.li { v => v.link("/programs/${p.name}/") { v =>
-        img(mut v, Picture { file: a.shot.clone(), alt: "", line: "" }, true)
+        img(mut v, Picture { file: a.shot.clone(), alt: "", line: "" })
         txt(mut v, "h3", "", p.name)
         txt(mut v, "p", "say-it", a.title)
         txt(mut v, "p", "", p.state)

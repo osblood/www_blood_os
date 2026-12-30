@@ -54,7 +54,9 @@ reflex-runs.webp | The list of runs | Each run, with what each step did. They ar
 
 ## It remembers
 
-A flow that worked is kept with the question that it answered. Ask the same with another name in it, and the stored flow runs with the new value. No model writes a flow again. The hundredth time costs almost nothing.
+A flow that worked can be saved, with names for what changes: a date, a customer. From then on it runs with new values and no model at all. The hundredth time costs almost nothing.
+
+It can also find by itself that a new question fits an old flow. That part is a setting, and it is off here: we have not used it enough to praise it.
 
 ## Is Blood good at this?
 

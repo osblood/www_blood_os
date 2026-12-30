@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" role="img" aria-label="Members of a group compare what they have and fetch what they lack">
+<defs><marker id="r" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#dc1f3a"/></marker><marker id="d" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#5a504a"/></marker></defs>
+<rect width="960" height="380" fill="#ffffff"/>
+<rect x="20" y="20" width="222" height="24" fill="#dc1f3a"/>
+<text x="28" y="37" font-size="14" fill="#ffffff" font-weight="600">EACH MEMBER KEEPS A LIST</text>
+<rect x="20" y="64" width="330" height="80" rx="6" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="2"/>
+<text x="34" y="90" font-size="15" fill="#17120f" font-weight="600">Ann</text>
+<text x="34" y="113" font-size="13" fill="#5a504a">Ann 1-214  Bob 1-87</text>
+<rect x="20" y="194" width="330" height="80" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="220" font-size="15" fill="#17120f" font-weight="600">Bob</text>
+<text x="34" y="243" font-size="13" fill="#5a504a">Ann 1-210  Bob 1-87</text>
+<polyline points="185,144 185,192" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<text x="200" y="174" font-size="13" fill="#17120f">gives 211 to 214</text>
+<text x="20" y="320" font-size="14" fill="#5a504a">So a message that is missing</text>
+<text x="20" y="342" font-size="14" fill="#5a504a">can be named and fetched.</text>
+<polyline points="696,80 794,203" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="664,80 566,203" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="795,245 756,295" fill="none" stroke="#5a504a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#d)"/>
+<polyline points="806,200 792,138" fill="none" stroke="#5a504a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#d)"/>
+<polyline points="565,245 604,295" fill="none" stroke="#5a504a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#d)"/>
+<polyline points="554,200 568,138" fill="none" stroke="#5a504a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#d)"/>
+<circle cx="680" cy="60" r="23" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="2"/>
+<text x="680" y="65" font-size="15" fill="#17120f" font-weight="600" text-anchor="middle">A</text>
+<circle cx="786" cy="111" r="23" fill="#f7f4f2" stroke="#5a504a" stroke-width="2"/>
+<text x="786" y="116" font-size="15" fill="#17120f" font-weight="600" text-anchor="middle">B</text>
+<circle cx="812" cy="225" r="23" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="2"/>
+<text x="812" y="230" font-size="15" fill="#17120f" font-weight="600" text-anchor="middle">C</text>
+<circle cx="739" cy="317" r="23" fill="#f7f4f2" stroke="#5a504a" stroke-width="2"/>
+<text x="739" y="322" font-size="15" fill="#17120f" font-weight="600" text-anchor="middle">D</text>
+<circle cx="621" cy="317" r="23" fill="#f7f4f2" stroke="#5a504a" stroke-width="2"/>
+<text x="621" y="322" font-size="15" fill="#17120f" font-weight="600" text-anchor="middle">E</text>
+<circle cx="548" cy="225" r="23" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="2"/>
+<text x="548" y="230" font-size="15" fill="#17120f" font-weight="600" text-anchor="middle">F</text>
+<circle cx="574" cy="111" r="23" fill="#f7f4f2" stroke="#5a504a" stroke-width="2"/>
+<text x="574" y="116" font-size="15" fill="#17120f" font-weight="600" text-anchor="middle">G</text>
+<text x="680" y="366" font-size="13" fill="#5a504a" text-anchor="middle">red: three copies, now it is safe</text>
+</svg>
