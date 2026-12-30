@@ -45,8 +45,10 @@ pub fn list(mut v: web.View<()>, all: Vec<Post>, most: u64) {
 
 pub fn blog(all: Vec<Post>) -> Vec<u8> {
     page("Blog: Blood OS", "What we build in Blood, what we measure, and what goes wrong.", "/blog/") { v =>
-        opening(mut v, Title { before: "Notes from the ", marked: "port", after: "." }, "What we build, what we measure and what goes wrong. With the numbers that do not flatter us.")
-        v.section(class: "band") { v => v.div(class: "inner") { v => list(mut v, all, 1000) } }
+        v.div(class: "blog-index") { v =>
+            opening(mut v, Title { before: "Notes from the ", marked: "port", after: "." }, "What we build, what we measure and what goes wrong. With the numbers that do not flatter us.")
+            v.section(class: "band") { v => v.div(class: "inner") { v => list(mut v, all, 1000) } }
+        }
     }
 }
 
@@ -59,10 +61,10 @@ pub fn blog_post(p: Post) -> Vec<u8> {
                 txt(mut v, "p", "by", "${p.date}. ${p.by}")
             } }
             v.section(class: "band") { v => v.div(class: "inner") { v => body(mut v, p.text) } }
+            v.section(class: "band") { v => v.div(class: "inner acts") { v =>
+                to(mut v, "/blog/", "btn", "All posts")
+                to(mut v, "$GITHUB/www_blood_os/issues", "btn", "Tell us what you think")
+            } }
         }
-        v.section(class: "band") { v => v.div(class: "inner acts") { v =>
-            to(mut v, "/blog/", "btn", "All posts")
-            to(mut v, "$FORGE/www_blood_os/issues", "btn", "Tell us what you think")
-        } }
     }
 }

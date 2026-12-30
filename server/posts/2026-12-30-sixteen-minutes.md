@@ -52,4 +52,4 @@ No call got a wrong answer. We have not found out yet why Blood is so much slowe
 
 Since 30 December 2026 the Blood program does this work on one of our own machines, in place of the Rust one, on the same files. The Rust program is still there, one command away.
 
-The [full report](https://forge.ourworld.tf/blood_code/blood_reflex/src/branch/development/docs/stability.md) has every number.
+The [full report](https://github.com/osblood/blood_reflex/blob/development/docs/stability.md) has every number.

@@ -111,4 +111,4 @@ None of the four gave a wrong answer.
 
 Look at how a program is built before you compare languages. A large part of what looked like "Blood is faster" was "our Rust was built to be small".
 
-The [full numbers](https://forge.ourworld.tf/blood_code/blood_reflex/src/branch/development/docs/speed_fast_rust.md) are in the repo, and so is the [program that measures](https://forge.ourworld.tf/blood_code/blood_reflex/src/branch/development/compatibility_test/speed.py).
+The [full numbers](https://github.com/osblood/blood_reflex/blob/development/docs/speed_fast_rust.md) are in the repo, and so is the [program that measures](https://github.com/osblood/blood_reflex/blob/development/compatibility_test/speed.py).

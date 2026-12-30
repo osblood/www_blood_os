@@ -24,4 +24,4 @@ Repositories in Git and repositories in [Foundry](/programs/hfoundry/) stand sid
 
 ## How far it is
 
-It is a port of our Rust workbench. 80 methods answer "not written yet", among them those that make books. In the [repo](https://forge.ourworld.tf/blood_code/blood_code) is the whole list.
+It is a port of our Rust workbench. 80 methods answer "not written yet", among them those that make books. In the [repo](https://github.com/osblood/blood_code) is the whole list.

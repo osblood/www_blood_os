@@ -93,7 +93,7 @@ priv fn drop(mut v: web.View<()>) {
 }
 
 priv fn top(mut v: web.View<()>, here: str) {
-    let all: Vec<(str, str)> = [("/why/", "Why"), ("/programs/", "Programs"), ("/tech/", "Tech"), ("/results/", "Results"), ("/blog/", "Blog"), (MANUAL, "Manual ↗"), ("/start/", "Start"), ("/community/", "Community")]
+    let all: Vec<(str, str)> = [("/why/", "Why"), ("/programs/", "Programs"), ("/tech/", "Tech"), ("/results/", "Results"), ("/blog/", "Blog"), (MANUAL, "Manual ↗"), ("/community/", "Community")]
     v.header(class: "top") { v =>
         v.link("/", class: "brand") { v => drop(mut v); v.span { v => v.text("Blood OS") } }
         v.nav(label: "Main") { v =>
@@ -101,8 +101,14 @@ priv fn top(mut v: web.View<()>, here: str) {
                 v.link(path) { v => beside(mut v, path); if path == here { v.attr("aria-current", "page") }; v.text(name) }
             }
         }
-        shade(mut v, "dark", "Dark")
-        shade(mut v, "light", "Light")
+        v.div(class: "top-acts") { v =>
+            v.link("/start/", class: "nav-cta") { v =>
+                if here == "/start/" { v.attr("aria-current", "page") }
+                v.text("Try it")
+            }
+            shade(mut v, "dark", "Dark")
+            shade(mut v, "light", "Light")
+        }
     }
 }
 
@@ -129,7 +135,7 @@ priv fn foot(mut v: web.View<()>) {
         }
         links(mut v, "Here", [("/why/", "Why we built this"), ("/programs/", "Programs"), ("/tech/", "How it works"), ("/results/", "Results"), ("/blog/", "Blog"), (MANUAL, "Manual, in a new tab"), ("/about/", "Who we are")])
         links(mut v, "Built with", [(BLOOD, "The language Blood"), ("https://porabuild.com/poraui", "PoraUI"), ("https://github.com/anomalyco/blood-web", "blood-web")])
-        links(mut v, "Take part", [("/start/", "Start"), ("/community/", "Community"), (FORGE, "All our code"), (GITHUB, "The copy on GitHub"), ("$FORGE/www_blood_os", "The code of this site")])
+        links(mut v, "Take part", [("/start/", "Start"), ("/community/", "Community"), (FORGE, "All our code"), (GITHUB, "The copy on GitHub"), ("$GITHUB/www_blood_os", "The code of this site")])
     } }
 }
 
@@ -141,7 +147,7 @@ pub fn page(name: str, line: str, here: str, body: (mut web.View<()>) -> ()) -> 
         icons: web.Icons { svg: "/favicon.svg" },
         social: web.Social { site_name: "Blood OS" },
         // Not deferred: the choice must be there before the first picture of the page.
-        more: [web.Head.Tag { kind: "script", attrs: [("src", at("shade.js"))], body: "" }, web.Head.Tag { kind: "script", attrs: [("src", at("blood-tap.js")), ("defer", "")], body: "" }],
+        more: [web.Head.Tag { kind: "script", attrs: [("src", at("shade.js"))], body: "" }, web.Head.Tag { kind: "script", attrs: [("src", at("blood-tap.js")), ("defer", "")], body: "" }, web.Head.Tag { kind: "script", attrs: [("src", at("zoom.js")), ("defer", "")], body: "" }],
     }
     web.page_bytes(head) { v =>
         to(mut v, "#main", "skip", "Go to the text")

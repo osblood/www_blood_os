@@ -101,7 +101,7 @@ pub fn home(all: Vec<Post>, ideas: Vec<Article>) -> Vec<u8> {
                 picture(mut v, Picture { file: "biz-map.webp", alt: "A company in the middle with 22 links around it", line: "hbiz: how everything in a company hangs together." })
                 picture(mut v, Picture { file: "office-sheet.webp", alt: "Blood Office with a household budget in a sheet and a chart beside it", line: "hoffice: a real Excel file." })
             }
-            v.div(class: "acts below") { v => to(mut v, "/programs/", "btn", "All twenty programs")
+            v.div(class: "acts below") { v => to(mut v, "/start/", "btn main", "Run Blood OS"); to(mut v, "/programs/", "btn", "All twenty programs")
             }
         } }
 
