@@ -129,7 +129,7 @@ figcaption { color: var(--dim); font-size: .92rem; margin-top: .7rem; }
 .foot a { color: var(--dim); } .foot a:hover { color: var(--ink); } .foot p + p { margin-top: .8rem; }
 
 @media (max-width: 860px) {
-  .top { flex-wrap: wrap; } .top nav { width: 100%; gap: 1.2rem; overflow-x: auto; font-size: .82rem; }
+  .top { flex-wrap: wrap; } .top nav { width: 100%; gap: .3rem 1.2rem; flex-wrap: wrap; font-size: .82rem; }
   .two, .shots, .who { grid-template-columns: minmax(0, 1fr); } .shots figure:first-child { grid-row: auto; }
   .body { aspect-ratio: auto; display: flex; flex-wrap: wrap; gap: .6rem; padding-top: 13rem; }
   .body > svg { width: 200%; height: auto; inset: -4.4rem auto auto -50%; }
