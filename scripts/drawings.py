@@ -104,9 +104,9 @@ d.line((270, 110), (324, 110), (324, 75), (378, 75)); d.line((270, 160), (324, 1
 d.box(710, 145, 230, 140, "Can do", ["read every element", "click and type", "take a picture", "check the layout"]); d.line((630, 215), (708, 215)); d.text(20, 304, "Nearly every picture of a window on this site was made in memory."); d.save()
 
 d = Drawing("web", 960, 330, "How this page came to you")
-for i, (t, l, r) in enumerate([("Your browser", ["https"], False), ("Front door", ["certificate", "still in Rust"], False), ("Blood proxy", ["finds the door for", "this name"], True), ("Two routers", ["of two accounts,", "each with a key"], False), ("This site", ["one Blood program,", "no HTTP inside"], True)]):
-    d.box(20 + i * 188, 70, 164, 110, t, l, r)
-    if i: d.line((20 + i * 188 - 24, 125), (20 + i * 188 - 2, 125))
+for i, (t, l, r) in enumerate([("Your browser", ["https"], False), ("Blood proxy", ["https, and finds the", "door of this name"], True), ("Two routers", ["of two accounts,", "each with a key"], False), ("This site", ["one Blood program,", "no HTTP inside"], True)]):
+    d.box(20 + i * 245, 70, 185, 110, t, l, r)
+    if i: d.line((20 + i * 245 - 60, 125), (20 + i * 245 - 2, 125))
 d.head(20, 20, "HOW THIS PAGE CAME TO YOU"); d.text(20, 232, "The program that made this page has one Unix socket and opens no port."); d.text(20, 254, "It reads nothing from the disk: every page was made when it started."); d.save()
 
 d = Drawing("foundry", 960, 400, "Three Heroes that each hold the whole repository")

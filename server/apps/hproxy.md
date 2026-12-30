@@ -31,4 +31,8 @@ We sent **306 requests** to it and to the Rust proxy, and compared the answers. 
 
 ## How far it is
 
-It runs in front of this site. It can get certificates of Let's Encrypt too, but so far that was only tried with their test service. So for now our Rust proxy stands before it for the `https` part.
+Since 30 December 2026 it serves this site and four others by itself, `https` included. Before that our Rust proxy stood in front of it.
+
+- **The certificates** in use now were still asked for by the Rust proxy. Getting them from Let's Encrypt is written, and was tried with their test service only. The first real renewal is still to come.
+- **The encryption** is done by AWS-LC, a library in C that is used a lot. Our code around it is new, and nobody from outside has looked at it.
+- **Only TLS 1.3 and HTTP/1.1.** A very old browser does not get in, and HTTP/2 is not there.
