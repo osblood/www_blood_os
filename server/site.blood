@@ -19,7 +19,7 @@ pub struct Page {
 pub struct Site { pub pages: Map<str, Page> }
 
 priv const SAFE: str = "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
-priv const SAFE_BOOK: str = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+priv const SAFE_BOOK: str = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
 priv fn is_text(kind: str) -> bool { kind.starts_with("text/") || kind == "image/svg+xml" }
 

@@ -56,7 +56,7 @@ priv fn drop(mut v: web.View<()>) {
 }
 
 priv fn top(mut v: web.View<()>, here: str) {
-    let all: Vec<(str, str)> = [("/programs/", "Programs"), ("/results/", "Results"), ("/blog/", "Blog"), ("/start/", "Start"), ("/community/", "Community")]
+    let all: Vec<(str, str)> = [("/programs/", "Programs"), ("/results/", "Results"), ("/blog/", "Blog"), ("/manual/", "Manual"), ("/start/", "Start"), ("/community/", "Community")]
     v.header(class: "top") { v =>
         v.link("/", class: "brand") { v => drop(mut v); v.span { v => v.text("Blood OS") } }
         v.nav(label: "Main") { v =>
