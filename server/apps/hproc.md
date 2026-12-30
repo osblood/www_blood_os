@@ -38,6 +38,32 @@ proc-logs.webp | Lines of several programs under each other | The garden, the ph
 
 A job can run over SSH on another computer, copy files there and back, or hold a tunnel open. A terminal in it keeps running when your window closes, and you come back to it later.
 
+## Beside the one in Rust
+
+Both did the same work in turn, on the same four processors, with 30 services each.
+
+```chart
+title: Requests per second, 8 callers. Higher is better.
+row: find 100 log lines | 12015 | 876
+row: list 100 jobs | 702 | 345
+row: state of 30 services | 574 | 303
+row: read one job | 3302 | 7894
+```
+
+```chart
+title: Jobs per second, from start to end. Higher is better.
+row: 16 at once | 697 | 170
+row: one at a time | 238 | 167
+```
+
+The program is 12 MB, against 51 in Rust. **But it uses more memory: 80 MB after all this work, against 22.** And as the chart shows, reading one job is slower.
+
+One job at a time is about the same in both: half an hour earlier Rust did 242 in a second. The Rust program is built to be small; built for speed it would be quicker. [All numbers](https://forge.ourworld.tf/blood_code/blood_proc/src/branch/development/docs/blood_proc_manual/12_speed.md).
+
 ## How far it is
 
-It is being written, and it is the last large part of the heart that we port. All 199 methods have the same contract as in Rust, and we compare the answers of both on live calls. What is not there yet: the step in which it takes the place of the Rust program, with all its data. What was not tried yet: jobs on another node of the network. **Until then the Rust one keeps our own machines alive, this website included.** We have not measured its speed yet, so we say nothing about that.
+We gave the same work to both programs in almost 400 cases, and put the answers side by side. They were the same, but for [three small differences that we know](https://forge.ourworld.tf/blood_code/blood_proc/src/branch/development/docs/blood_proc_manual/11_comparison.md).
+
+It can take the place of the Rust program while all services run on, and give it back. That was tried in a container, and not on a real machine yet. **Until then the Rust one keeps our own machines alive, this website included.**
+
+Know this before you give it a key for SSH: private keys are not encrypted on the disk. The [page about security](https://forge.ourworld.tf/blood_code/blood_proc/src/branch/development/docs/blood_proc_manual/09_security.md) says what to do.
