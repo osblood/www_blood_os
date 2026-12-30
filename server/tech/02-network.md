@@ -47,4 +47,4 @@ The node in the router carries the calls of Heroes. Since 30 December 2026 there
 
 ## What is not in it
 
-QUIC, private networks and names. Those are in the Rust Mycelium. And between two machines far apart we have measured much less than on one.
+Private networks and names. Those are in the Rust Mycelium. And between two machines far apart we have measured much less than on one.

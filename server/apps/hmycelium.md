@@ -66,9 +66,22 @@ row: the slowest 1% | 1532 | 3112
 
 Read this with care. The machine was busy, and between runs the numbers differ by a factor of two. The order stayed the same. We do not know why the Rust program needs so much processor time here; it may do better elsewhere. With real network cards we have not measured. [All numbers, and how they were made](https://forge.ourworld.tf/blood_code/blood_mycelium/src/branch/development/docs/blood_mycelium_manual/08_measured.md).
 
+## Over QUIC, when the line is bad
+
+A link can go over TCP or over QUIC. With TCP, one lost packet holds up all that come after it. With QUIC it does not. The same test, with links over QUIC:
+
+```chart
+title: TCP through the network, links over QUIC, in Mbit per second. Higher is better.
+row: one stream | 2033 | 273
+row: one stream, far away | 369 | 103
+row: eight streams, far away | 465 | 37
+```
+
+Why so much apart on a bad line? The Rust program slows down at every lost packet. Ours measures how much the line can take, and goes on.
+
 ## Small enough to read
 
-The whole node is some 3,600 lines, with its tests. It is a **library** first, so another program in Blood can have the network inside, without anything to install. The service around it is only a few hundred lines more.
+The whole node is some 4,800 lines, with its tests. For QUIC it uses two libraries in C that others made: ngtcp2 and picotls. It is a **library** first, so another program in Blood can have the network inside, without anything to install. The service around it is only a few hundred lines more.
 
 It asks for few rights. The interface can be made once by the administrator, for one user. After that the node runs as that user, without any rights of root.
 
@@ -78,4 +91,4 @@ The network has years behind it, this program does not: its first version is of 
 
 Not tested yet: two machines in different places, a Mac, and running for a long time.
 
-What is not there: other systems than Linux for the interface, QUIC, private networks and names. Nobody from outside has reviewed the encryption yet. It also has no forward secrecy: who gets hold of a key later can read what was recorded before. So try it, look into it, and do not trust your life to it.
+What is not there: other systems than Linux for the interface, private networks and names. Nobody from outside has reviewed the encryption yet. It also has no forward secrecy: who gets hold of a key later can read what was recorded before. So try it, look into it, and do not trust your life to it.
