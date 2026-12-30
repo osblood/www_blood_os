@@ -145,3 +145,30 @@ test "every picture of a window has one for a light page, but those of which the
         assert extent(light_of(name)) == extent(name)
     }
 }
+
+priv fn body_str(r: webrpc.Reply) -> str {
+    match r.body {
+        .Bytes { all } => std.text.from_utf8_lossy(all),
+        _ => "",
+    }
+}
+
+test "navigation CTA, lightbox script, centered blog, and GitHub mirror links" {
+    provide { Pack } {
+        let s = build()
+        let home_html = body_str(answer(s, ask("/", [])))
+        assert home_html.contains("class=\"nav-cta\"")
+        assert home_html.contains("href=\"/start/\"")
+        assert home_html.contains("Run Blood OS")
+        assert home_html.contains(at("zoom.js"))
+        let blog_html = body_str(answer(s, ask("/blog/", [])))
+        assert blog_html.contains("class=\"blog-index\"")
+        let post_html = body_str(answer(s, ask("/blog/voice/", [])))
+        assert post_html.contains("class=\"post\"")
+        assert post_html.contains("https://github.com/osblood/blood_voice")
+        let nav_html = body_str(answer(s, ask("/programs/hnav/", [])))
+        assert nav_html.contains("https://github.com/osblood/blood_navigator")
+        let myc_html = body_str(answer(s, ask("/programs/hmycelium/", [])))
+        assert myc_html.contains("https://forge.ourworld.tf/blood_code/blood_mycelium")
+    }
+}

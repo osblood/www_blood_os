@@ -24,7 +24,7 @@ pub fn results() -> Vec<u8> {
             v.div(class: "stack") { v =>
                 txt(mut v, "h2", "", "The proxy")
                 txt(mut v, "p", "lead", "Every visitor of a website of ours comes through it. For a small answer it needs between a fifth and a third of the processor time.")
-                to(mut v, "$FORGE/blood_proxy/src/branch/development/docs/performance.md", "", "All numbers of the proxy")
+                to(mut v, "$GITHUB/blood_proxy/blob/development/docs/performance.md", "", "All numbers of the proxy")
             }
             draw(mut v, Chart { title: "Processor time per request, in microseconds. Lower is better.", rows: [
                 Row { name: "100 bytes, 8 visitors", blood: 69, rust: 325 }, Row { name: "100 bytes, 256 visitors", blood: 81, rust: 284 },
@@ -69,10 +69,10 @@ pub fn results() -> Vec<u8> {
         v.section(class: "band") { v => v.div(class: "inner") { v =>
             v.div(class: "head") { v => title(mut v, "h2", Title { before: "Where Blood does ", marked: "worse", after: "" }) }
             v.ul(class: "list") { v =>
-                point(mut v, Item { name: "Many at once", line: "After the long test, hero_reflex answered 642 small calls per second from 128 callers. Rust answered 5,283.", href: "$FORGE/blood_reflex/src/branch/development/docs/stability.md", link: "Report" })
-                point(mut v, Item { name: "Disk", line: "hero_reflex took 463 MB after sixteen minutes and Rust 97 MB. It had finished almost five times as many runs.", href: "$FORGE/blood_reflex/src/branch/development/docs/stability.md", link: "Report" })
-                point(mut v, Item { name: "Memory", line: "After its load test the proxy holds 79 MB. The Rust one holds 33 MB.", href: "$FORGE/blood_proxy/src/branch/development/docs/performance.md", link: "Report" })
-                point(mut v, Item { name: "Threads", line: "The Blood router has 224 threads and the Rust one 12.", href: "$FORGE/blood_router/src/branch/development/docs/performance.md", link: "Report" })
+                point(mut v, Item { name: "Many at once", line: "After the long test, hero_reflex answered 642 small calls per second from 128 callers. Rust answered 5,283.", href: "$GITHUB/blood_reflex/blob/development/docs/stability.md", link: "Report" })
+                point(mut v, Item { name: "Disk", line: "hero_reflex took 463 MB after sixteen minutes and Rust 97 MB. It had finished almost five times as many runs.", href: "$GITHUB/blood_reflex/blob/development/docs/stability.md", link: "Report" })
+                point(mut v, Item { name: "Memory", line: "After its load test the proxy holds 79 MB. The Rust one holds 33 MB.", href: "$GITHUB/blood_proxy/blob/development/docs/performance.md", link: "Report" })
+                point(mut v, Item { name: "Threads", line: "The Blood router has 224 threads and the Rust one 12.", href: "$GITHUB/blood_router/blob/development/docs/performance.md", link: "Report" })
             }
         } }
         v.section(class: "band") { v => v.div(class: "inner") { v =>
@@ -113,7 +113,7 @@ pub fn start() -> Vec<u8> {
             txt(mut v, "h2", "", "Or begin with this website")
             v.div(class: "stack") { v =>
                 txt(mut v, "p", "lead", "It is a good one to read first: one small Blood program with all pages, fonts and pictures inside. It opens no port and reads no file. A proxy asks it for a page over a socket, and it answers.")
-                to(mut v, "$FORGE/www_blood_os", "", "The code of this site")
+                to(mut v, "$GITHUB/www_blood_os", "", "The code of this site")
             }
         } }
         join(mut v)
@@ -127,11 +127,11 @@ pub fn community() -> Vec<u8> {
             v.div(class: "head") { v => txt(mut v, "h2", "", "Ways to take part") }
             v.ul(class: "list") { v =>
                 point(mut v, Item { name: "Try it", line: "Install one program and use it for ten minutes. What you did not understand is worth as much to us as a crash.", href: "/start/", link: "Start" })
-                point(mut v, Item { name: "Tell us", line: "Open an issue in the repo of the program, with what you did and what you saw. If you are not sure where, use the one of this website.", href: "$FORGE/www_blood_os/issues", link: "Issues" })
+                point(mut v, Item { name: "Tell us", line: "Open an issue in the repo of the program, with what you did and what you saw. If you are not sure where, use the one of this website.", href: "$GITHUB/www_blood_os/issues", link: "Issues" })
                 point(mut v, Item { name: "On GitHub too", line: "The same repos are on GitHub, for who works there. We work on our Forge, and copy to it.", href: GITHUB, link: "github.com/osblood" })
                 point(mut v, Item { name: "Measure", line: "Run our tests on your machine. Numbers that are worse than ours are very welcome.", href: "/results/", link: "Results" })
                 point(mut v, Item { name: "Port a piece", line: "Pick a part that says that it is not there yet, and tell us in an issue that you begin.", href: "/programs/", link: "Programs" })
-                point(mut v, Item { name: "Write", line: "Write about what you learned with Blood. A post for this blog is one Markdown file.", href: "$FORGE/www_blood_os/src/branch/development/server/posts", link: "Posts" })
+                point(mut v, Item { name: "Write", line: "Write about what you learned with Blood. A post for this blog is one Markdown file.", href: "$GITHUB/www_blood_os/tree/development/server/posts", link: "Posts" })
                 point(mut v, Item { name: "Say hello", line: "To write to a person at OurWorld, use e-mail.", href: "mailto:info@ourworld.tf", link: "info@ourworld.tf" })
             }
         } }

@@ -30,4 +30,4 @@ That is the whole setup.
 
 Each page forbids the browser to run or load anything that is not from here. That is easy when nothing is. It is also why these pages open fast.
 
-You can [read the code of this site](https://forge.ourworld.tf/blood_code/www_blood_os). It is a good first Blood program to look into.
+You can [read the code of this site](https://github.com/osblood/www_blood_os). It is a good first Blood program to look into.
