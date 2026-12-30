@@ -23,6 +23,17 @@ office-agent.webp | A heading and a table in a Word document | This heading and 
 
 It has 70 methods for documents, workbooks and presentations. No window is needed for them: an agent on a server can make a report, export it as PDF, and look at a picture of the page before it sends it.
 
+## A document that you can read as text
+
+Any document, workbook or presentation can be written as a **flow**: a script that makes the same file again out of nothing.
+
+```bash
+hoffice report.docx --flow report.hflow        # the document as text
+hoffice report.hflow --make report.docx        # and back
+```
+
+Text you can read, compare with last week, keep in Git, or change with one line. An agent can write one too. And the file that comes out gives the same flow again, letter for letter.
+
 ## What does not work yet
 
 - Headers, footers and formulas in Word are shown, not edited.

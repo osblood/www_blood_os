@@ -25,6 +25,10 @@ nav-markdown.webp | Markdown source left and the page right | A Markdown editor:
 nav-dev.webp | Code, a difference and a terminal in the Navigator | Parts for code, differences, data and a terminal.
 ```
 
+## Bring your own model
+
+Ask AI needs no account with us. Give it a key of your own for OpenRouter and choose a model. The key stays on your machine, in a file that only you can read. Your question then goes to that model, and it sees your data only through the tools that it calls: you see each of them.
+
 ## What is not there
 
 No Word or Excel inside: that is [hoffice](/programs/hoffice/), a program of its own. And a web shop will not work in this browser.

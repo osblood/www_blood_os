@@ -2,6 +2,8 @@
 namespace www
 
 pub const FORGE: str = "https://forge.ourworld.tf/blood_code"
+/// Copies of the repos of the Forge.
+pub const GITHUB: str = "https://github.com/osblood"
 pub const BLOOD: str = "https://blood-lang.org"
 pub const PORA: str = "https://porabuild.com"
 
@@ -127,7 +129,7 @@ priv fn foot(mut v: web.View<()>) {
         }
         links(mut v, "Here", [("/why/", "Why we built this"), ("/programs/", "Programs"), ("/tech/", "How it works"), ("/results/", "Results"), ("/blog/", "Blog"), (MANUAL, "Manual, in a new tab"), ("/about/", "Who we are")])
         links(mut v, "Built with", [(BLOOD, "The language Blood"), ("https://porabuild.com/poraui", "PoraUI"), ("https://github.com/anomalyco/blood-web", "blood-web")])
-        links(mut v, "Take part", [("/start/", "Start"), ("/community/", "Community"), (FORGE, "All our code"), ("$FORGE/www_blood_os", "The code of this site")])
+        links(mut v, "Take part", [("/start/", "Start"), ("/community/", "Community"), (FORGE, "All our code"), (GITHUB, "The copy on GitHub"), ("$FORGE/www_blood_os", "The code of this site")])
     } }
 }
 

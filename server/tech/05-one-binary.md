@@ -28,8 +28,13 @@ All our programs know the same commands. Learn one, and you know them all.
 |---|--:|--:|
 | The router | 141 MB | 24 MB |
 | Reflex | 107 MB | 23 MB |
+| The planner | 64 MB | 15 MB |
+| Foundry | 50 MB | 12 MB |
+| The proxy | 37 MB | 13 MB |
 
-The Rust router also has a user interface in it, so that one is not a fair fight.
+The two do not hold exactly the same. The Rust router has a user interface in it, for example, so that one is not a fair fight.
+
+A window has no browser inside, so most are 10 to 13 MB.
 
 ## The screens are inside too
 

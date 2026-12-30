@@ -52,6 +52,20 @@ pub fn results() -> Vec<u8> {
                 Row { name: "check a flow", blood: 159, rust: 81 }, Row { name: "find 50 log lines", blood: 453, rust: 44 },
             ] })
         } }
+        v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
+            v.div(class: "stack") { v =>
+                txt(mut v, "h2", "", "Small, and quick to build")
+                txt(mut v, "p", "lead", "One file holds the server, its commands and its screens. Most windows are 10 to 13 MB, as there is no browser inside. Of the big ones, the Navigator is 33 MB.")
+                txt(mut v, "p", "lead", "Change a line of this website, and the new program is there in two seconds. So we try more, and wait less.")
+                to(mut v, "/tech/one-binary/", "", "What is in one file")
+            }
+            v.div(class: "stack") { v =>
+                draw(mut v, Chart { title: "Size of the installed program, in MB. Lower is better.", rows: [
+                    Row { name: "planner", blood: 15, rust: 64 }, Row { name: "foundry", blood: 12, rust: 50 }, Row { name: "proxy", blood: 13, rust: 37 },
+                ] })
+                txt(mut v, "p", "", "Measured on 30 December 2026 on Linux, without debug information on both sides. The Rust programs do not hold exactly the same: some have more in them.")
+            }
+        } }
         v.section(class: "band") { v => v.div(class: "inner") { v =>
             v.div(class: "head") { v => title(mut v, "h2", Title { before: "Where Blood does ", marked: "worse", after: "" }) }
             v.ul(class: "list") { v =>
@@ -59,6 +73,15 @@ pub fn results() -> Vec<u8> {
                 point(mut v, Item { name: "Disk", line: "hero_reflex took 463 MB after sixteen minutes and Rust 97 MB. It had finished almost five times as many runs.", href: "$FORGE/blood_reflex/src/branch/development/docs/stability.md", link: "Report" })
                 point(mut v, Item { name: "Memory", line: "After its load test the proxy holds 79 MB. The Rust one holds 33 MB.", href: "$FORGE/blood_proxy/src/branch/development/docs/performance.md", link: "Report" })
                 point(mut v, Item { name: "Threads", line: "The Blood router has 224 threads and the Rust one 12.", href: "$FORGE/blood_router/src/branch/development/docs/performance.md", link: "Report" })
+            }
+        } }
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head") { v => txt(mut v, "h2", "", "Know this before you build on it") }
+            v.ul(class: "list") { v =>
+                point(mut v, Item { name: "Blood is young", line: "We use version 0.0.28. The language still changes, and a new version can ask for work in every repo.", href: BLOOD, link: "blood-lang.org" })
+                point(mut v, Item { name: "So we pin it", line: "Each repo names the exact version of the compiler that it needs. We move them on purpose, and run the tests of a repo before it lands.", href: "/start/", link: "Start" })
+                point(mut v, Item { name: "Rust stays beside it", line: "A service in Blood and one in Rust speak the same binary protocol. We change one at a time, and can go back.", href: "/why/", link: "Why" })
+                point(mut v, Item { name: "Linux first", line: "Nearly all our tests run on Linux with an Intel or AMD processor. On a Mac with Apple Silicon you build it yourself, and we test that much less. There is nothing for Windows.", href: "/start/", link: "Start" })
             }
         } }
         v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
@@ -105,6 +128,7 @@ pub fn community() -> Vec<u8> {
             v.ul(class: "list") { v =>
                 point(mut v, Item { name: "Try it", line: "Install one program and use it for ten minutes. What you did not understand is worth as much to us as a crash.", href: "/start/", link: "Start" })
                 point(mut v, Item { name: "Tell us", line: "Open an issue in the repo of the program, with what you did and what you saw. If you are not sure where, use the one of this website.", href: "$FORGE/www_blood_os/issues", link: "Issues" })
+                point(mut v, Item { name: "On GitHub too", line: "The same repos are on GitHub, for who works there. We work on our Forge, and copy to it.", href: GITHUB, link: "github.com/osblood" })
                 point(mut v, Item { name: "Measure", line: "Run our tests on your machine. Numbers that are worse than ours are very welcome.", href: "/results/", link: "Results" })
                 point(mut v, Item { name: "Port a piece", line: "Pick a part that says that it is not there yet, and tell us in an issue that you begin.", href: "/programs/", link: "Programs" })
                 point(mut v, Item { name: "Write", line: "Write about what you learned with Blood. A post for this blog is one Markdown file.", href: "$FORGE/www_blood_os/src/branch/development/server/posts", link: "Posts" })
