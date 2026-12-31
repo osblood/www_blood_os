@@ -99,16 +99,52 @@ pub fn results() -> Vec<u8> {
 }
 
 pub fn start() -> Vec<u8> {
-    page("Start: Blood OS", "Install Blood OS on Linux or a Mac, or read the code first.", "/start/") { v =>
+    page("Start: Blood OS", "Download Blood OS for Linux or Apple Silicon Mac, or build from source.", "/start/") { v =>
         opening(mut v, Title { before: "From nothing to ", marked: "running", after: "." }, "Blood is pre-alpha, and so are we. Use a machine or an account where it does no harm when something breaks.")
-        v.section(class: "band") { v => v.div(class: "inner") { v => v.el("ol", class: "steps") { v =>
-            step(mut v, "Read the script", "It installs the language Blood, gets the repos that it needs, and builds hlab. A dry run only says what it would do.",
-                "curl -sSfL \"https://forge.ourworld.tf/api/v1/repos/blood_code/blood_lab/raw/scripts/hlab_build.sh?ref=development\" -o hlab_build.sh\nless hlab_build.sh\nbash hlab_build.sh --dry-run --only-hlab")
-            step(mut v, "Build hlab", "hlab is the tool that gets, builds and starts all the rest. All goes in ~/hero, and Blood itself in ~/.blood.", "bash hlab_build.sh --only-hlab")
-            step(mut v, "Install something", "Begin with the whiteboard, or see what else there is.", "~/hero/bin/hlab deployments\n~/hero/bin/hlab install hboard")
-            step(mut v, "Read on", "The manual tells how the parts fit together, how to call a service, and how to write one.", "")
-        }
-        v.div(class: "acts") { v => to(mut v, "/manual/", "btn main", "Open the manual"); to(mut v, FORGE, "btn", "All repos") } } }
+        v.section(class: "band") { v => v.div(class: "inner stack") { v =>
+            v.div(class: "head stack") { v =>
+                txt(mut v, "h2", "", "Download Blood OS")
+                txt(mut v, "p", "lead", "Install the complete local desktop in one package: Hero Navigator, Blood Office, Business, Planner, Foundry, Communicator, Lab, Process Manager, and voice.")
+            }
+            v.div(class: "acts") { v =>
+                to(mut v, "https://github.com/osblood/blood_release/releases/latest", "btn main", "Download latest release")
+                to(mut v, "$GITHUB/blood_release", "btn", "Packaging & notes")
+            }
+            v.ul(class: "list") { v =>
+                point(mut v, Item {
+                    name: "Linux (x86_64)"
+                    line: "Install the .deb package (sudo apt install ./hero-blood_*_amd64.deb) or extract the portable .tar.gz. Launch from your app menu or run heroblood / bloodos."
+                    href: "https://github.com/osblood/blood_release/releases/latest"
+                    link: "Linux .deb / .tar.gz"
+                })
+                point(mut v, Item {
+                    name: "macOS (Apple Silicon)"
+                    line: "Open the .dmg and drag Hero Blood.app to Applications (or use the .zip). Pre-alpha builds are unsigned: use Right-click -> Open on first launch."
+                    href: "https://github.com/osblood/blood_release/releases/latest"
+                    link: "macOS .dmg / .zip"
+                })
+                point(mut v, Item {
+                    name: "Standard vs Lite"
+                    line: "Standard bundles offline tinyasr STT and Gradium Phonon 31M TTS (Apache-2.0) ready offline. Lite ships the hvoice and htts engines with a 1-click offline download in Settings."
+                    href: "https://github.com/osblood/blood_release/releases/latest"
+                    link: "Compare variants"
+                })
+            }
+        } }
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head stack") { v =>
+                txt(mut v, "h2", "", "Or build from source")
+                txt(mut v, "p", "lead", "Build Blood 0.0.28 and individual Hero programs directly from the repositories.")
+            }
+            v.el("ol", class: "steps") { v =>
+                step(mut v, "Read the script", "It installs the language Blood, gets the repos that it needs, and builds hlab. A dry run only says what it would do.",
+                    "curl -sSfL \"https://forge.ourworld.tf/api/v1/repos/blood_code/blood_lab/raw/scripts/hlab_build.sh?ref=development\" -o hlab_build.sh\nless hlab_build.sh\nbash hlab_build.sh --dry-run --only-hlab")
+                step(mut v, "Build hlab", "hlab is the tool that gets, builds and starts all the rest. All goes in ~/hero, and Blood itself in ~/.blood.", "bash hlab_build.sh --only-hlab")
+                step(mut v, "Install something", "Begin with the whiteboard, or see what else there is.", "~/hero/bin/hlab deployments\n~/hero/bin/hlab install hboard")
+                step(mut v, "Read on", "The manual tells how the parts fit together, how to call a service, and how to write one.", "")
+            }
+            v.div(class: "acts") { v => to(mut v, "/manual/", "btn main", "Open the manual"); to(mut v, FORGE, "btn", "All repos") }
+        } }
         v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
             txt(mut v, "h2", "", "Or begin with this website")
             v.div(class: "stack") { v =>
