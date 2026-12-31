@@ -13,7 +13,7 @@ make export     # the site as files in target/site
 hproxy open www.example.org www_blood_os     # a name for it
 ```
 
-It needs Blood 0.0.28, and `blood_lib` and `blood_oschema` beside this repo.
+It needs Blood 0.0.29, and `blood_lib` and `blood_oschema` beside this repo.
 
 | Where | What |
 |---|---|
