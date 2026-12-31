@@ -73,8 +73,17 @@ pub fn build() -> Site needs { Pack } {
 /// `/blog` is meant to be `/blog/`.
 priv fn with_slash(s: Site, path: str) -> bool { !path.ends_with("/") && s.pages.contains("$path/") }
 
+/// Where a page went that had another address before; empty when it did not move.
+priv fn moved(path: str) -> str {
+    if path == "/programs/blood_embedder" || path == "/programs/blood_embedder/" { return "/programs/hembed/" }
+    if path == "/programs/blood_indexer" || path == "/programs/blood_indexer/" { return "/programs/hindex/" }
+    ""
+}
+
 pub fn answer(s: Site, ask: webrpc.Ask) -> webrpc.Reply {
     if ask.method != "GET" && ask.method != "HEAD" { return webrpc.read_only() }
+    let now_at = moved(ask.path)
+    if now_at != "" { return webrpc.redirect(now_at) }
     if with_slash(s, ask.path) { return webrpc.redirect("${ask.path}/") }
     let p = s.pages.get_cloned(ask.path) ?? (s.pages.get_cloned("/404") ?? return webrpc.not_found())
     let small = p.gz.len() > 0 && webrpc.takes_gzip(ask)

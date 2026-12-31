@@ -76,6 +76,20 @@ test "a page that is not there, another method, a missing slash" {
     }
 }
 
+test "a page that moved sends you to its new address" {
+    provide { Pack } {
+        let s = build()
+        for (old, new) in [("/programs/blood_embedder", "/programs/hembed/"), ("/programs/blood_indexer", "/programs/hindex/")] {
+            for path in [old.clone(), "$old/"] {
+                let r = answer(s, ask(path, []))
+                assert r.status == 303
+                assert head(r, "location") == new
+            }
+            assert answer(s, ask(new, [])).status == 200
+        }
+    }
+}
+
 test "a browser keeps what it has, and gets it packed when it can" {
     provide { Pack } {
         let s = build()
