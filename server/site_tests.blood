@@ -102,7 +102,7 @@ test "the status page has every app, and stands next to Why" {
         let html = body_str(answer(s, ask("/status/", [])))
         for p in all_programs() { assert html.contains("href=\"/apps/${p.name}/\"") }
         assert html.split("class=\"state\"").len() == all_programs().len() + 1
-        for s in ["early drop", "Roadmap", "1 January 2027", "1 week later", "not friendly to set up", "Mid January 2027", "hosted version", "Gmail, Telegram and WhatsApp", "on macOS only", "compile it on Linux"] { assert html.contains(s) }
+        for s in ["early drop", "Roadmap", "1 January 2027", "1 week later", "not friendly to set up", "Mid January 2027", "hosted version", "Gmail, Telegram and WhatsApp", "Linux (x86_64)", "macOS (Apple Silicon)"] { assert html.contains(s) }
         assert html.split("class=\"at\"").len() == 4
         let menu = all_after(html, "href=\"")
         let at: u64 = 0
