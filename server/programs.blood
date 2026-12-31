@@ -6,7 +6,7 @@ pub struct Program {
     pub name: str,
     pub repo: str,
     pub what: str,
-    /// How far it is. Only on its own page.
+    /// How far it is. On its own page, and on /status/.
     pub state: str,
     /// A few words more where all programs stand together.
     pub note: str = "",
@@ -60,7 +60,7 @@ pub fn all_programs() -> Vec<Program> {
         Program { name: "hpub", repo: "blood_publisher", group: MAKE, what: "Finds the books in your repositories, and keeps them on the web, up to date.", state: "Works." },
         Program { name: "hlab", repo: "blood_lab", group: MAKE, what: "Installs and builds all the rest, and brings it up to date.", state: "Works. This is where you start." },
         Program { name: "hoschema", repo: "blood_oschema", group: MAKE, what: "Makes a service, its client and its list of methods from a schema.", state: "Works. Our services are made with it.", shown: false },
-        Program { name: "blood_buildmaster", repo: "blood_buildmaster", group: MAKE, what: "Takes a request for a build, keeps the log, and can try the result in a fresh container.", state: "Works.", shown: false },
+        Program { name: "hbuildmaster", repo: "blood_buildmaster", group: MAKE, what: "Takes a request for a build, keeps the log, and can try the result in a fresh container.", state: "Works.", shown: false },
     ]
 }
 
@@ -100,6 +100,49 @@ pub fn programs(all: Vec<Article>) -> Vec<u8> {
             } }
         }
         others(mut v)
+    }
+}
+
+/// How far each program is, in one list. The words are those of its own page.
+pub fn status() -> Vec<u8> {
+    page("Status: Blood OS", "How far Blood OS is: our early drop, what comes next, and what works in each program.", "/status/") { v =>
+        opening(mut v, Title { before: "What works, and ", marked: "what does not", after: " yet." }, "This is our early drop. Blood is pre-alpha, and so are we. Lots will happen over the next days and weeks, so come back often.")
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head stack") { v =>
+                txt(mut v, "h2", "", "What comes next")
+                txt(mut v, "p", "lead", "This is our plan. Dates can still move.")
+            }
+            v.ul(class: "list") { v =>
+                point(mut v, Item { name: "Now", line: "The early drop: the programs below, to run on your own machine.", href: "/start/", link: "Try it" })
+                point(mut v, Item { name: "Next days and weeks", line: "Many new versions. We repair what you and we find, and work on what the lists below say is missing.", href: "/community/", link: "Help us" })
+                point(mut v, Item { name: "Mid January 2027", line: "A hosted version, so that you need no machine of your own to use it. It can connect to Gmail, Telegram and WhatsApp. And some other things.", href: "/programs/hcommunicator/", link: "Mail and messages" })
+            }
+        } }
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head") { v => txt(mut v, "h2", "", "For all of them") }
+            v.ul(class: "list") { v =>
+                point(mut v, Item { name: "Be careful", line: "Use a machine or an account where it does no harm when something breaks.", href: "/start/", link: "Start" })
+                point(mut v, Item { name: "Tested on macOS", line: "We tested this early drop on macOS only. We also compile it on Linux. It should work on other platforms too, but we did not test that yet. There are packages for Linux and for a Mac with Apple Silicon.", href: "/start/", link: "Get it" })
+                point(mut v, Item { name: "Blood is young", line: "We use version 0.0.28. The language still changes, and a new version can ask for work in every repo.", href: BLOOD, link: "blood-lang.org" })
+                point(mut v, Item { name: "Speed", line: "We measured Blood beside Rust, and also show where Blood does worse.", href: "/results/", link: "Results" })
+            }
+        } }
+        for g in [WORK, CREATE, BASE, MAKE] {
+            v.section(class: "band") { v => v.div(class: "inner") { v =>
+                v.div(class: "head") { v => txt(mut v, "h2", "", g) }
+                v.ul(class: "list") { v =>
+                    for p in all_programs() {
+                        if p.group != g { continue }
+                        v.li { v =>
+                            v.h3 { v => to(mut v, "/programs/${p.name}/", "", p.name) }
+                            v.div { v => txt(mut v, "p", "", p.what); txt(mut v, "p", "state", p.state) }
+                            code_link(mut v, p, "Code", "")
+                        }
+                    }
+                }
+            } }
+        }
+        join(mut v)
     }
 }
 

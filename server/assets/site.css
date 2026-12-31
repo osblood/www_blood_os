@@ -175,9 +175,11 @@ figure a { display: block; } figure a img { cursor: zoom-in; transition: transfo
 .foot ul { list-style: none; margin: 0; padding: 0; } .foot li + li { margin-top: .45rem; }
 .foot a { color: var(--dim); } .foot a:hover { color: var(--ink); } .foot p + p { margin-top: .8rem; }
 
+/* The menu gets a line of its own before it is too narrow for all its words. */
+@media (max-width: 1040px) { .top { flex-wrap: wrap; } .top nav { order: 1; width: 100%; } }
 @media (max-width: 860px) {
   .prose > table :is(th, td):first-child { white-space: normal; min-width: 8rem; } .prose > table :is(th, td) { padding-left: .9rem; }
-  .top { flex-wrap: wrap; } .top nav { order: 1; width: 100%; gap: .3rem 1.2rem; flex-wrap: wrap; font-size: .82rem; }
+  .top nav { gap: .3rem 1.2rem; flex-wrap: wrap; font-size: .82rem; }
   .two, .who, .pics { grid-template-columns: minmax(0, 1fr); }
   .body { aspect-ratio: auto; display: flex; flex-wrap: wrap; gap: .6rem; padding-top: 13rem; }
   .body > svg { width: 200%; height: auto; inset: -4.4rem auto auto -50%; }

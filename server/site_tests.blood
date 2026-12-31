@@ -23,7 +23,7 @@ priv fn all_after(text: str, before: str) -> Vec<str> {
 test "every page is there, and every link and file in it" {
     provide { Pack } {
         let s = build()
-        for path in ["/", "/programs/", "/results/", "/start/", "/community/", "/about/", "/blog/", "/blog/day-one/", "/blog/router/", "/blog/sixteen-minutes/", "/blog/speed-busy-machine/", "/why/", "/tech/", "/tech/network/", "/tech/reflex/", "/programs/hnav/", "/programs/hoschema/"] {
+        for path in ["/", "/programs/", "/results/", "/start/", "/community/", "/about/", "/blog/", "/blog/day-one/", "/blog/router/", "/blog/sixteen-minutes/", "/blog/speed-busy-machine/", "/why/", "/status/", "/tech/", "/tech/network/", "/tech/reflex/", "/programs/hnav/", "/programs/hoschema/"] {
             let r = answer(s, ask(path, []))
             assert r.status == 200
             assert head(r, "content-type") == "text/html; charset=utf-8"
@@ -87,6 +87,20 @@ test "a page that moved sends you to its new address" {
             }
             assert answer(s, ask(new, [])).status == 200
         }
+    }
+}
+
+test "the status page has every program, and stands next to Why" {
+    provide { Pack } {
+        let s = build()
+        let html = body_str(answer(s, ask("/status/", [])))
+        for p in all_programs() { assert html.contains("href=\"/programs/${p.name}/\"") }
+        assert html.split("class=\"state\"").len() == all_programs().len() + 1
+        for s in ["early drop", "Mid January 2027", "hosted version", "Gmail, Telegram and WhatsApp", "on macOS only", "compile it on Linux"] { assert html.contains(s) }
+        let menu = all_after(html, "href=\"")
+        let at: u64 = 0
+        while menu[at] != "/why/" { at += 1 }
+        assert menu[at + 1] == "/status/"
     }
 }
 

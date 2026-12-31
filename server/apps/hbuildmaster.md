@@ -11,8 +11,8 @@ The picture shows our own builds of 30 December 2026. Some are red. That is what
 A build runs in a new container, as a user without rights and without a token. The master sends it to the machine with the most room. When the master stops in the middle, nothing is lost: it follows the build again when it is back.
 
 ```bash
-blood_buildmaster build blood_code/blood_publisher --wait
-blood_buildmaster try <build> '/build/hpub --info'
+hbuildmaster build blood_code/blood_publisher --wait
+hbuildmaster try <build> '/build/hpub --info'
 ```
 
 ## Does it also work somewhere else?

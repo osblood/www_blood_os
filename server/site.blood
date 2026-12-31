@@ -50,6 +50,7 @@ pub fn build() -> Site needs { Pack } {
     s.add(page_of("/tech/", html, tech(ideas)))
     for a in ideas { s.add(page_of("/tech/${a.slug}/", html, tech_page(ideas, apps, a))) }
     for a in articles("words") { if a.slug == "why" { s.add(page_of("/why/", html, why(a))) } }
+    s.add(page_of("/status/", html, status()))
     s.add(page_of("/results/", html, results()))
     s.add(page_of("/start/", html, start()))
     s.add(page_of("/community/", html, community()))

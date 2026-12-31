@@ -93,7 +93,7 @@ priv fn drop(mut v: web.View<()>) {
 }
 
 priv fn top(mut v: web.View<()>, here: str) {
-    let all: Vec<(str, str)> = [("/why/", "Why"), ("/programs/", "Programs"), ("/tech/", "Tech"), ("/results/", "Results"), ("/blog/", "Blog"), (MANUAL, "Manual ↗"), ("/community/", "Community")]
+    let all: Vec<(str, str)> = [("/why/", "Why"), ("/status/", "Status"), ("/programs/", "Programs"), ("/tech/", "Tech"), ("/results/", "Results"), ("/blog/", "Blog"), (MANUAL, "Manual ↗"), ("/community/", "Community")]
     v.header(class: "top") { v =>
         v.link("/", class: "brand") { v => drop(mut v); v.span { v => v.text("Blood OS") } }
         v.nav(label: "Main") { v =>
@@ -133,7 +133,7 @@ priv fn foot(mut v: web.View<()>) {
             v.p { v => v.text("Made by the open-source team of "); to(mut v, "https://ourworld.tf", "", "OurWorld"); v.text(". Apache 2.0, copyright 2026 Incubaid NV, Belgium.") }
             v.p { v => v.text("Blood is made by Anomaly, and PoraUI by Porabuild. We are fans, and not part of either.") }
         }
-        links(mut v, "Here", [("/why/", "Why we built this"), ("/programs/", "Programs"), ("/tech/", "How it works"), ("/results/", "Results"), ("/blog/", "Blog"), (MANUAL, "Manual, in a new tab"), ("/about/", "Who we are")])
+        links(mut v, "Here", [("/why/", "Why we built this"), ("/status/", "How far it is"), ("/programs/", "Programs"), ("/tech/", "How it works"), ("/results/", "Results"), ("/blog/", "Blog"), (MANUAL, "Manual, in a new tab"), ("/about/", "Who we are")])
         links(mut v, "Built with", [(BLOOD, "The language Blood"), ("https://porabuild.com/poraui", "PoraUI"), ("https://github.com/anomalyco/blood-web", "blood-web")])
         links(mut v, "Take part", [("/start/", "Start"), ("/community/", "Community"), (FORGE, "All our code"), (GITHUB, "The copy on GitHub"), ("$GITHUB/www_blood_os", "The code of this site")])
     } }
