@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" role="img" aria-label="A service asks hsal for work on the machine, and hsal checks it first">
+<defs><marker id="r" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#dc1f3a"/></marker><marker id="d" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#5a504a"/></marker></defs>
+<rect width="960" height="420" fill="#ffffff"/>
+<rect x="20" y="20" width="85" height="24" fill="#dc1f3a"/>
+<text x="28" y="37" font-size="14" fill="#ffffff" font-weight="600">WHO ASKS</text>
+<rect x="20" y="54" width="250" height="84" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="80" font-size="15" fill="#17120f" font-weight="600">A service</text>
+<text x="34" y="103" font-size="13" fill="#5a504a">unpack this archive</text>
+<rect x="20" y="166" width="250" height="84" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="192" font-size="15" fill="#17120f" font-weight="600">An agent</text>
+<text x="34" y="215" font-size="13" fill="#5a504a">is this port free?</text>
+<rect x="20" y="278" width="250" height="84" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="304" font-size="15" fill="#17120f" font-weight="600">You</text>
+<text x="34" y="327" font-size="13" fill="#5a504a">what fills my disk?</text>
+<rect x="350" y="120" width="260" height="176" rx="6" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="2"/>
+<text x="364" y="146" font-size="15" fill="#17120f" font-weight="600">hsal</text>
+<text x="364" y="169" font-size="13" fill="#5a504a">who asks?</text>
+<text x="364" y="189" font-size="13" fill="#5a504a">may they touch this path?</text>
+<text x="364" y="209" font-size="13" fill="#5a504a">do it, without a shell</text>
+<text x="364" y="229" font-size="13" fill="#5a504a">keep the log and the result</text>
+<polyline points="270,96 310,96 310,208 348,208" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="270,208 310,208 310,208 348,208" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="270,320 310,320 310,208 348,208" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<rect x="690" y="20" width="111" height="24" fill="#dc1f3a"/>
+<text x="698" y="37" font-size="14" fill="#ffffff" font-weight="600">THE MACHINE</text>
+<rect x="690" y="54" width="250" height="74" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="704" y="80" font-size="15" fill="#17120f" font-weight="600">Files and archives</text>
+<text x="704" y="103" font-size="13" fill="#5a504a">26 + 5 methods</text>
+<polyline points="610,208 650,208 650,91 688,91" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<rect x="690" y="142" width="250" height="74" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="704" y="168" font-size="15" fill="#17120f" font-weight="600">Programs and network</text>
+<text x="704" y="191" font-size="13" fill="#5a504a">commands, ports, names</text>
+<polyline points="610,208 650,208 650,179 688,179" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<rect x="690" y="230" width="250" height="74" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="704" y="256" font-size="15" fill="#17120f" font-weight="600">Containers</text>
+<text x="704" y="279" font-size="13" fill="#5a504a">69 methods</text>
+<polyline points="610,208 650,208 650,267 688,267" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<rect x="690" y="318" width="250" height="74" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="704" y="344" font-size="15" fill="#17120f" font-weight="600">Git</text>
+<text x="704" y="367" font-size="13" fill="#5a504a">98 methods</text>
+<polyline points="610,208 650,208 650,355 688,355" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+</svg>

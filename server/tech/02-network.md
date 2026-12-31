@@ -1,6 +1,6 @@
 title: A network without a middle
 line: Two Heroes find each other, prove who they are, and call each other's services. No cloud, no VPN, no fixed address.
-apps: hmycelium,hrouter,hfoundry,hcommunicator
+apps: hmycelium,hrouter,hchat,hcommunicator,hfoundry
 ---
 ```drawing
 draw-network.svg | Two Heroes over the mesh | The window of Ann opens a socket on her own machine. It does not know that Bob is far away.

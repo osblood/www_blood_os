@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" role="img" aria-label="Four windows use one service, which talks to other Heroes today and to mail, Gmail, Telegram and WhatsApp soon">
+<defs><marker id="r" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#dc1f3a"/></marker><marker id="d" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#5a504a"/></marker></defs>
+<rect width="960" height="480" fill="#ffffff"/>
+<rect x="20" y="20" width="119" height="24" fill="#dc1f3a"/>
+<text x="28" y="37" font-size="14" fill="#ffffff" font-weight="600">YOUR WINDOWS</text>
+<rect x="20" y="54" width="221" height="72" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="80" font-size="15" fill="#17120f" font-weight="600">hmail</text>
+<text x="34" y="103" font-size="13" fill="#5a504a">letters</text>
+<polyline points="130,126 130,178" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<rect x="253" y="54" width="221" height="72" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="267" y="80" font-size="15" fill="#17120f" font-weight="600">hchat</text>
+<text x="267" y="103" font-size="13" fill="#5a504a">messages, groups</text>
+<polyline points="363,126 363,178" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<rect x="486" y="54" width="221" height="72" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="500" y="80" font-size="15" fill="#17120f" font-weight="600">hcal</text>
+<text x="500" y="103" font-size="13" fill="#5a504a">your days</text>
+<polyline points="596,126 596,178" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<rect x="719" y="54" width="221" height="72" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="733" y="80" font-size="15" fill="#17120f" font-weight="600">hcontacts</text>
+<text x="733" y="103" font-size="13" fill="#5a504a">your people</text>
+<polyline points="829,126 829,178" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<rect x="20" y="180" width="920" height="92" rx="6" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="2"/>
+<text x="34" y="206" font-size="15" fill="#17120f" font-weight="600">hcommunicator</text>
+<text x="34" y="229" font-size="13" fill="#5a504a">keeps all of it on your Hero, decides who may reach you, and tries again when somebody is off</text>
+<rect x="20" y="326" width="59" height="24" fill="#dc1f3a"/>
+<text x="28" y="343" font-size="14" fill="#ffffff" font-weight="600">TODAY</text>
+<rect x="20" y="360" width="280" height="84" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="386" font-size="15" fill="#17120f" font-weight="600">Other Heroes</text>
+<text x="34" y="409" font-size="13" fill="#5a504a">straight to them,</text>
+<text x="34" y="429" font-size="13" fill="#5a504a">nobody in the middle</text>
+<polyline points="160,272 160,324" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<rect x="350" y="326" width="111" height="24" fill="#dc1f3a"/>
+<text x="358" y="343" font-size="14" fill="#ffffff" font-weight="600">COMING SOON</text>
+<rect x="350" y="360" width="140" height="84" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="364" y="386" font-size="15" fill="#17120f" font-weight="600">Mail</text>
+<text x="364" y="409" font-size="13" fill="#5a504a">soon</text>
+<polyline points="475,272 475,358" fill="none" stroke="#5a504a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#d)"/>
+<rect x="500" y="360" width="140" height="84" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="514" y="386" font-size="15" fill="#17120f" font-weight="600">Gmail</text>
+<text x="514" y="409" font-size="13" fill="#5a504a">soon</text>
+<polyline points="625,272 625,358" fill="none" stroke="#5a504a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#d)"/>
+<rect x="650" y="360" width="140" height="84" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="664" y="386" font-size="15" fill="#17120f" font-weight="600">Telegram</text>
+<text x="664" y="409" font-size="13" fill="#5a504a">soon</text>
+<polyline points="775,272 775,358" fill="none" stroke="#5a504a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#d)"/>
+<rect x="800" y="360" width="140" height="84" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="814" y="386" font-size="15" fill="#17120f" font-weight="600">WhatsApp</text>
+<text x="814" y="409" font-size="13" fill="#5a504a">soon</text>
+<polyline points="925,272 925,358" fill="none" stroke="#5a504a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#d)"/>
+</svg>

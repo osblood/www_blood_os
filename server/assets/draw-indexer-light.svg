@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" role="img" aria-label="Texts go in, the indexer keeps a list of every word, and a question finds the right texts">
+<defs><marker id="r" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#dc1f3a"/></marker><marker id="d" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#5a504a"/></marker></defs>
+<rect width="960" height="380" fill="#ffffff"/>
+<rect x="20" y="20" width="119" height="24" fill="#dc1f3a"/>
+<text x="28" y="37" font-size="14" fill="#ffffff" font-weight="600">WHAT GOES IN</text>
+<rect x="20" y="54" width="250" height="74" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="80" font-size="15" fill="#17120f" font-weight="600">Letters</text>
+<text x="34" y="103" font-size="13" fill="#5a504a">who, when, what</text>
+<rect x="20" y="142" width="250" height="74" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="168" font-size="15" fill="#17120f" font-weight="600">Pages of a book</text>
+<text x="34" y="191" font-size="13" fill="#5a504a">title and text</text>
+<rect x="20" y="230" width="250" height="74" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="256" font-size="15" fill="#17120f" font-weight="600">Anything with words</text>
+<text x="34" y="279" font-size="13" fill="#5a504a">you say which fields</text>
+<rect x="355" y="110" width="250" height="138" rx="6" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="2"/>
+<text x="369" y="136" font-size="15" fill="#17120f" font-weight="600">The index</text>
+<text x="369" y="159" font-size="13" fill="#5a504a">every word, and</text>
+<text x="369" y="179" font-size="13" fill="#5a504a">where it stands,</text>
+<text x="369" y="199" font-size="13" fill="#5a504a">as at the end of a book</text>
+<polyline points="270,91 312,91 312,179 353,179" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="270,179 312,179 312,179 353,179" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="270,267 312,267 312,179 353,179" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<rect x="690" y="20" width="119" height="24" fill="#dc1f3a"/>
+<text x="698" y="37" font-size="14" fill="#ffffff" font-weight="600">WHAT YOU ASK</text>
+<rect x="690" y="54" width="250" height="74" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="704" y="80" font-size="15" fill="#17120f" font-weight="600">words</text>
+<text x="704" y="103" font-size="13" fill="#5a504a">the best text first</text>
+<rect x="690" y="142" width="250" height="74" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="704" y="168" font-size="15" fill="#17120f" font-weight="600">"a whole phrase"</text>
+<text x="704" y="191" font-size="13" fill="#5a504a">in that order</text>
+<rect x="690" y="230" width="250" height="74" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="704" y="256" font-size="15" fill="#17120f" font-weight="600">wrods</text>
+<text x="704" y="279" font-size="13" fill="#5a504a">with a mistake in it</text>
+<polyline points="688,91 650,91 650,200 607,200" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="688,179 650,179 650,200 607,200" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="688,267 650,267 650,200 607,200" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<text x="20" y="350" font-size="14" fill="#5a504a">A computer that reads every page for each question is slow. One that looks in the index is not.</text>
+</svg>

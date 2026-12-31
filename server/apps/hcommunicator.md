@@ -1,35 +1,42 @@
-title: Mail, chat, calendar and contacts, from Hero to Hero.
-line: Your messages go from your machine to theirs. There is no company in the middle that keeps them.
-shot: chat.webp
-alt: A chat between two people
+title: One place for every message.
+line: The service behind mail, chat, calendar and contacts. It talks to other Heroes today. Internet mail, Gmail, Telegram and WhatsApp are coming soon.
+shot: draw-communicator.svg
+alt: Four windows use one service, which reaches other Heroes today, and mail, Gmail, Telegram and WhatsApp soon
 tech: network,schema
 ---
-## Four windows, one service
+## You do not see it, and it does the work
 
-`hchat`, `hmail`, `hcal` and `hcontacts` look and feel like the programs that you know. Behind them is one service on your own Hero, with your data.
+[hmail](/programs/hmail/), [hchat](/programs/hchat/), [hcal](/programs/hcal/) and [hcontacts](/programs/hcontacts/) are windows. You can close them. `hcommunicator` stays, on your Hero, and does the rest:
 
-```pictures
-mail-thread.webp | A mail conversation | Mail, with labels, search and conversations.
-calendar.webp | A week in the calendar | The calendar, with invitations to other Heroes.
-contacts.webp | The card of a contact | A contact, and what this person may do on your Hero.
-```
+- **It keeps everything** in one place, on your own disk: letters, messages, events and people.
+- **It brings what you write** to the Hero of the other one. There is no company in between.
+- **It tries again.** When somebody is off, it goes on for seven days, and tells you how it stands.
+- **It guards the door.** Who are you, and what may you do here? It asks that for each call.
+- **It keeps groups the same** for all members.
 
-## What happens when they are off?
+A person is one person for all four windows. Let Ann in once, and she can write, mail and invite you.
 
-Your message waits on your Hero, and is tried again for seven days. You see in the window whether it arrived. Every call may come twice without harm, so nothing is lost and nothing is double.
+## Coming soon: the people without a Hero
 
-## Groups without a server
+Most of your friends do not have a Hero. So this service will also talk to where they are now:
 
-This is our favourite part. Each member numbers their own messages: 1, 2, 3. Two Heroes compare their lists and see **exactly** what is missing.
+| | |
+|---|---|
+| **Internet mail** | any address, with the mailbox that you have |
+| **Gmail** | your letters from Google, in `hmail` |
+| **Telegram** | your chats, in `hchat` |
+| **WhatsApp** | your chats, in `hchat` |
 
-```drawing
-draw-groups.svg | Members compare lists and fetch what they lack | One tick means that three Heroes have it on disk. Then you can close your laptop.
-```
+**None of these four works in Blood today.** Our older service in Rust has bridges for mail, Telegram and WhatsApp. We bring them over to this one.
 
-Come back after a month, and your Hero fetches the rest from whoever is there.
+And to be honest about it: what you send through Gmail, Telegram or WhatsApp goes through those companies, as it does now. Only from Hero to Hero is there nobody in the middle.
 
-## Who may write to you?
+## For programs and agents
 
-You decide, per person. A stranger who knocks waits outside. We tried all 208 other methods as a stranger: every one was refused.
+All that the windows do is a call that others can make too. So an agent can read your mail and write a draft, when you allow it. A program knows within a second that something changed.
 
-**Not there yet:** files in groups. It was tried between Heroes in containers, not between two machines. And your routers can read what passes through them.
+## What to know first
+
+- It was tried between Heroes on one machine and in containers, and not between two machines far apart.
+- Your router and that of the other one can read what passes through them.
+- A Hero that does not answer can hold up the others for eight seconds.

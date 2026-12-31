@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" role="img" aria-label="A text becomes a row of numbers, and texts that mean the same get rows that are close">
+<defs><marker id="r" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#dc1f3a"/></marker><marker id="d" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#5a504a"/></marker></defs>
+<rect width="960" height="400" fill="#ffffff"/>
+<rect x="20" y="20" width="68" height="24" fill="#dc1f3a"/>
+<text x="28" y="37" font-size="14" fill="#ffffff" font-weight="600">A TEXT</text>
+<rect x="20" y="54" width="230" height="74" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="80" font-size="15" fill="#17120f" font-weight="600">a warm coat</text>
+<text x="34" y="103" font-size="13" fill="#5a504a">for the winter</text>
+<rect x="20" y="146" width="230" height="74" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="172" font-size="15" fill="#17120f" font-weight="600">a parka</text>
+<text x="34" y="195" font-size="13" fill="#5a504a">no word the same</text>
+<rect x="20" y="238" width="230" height="74" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="264" font-size="15" fill="#17120f" font-weight="600">a tax form</text>
+<text x="34" y="287" font-size="13" fill="#5a504a">something else</text>
+<rect x="330" y="110" width="240" height="146" rx="6" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="2"/>
+<text x="344" y="136" font-size="15" fill="#17120f" font-weight="600">The embedder</text>
+<text x="344" y="159" font-size="13" fill="#5a504a">a model on your own</text>
+<text x="344" y="179" font-size="13" fill="#5a504a">machine makes numbers</text>
+<text x="344" y="199" font-size="13" fill="#5a504a">from what it means</text>
+<polyline points="250,91 290,91 290,183 328,183" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="250,183 290,183 290,183 328,183" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="250,275 290,275 290,183 328,183" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<rect x="660" y="20" width="136" height="24" fill="#dc1f3a"/>
+<text x="668" y="37" font-size="14" fill="#ffffff" font-weight="600">WHERE IT LANDS</text>
+<rect x="660" y="54" width="280" height="258" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<polyline points="570,183 658,183" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<circle cx="720" cy="110" r="7" fill="#dc1f3a"/>
+<text x="736" y="115" font-size="13" fill="#17120f">a warm coat</text>
+<circle cx="752" cy="146" r="7" fill="#dc1f3a"/>
+<text x="768" y="151" font-size="13" fill="#17120f">a parka</text>
+<circle cx="790" cy="272" r="7" fill="#dc1f3a"/>
+<text x="806" y="277" font-size="13" fill="#17120f">a tax form</text>
+<text x="20" y="366" font-size="14" fill="#5a504a">Close together means: about the same thing. So a search finds what you meant, and not only what you typed.</text>
+</svg>
