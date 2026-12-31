@@ -38,8 +38,9 @@ test "every page is there, and every link and file in it" {
             // The rules for the browser forbid a style in the page.
             assert !text.contains(" style=\"")
             assert text.split("<h1").len() <= 2
+            assert !text.contains("href=\"/manual/\"")
             // The manual opens beside the site, from everywhere.
-            assert text.split("href=\"/manual/\"").len() == text.split("target=\"_blank\"").len()
+            assert text.split("href=\"$MANUAL\"").len() == text.split("target=\"_blank\"").len()
         }
     }
 }
@@ -87,6 +88,7 @@ test "a page that moved sends you to its new address" {
             }
             assert answer(s, ask(new, [])).status == 200
         }
+        for path in ["/manual", "/manual/"] { assert head(answer(s, ask(path, [])), "location") == MANUAL }
     }
 }
 

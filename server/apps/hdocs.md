@@ -12,7 +12,7 @@ hdocs build my_book -f ebook,pdf --open
 hdocs_ui my_book
 ```
 
-The last one opens the book in a window, with search, bookmarks and how far you read. The picture above is [our manual](/manual/) in it.
+The last one opens the book in a window, with search, bookmarks and how far you read. The picture above is [our manual](https://publisher.twin.tf/v/msjq4bdn2lwvkuvwkcy4v6hewi/) in it.
 
 ```pictures
 docs-results.webp | A chart in the manual | Charts, mind maps, boards and drawings are text in the page too.

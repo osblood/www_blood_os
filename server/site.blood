@@ -57,12 +57,6 @@ pub fn build() -> Site needs { Pack } {
     s.add(page_of("/about/", html, about_us()))
     s.add(page_of("/blog/", html, blog(posts)))
     for p in posts { s.add(page_of("/blog/${p.slug}/", html, blog_post(p))) }
-    let book = file("assets/manual.html")
-    if book.len() > 0 {
-        let b = page_of("/manual/", html, book)
-        b.book = true
-        s.add(b)
-    }
     let none = page_of("/404", html, not_there())
     none.status = 404
     s.add(none)
@@ -76,6 +70,7 @@ priv fn with_slash(s: Site, path: str) -> bool { !path.ends_with("/") && s.pages
 
 /// Where a page went that had another address before; empty when it did not move.
 priv fn moved(path: str) -> str {
+    if path == "/manual" || path == "/manual/" { return MANUAL.clone() }
     if path == "/programs/blood_embedder" || path == "/programs/blood_embedder/" { return "/programs/hembed/" }
     if path == "/programs/blood_indexer" || path == "/programs/blood_indexer/" { return "/programs/hindex/" }
     ""

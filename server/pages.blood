@@ -143,7 +143,7 @@ pub fn start() -> Vec<u8> {
                 step(mut v, "Install something", "Begin with the whiteboard, or see what else there is.", "~/hero/bin/hlab deployments\n~/hero/bin/hlab install hboard")
                 step(mut v, "Read on", "The manual tells how the parts fit together, how to call a service, and how to write one.", "")
             }
-            v.div(class: "acts") { v => to(mut v, "/manual/", "btn main", "Open the manual"); to(mut v, FORGE, "btn", "All repos") }
+            v.div(class: "acts") { v => to(mut v, MANUAL, "btn main", "Open the manual"); to(mut v, FORGE, "btn", "All repos") }
         } }
         v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
             txt(mut v, "h2", "", "Or begin with this website")

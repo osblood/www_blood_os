@@ -76,7 +76,7 @@ pub fn picture_of(line: str) -> Option<Picture> {
 priv fn words(mut v: web.View<()>, text: str) {
     if std.text.trim(text).is_empty() { return }
     // The rules for the browser forbid a style in the page, so a column to the right gets a class.
-    let html = md.to_html(text).replace(" style=\"text-align:right\"", " class=\"num\"").replace(" style=\"text-align: right\"", " class=\"num\"").replace("<a href=\"/manual/\"", "<a target=\"_blank\" rel=\"noopener\" href=\"/manual/\"")
+    let html = md.to_html(text).replace(" style=\"text-align:right\"", " class=\"num\"").replace(" style=\"text-align: right\"", " class=\"num\"").replace("<a href=\"$MANUAL\"", "<a target=\"_blank\" rel=\"noopener\" href=\"$MANUAL\"")
     v.div(class: "prose") { v => v.html(web.Html.trusted(html)) }
 }
 
