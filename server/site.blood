@@ -76,6 +76,7 @@ priv fn moved(path: str) -> str {
     let name = if rest.ends_with("/") { rest[0..rest.len() - 1] } else { rest }
     if name == "/blood_embedder" { return "/apps/hembed/" }
     if name == "/blood_indexer" { return "/apps/hindex/" }
+    if name == "/blood_buildmaster" { return "/apps/hbuildmaster/" }
     if path.starts_with("/programs") && rest != "" { return "/apps$name/" }
     ""
 }

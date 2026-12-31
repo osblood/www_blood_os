@@ -101,8 +101,8 @@ pub fn programs(all: Vec<Article>) -> Vec<u8> {
         opening(mut v, Title { before: "Thirty-five apps, ", marked: "one heart", after: "." }, "Many of these we developed in Rust for a long time, and then we managed to port them to Blood. Each is one file with its server, its commands and its screens inside. Press on one to see it, and how far it is. The data in the pictures is invented, the apps are real.")
         v.section(class: "band") { v => v.div(class: "inner") { v =>
             v.div(class: "head stack") { v =>
-                txt(mut v, "h2", "", "First on Linux and macOS")
-                txt(mut v, "p", "lead", "These two are our first test platforms, and there are no others for now: Linux on an Intel or AMD processor, and a Mac with Apple Silicon. Windows, phones and other machines do not work yet. They will come very fast.")
+                txt(mut v, "h2", "", "Tested on macOS, compiled on Linux")
+                txt(mut v, "p", "lead", "We tested this early drop on macOS only. We also compile it on Linux. It should work on other platforms too, but we did not test that yet. There are packages for Linux and for a Mac with Apple Silicon.")
             }
             v.div(class: "acts") { v => to(mut v, "/start/", "btn main", "Get it for Linux or Mac") }
         } }

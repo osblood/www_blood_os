@@ -83,6 +83,7 @@ test "a page that moved sends you to its new address" {
         for (old, new) in [
             ("/programs", "/apps/"), ("/programs/hboard", "/apps/hboard/"), ("/programs/blood_embedder", "/apps/hembed/"), ("/programs/blood_indexer", "/apps/hindex/"),
             ("/apps/blood_embedder", "/apps/hembed/"), ("/apps/blood_indexer", "/apps/hindex/"),
+            ("/programs/blood_buildmaster", "/apps/hbuildmaster/"), ("/apps/blood_buildmaster", "/apps/hbuildmaster/"),
         ] {
             for path in [old.clone(), "$old/"] {
                 let r = answer(s, ask(path, []))

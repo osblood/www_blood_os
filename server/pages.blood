@@ -81,7 +81,7 @@ pub fn results() -> Vec<u8> {
                 point(mut v, Item { name: "Blood is young", line: "We use version 0.0.28. The language still changes, and a new version can ask for work in every repo.", href: BLOOD, link: "blood-lang.org" })
                 point(mut v, Item { name: "So we pin it", line: "Each repo names the exact version of the compiler that it needs. We move them on purpose, and run the tests of a repo before it lands.", href: "/start/", link: "Start" })
                 point(mut v, Item { name: "Rust stays beside it", line: "A service in Blood and one in Rust speak the same binary protocol. We change one at a time, and can go back.", href: "/why/", link: "Why" })
-                point(mut v, Item { name: "Linux and macOS first", line: "These are our first test platforms, and there are no others for now. These numbers were measured on Linux. Windows and others do not work yet, and will come very fast.", href: "/start/", link: "Start" })
+                point(mut v, Item { name: "Tested on macOS", line: "We tested this early drop on macOS only. We also compile it on Linux, and these numbers were measured there. It should work on other platforms too, but we did not test that yet.", href: "/status/", link: "Status" })
             }
         } }
         v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
