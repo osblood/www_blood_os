@@ -101,8 +101,8 @@ pub fn programs(all: Vec<Article>) -> Vec<u8> {
         opening(mut v, Title { before: "Thirty-five apps, ", marked: "one heart", after: "." }, "Many of these we developed in Rust for a long time, and then we managed to port them to Blood. Each is one file with its server, its commands and its screens inside. Press on one to see it, and how far it is. The data in the pictures is invented, the apps are real.")
         v.section(class: "band") { v => v.div(class: "inner") { v =>
             v.div(class: "head stack") { v =>
-                txt(mut v, "h2", "", "Tested on macOS, compiled on Linux")
-                txt(mut v, "p", "lead", "We tested this early drop on macOS only. We also compile it on Linux. It should work on other platforms too, but we did not test that yet. There are packages for Linux and for a Mac with Apple Silicon.")
+                txt(mut v, "h2", "", "Tested on Linux and macOS Apple Silicon")
+                txt(mut v, "p", "lead", "We build and test this early drop on Linux (x86_64) and macOS (Apple Silicon). Windows and mobile are not supported yet. Grab the 1-line installer or a direct package for Linux or Mac.")
             }
             v.div(class: "acts") { v => to(mut v, "/start/", "btn main", "Get it for Linux or Mac") }
         } }
@@ -144,7 +144,7 @@ pub fn status() -> Vec<u8> {
                 txt(mut v, "p", "lead", "Between these steps new versions come out all the time, with repairs and with what the lists below say is missing. Dates can still move.")
             }
             v.el("ol", class: "road") { v =>
-                stop(mut v, Stop { at: "Launch", day: "1 January 2027", name: "The early drop", points: ["The apps below, to run on your own machine.", "Tested on macOS, and compiled on Linux too."], href: "/start/", link: "Try it" }, "here")
+                stop(mut v, Stop { at: "Launch", day: "1 January 2027", name: "The early drop", points: ["The apps below, to run on your own machine.", "Tested on Linux (x86_64) and macOS (Apple Silicon)."], href: "/start/", link: "Try it" }, "here")
                 stop(mut v, Stop { at: "1 week later", day: "Around 8 January 2027", name: "Mail, chat, contacts and calendar: easy to set up", points: ["They work, but today they are not friendly to set up.", "To reach somebody you still need their key, 64 letters and digits.", "We make this much simpler."], href: "/apps/hcommunicator/", link: "How they work" }, "")
                 stop(mut v, Stop { at: "2 weeks later", day: "Mid January 2027", name: "A hosted version", points: ["You need no machine of your own to use it.", "It connects to Gmail, Telegram and WhatsApp.", "And some other things."], href: "/community/", link: "Help us get there" }, "")
             }
@@ -153,7 +153,7 @@ pub fn status() -> Vec<u8> {
             v.div(class: "head") { v => txt(mut v, "h2", "", "For all of them") }
             v.ul(class: "list") { v =>
                 point(mut v, Item { name: "Be careful", line: "Use a machine or an account where it does no harm when something breaks.", href: "/start/", link: "Start" })
-                point(mut v, Item { name: "Tested on macOS", line: "We tested this early drop on macOS only. We also compile it on Linux. It should work on other platforms too, but we did not test that yet. There are packages for Linux and for a Mac with Apple Silicon.", href: "/start/", link: "Get it" })
+                point(mut v, Item { name: "Linux and macOS", line: "We build and test this early drop on Linux (x86_64) and macOS (Apple Silicon). Windows and mobile are not supported yet. Grab the 1-line installer or direct packages on Start.", href: "/start/", link: "Get it" })
                 point(mut v, Item { name: "Hard to set up", line: "Mail, chat, contacts and calendar are not friendly to set up yet. That has to improve, and it is the next step of the roadmap.", href: "/apps/hcommunicator/", link: "How they work" })
                 point(mut v, Item { name: "Blood is young", line: "We use version 0.0.28. The language still changes, and a new version can ask for work in every repo.", href: BLOOD, link: "blood-lang.org" })
                 point(mut v, Item { name: "Speed", line: "We measured Blood beside Rust, and also show where Blood does worse.", href: "/results/", link: "Results" })
