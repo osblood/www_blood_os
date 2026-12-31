@@ -58,14 +58,14 @@ row: one at a time | 238 | 167
 
 The app is 12 MB, against 51 in Rust. **But it uses more memory: 52 MB a minute after all this work, against 24.** And as the chart shows, reading one job is slower.
 
-One job at a time is about the same in both: half an hour earlier Rust did 242 in a second. The Rust app is built to be small; built for speed it would be quicker. [All numbers](https://forge.ourworld.tf/blood_code/blood_proc/src/branch/development/docs/blood_proc_manual/12_speed.md).
+One job at a time is about the same in both: half an hour earlier Rust did 242 in a second. The Rust app is built to be small; built for speed it would be quicker. [All numbers](https://github.com/osblood/blood_proc/blob/development/docs/blood_proc_manual/12_speed.md).
 
 ## How far it is
 
-We gave the same work to both apps in more than 400 cases, and put the answers side by side. They were the same, but for [three small differences that we know](https://forge.ourworld.tf/blood_code/blood_proc/src/branch/development/docs/blood_proc_manual/11_comparison.md).
+We gave the same work to both apps in more than 400 cases, and put the answers side by side. They were the same, but for [three small differences that we know](https://github.com/osblood/blood_proc/blob/development/docs/blood_proc_manual/11_comparison.md).
 
 **On both our machines it now does the work.** It took the place of the Rust app on both. One of them has the proxy and the way in to this website. All services ran on. The Rust app and a copy of its data are kept, for when we have to go back.
 
 It is young: it has done this for hours, and the one in Rust did it for much longer.
 
-Know this before you give it a key for SSH: private keys are not encrypted on the disk. The [page about security](https://forge.ourworld.tf/blood_code/blood_proc/src/branch/development/docs/blood_proc_manual/09_security.md) says what to do.
+Know this before you give it a key for SSH: private keys are not encrypted on the disk. The [page about security](https://github.com/osblood/blood_proc/blob/development/docs/blood_proc_manual/09_security.md) says what to do.

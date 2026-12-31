@@ -135,7 +135,7 @@ priv fn foot(mut v: web.View<()>) {
         }
         links(mut v, "Here", [("/why/", "Why we built this"), ("/status/", "How far it is"), ("/apps/", "Apps"), ("/tech/", "How it works"), ("/results/", "Results"), ("/blog/", "Blog"), (MANUAL, "Manual, in a new tab"), ("/about/", "Who we are")])
         links(mut v, "Built with", [(BLOOD, "The language Blood"), ("https://porabuild.com/poraui", "PoraUI"), ("https://github.com/anomalyco/blood-web", "blood-web")])
-        links(mut v, "Take part", [("/start/", "Start"), ("/community/", "Community"), (FORGE, "All our code"), (GITHUB, "The copy on GitHub"), ("$GITHUB/www_blood_os", "The code of this site")])
+        links(mut v, "Take part", [("/start/", "Start"), ("/community/", "Community"), (GITHUB, "All repos on GitHub"), ("$GITHUB/www_blood_os", "The code of this site")])
     } }
 }
 

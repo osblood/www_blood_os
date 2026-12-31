@@ -48,7 +48,7 @@ Measured in containers with 200,000 documents, on the same four processors, whil
 
 ## Try it
 
-It is not in the packages yet. On Linux or a Mac you build it from [its repo](https://forge.ourworld.tf/blood_code/blood_indexer), with `blood_lib` beside it:
+Install it on demand from Blood Navigator Marketplace (`heroblood install indexer`), or build it from [its repo](https://github.com/osblood/blood_indexer), with `blood_lib` beside it:
 
 ```
 make run            # builds hindex, and starts it

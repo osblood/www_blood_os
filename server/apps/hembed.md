@@ -60,7 +60,7 @@ Most models give the same numbers as in Rust, so what you stored with one can be
 
 ## Try it
 
-It is not in the packages yet. You build it from [its repo](https://forge.ourworld.tf/blood_code/blood_embedder), with `blood_lib` beside it, and `make run` starts it.
+Install it on demand from Blood Navigator Marketplace (`heroblood install embedder`), or build it from [its repo](https://github.com/osblood/blood_embedder), with `blood_lib` beside it, and `make run` starts it.
 
 ## What to know first
 
