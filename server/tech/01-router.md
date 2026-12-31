@@ -3,7 +3,7 @@ line: A service only does its work. Who asks, from where, and in which language 
 apps: hrouter,hproxy
 ---
 ```drawing
-draw-call.svg | How a call travels to a service | Programs go straight to the service. All others go through the router.
+draw-call.svg | How a call travels to a service | Apps go straight to the service. All others go through the router.
 ```
 
 ## The idea
@@ -14,7 +14,7 @@ Our services have **one Unix socket** and a small binary protocol. No port, no H
 
 ## What you get for free
 
-When a service starts, the router asks it once: what can you do? The service carries the answer in its own program. From that the router makes:
+When a service starts, the router asks it once: what can you do? The service carries the answer in its own app. From that the router makes:
 
 | For | What |
 |---|---|

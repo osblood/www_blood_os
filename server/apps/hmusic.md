@@ -13,7 +13,7 @@ music-studio.webp | Notes on a grid, and a mixer with vocals, drums, bass and ha
 music-spin.webp | A record with buttons for style, instrument and mood | Or let it go on, one song after the other.
 ```
 
-You get the song as FLAC or WAV, the four tracks apart, MIDI for another program, and sheet music to print. There are 200 examples to begin with.
+You get the song as FLAC or WAV, the four tracks apart, MIDI for another app, and sheet music to print. There are 200 examples to begin with.
 
 ```bash
 hmusic examples --family jazz
@@ -22,8 +22,8 @@ hmusic run --example 009 -o duet.flac
 
 ## Two engines, and they are very different
 
-- **The small one is ours, in Blood.** It is in the program and works at once, without a graphics card. But it plays simple tones, as an old game computer does. Where the singer should be, you hear a melody without words.
-- **The large one is ACE Music V1 Flash**, an open AI model. That one makes real songs with singing. It is not written in Blood: it runs beside our program, on a Mac with Apple silicon, after a download of about 13 GB.
+- **The small one is ours, in Blood.** It is in the app and works at once, without a graphics card. But it plays simple tones, as an old game computer does. Where the singer should be, you hear a melody without words.
+- **The large one is ACE Music V1 Flash**, an open AI model. That one makes real songs with singing. It is not written in Blood: it runs beside our app, on a Mac with Apple silicon, after a download of about 13 GB.
 
 All songs in the pictures were made with the small one.
 

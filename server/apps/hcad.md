@@ -1,7 +1,7 @@
 title: Think it. Measure it. Print it.
 line: Design a bracket in 3D or a flat in 2D. Change one number, and the part follows.
 shot: cad-part.webp
-alt: A bracket with a hollow tube on it, in the 3D design program
+alt: A bracket with a hollow tube on it, in the 3D design app
 tech: windows,one-binary
 ---
 ## A part is a recipe

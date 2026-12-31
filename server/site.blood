@@ -1,4 +1,4 @@
-/// All pages and files, made once when the program starts, and the answer to a visitor. Nothing is read from
+/// All pages and files, made once when the app starts, and the answer to a visitor. Nothing is read from
 /// the disk and nothing is kept about who comes by.
 namespace www
 
@@ -45,8 +45,8 @@ pub fn build() -> Site needs { Pack } {
     s.add(page_of("/", html, home(posts, articles("tech"))))
     let apps = in_order(articles("apps"))
     let ideas = articles("tech")
-    s.add(page_of("/programs/", html, programs(apps)))
-    for a in apps { s.add(page_of("/programs/${a.slug}/", html, program_page(apps, ideas, a))) }
+    s.add(page_of("/apps/", html, programs(apps)))
+    for a in apps { s.add(page_of("/apps/${a.slug}/", html, program_page(apps, ideas, a))) }
     s.add(page_of("/tech/", html, tech(ideas)))
     for a in ideas { s.add(page_of("/tech/${a.slug}/", html, tech_page(ideas, apps, a))) }
     for a in articles("words") { if a.slug == "why" { s.add(page_of("/why/", html, why(a))) } }
@@ -71,8 +71,12 @@ priv fn with_slash(s: Site, path: str) -> bool { !path.ends_with("/") && s.pages
 /// Where a page went that had another address before; empty when it did not move.
 priv fn moved(path: str) -> str {
     if path == "/manual" || path == "/manual/" { return MANUAL.clone() }
-    if path == "/programs/blood_embedder" || path == "/programs/blood_embedder/" { return "/programs/hembed/" }
-    if path == "/programs/blood_indexer" || path == "/programs/blood_indexer/" { return "/programs/hindex/" }
+    // The apps stood under /programs/ until 31 December 2026.
+    let rest = if path == "/programs" { "/" } else if path.starts_with("/programs/") { path[9..] } else if path.starts_with("/apps/") { path[5..] } else { "" }
+    let name = if rest.ends_with("/") { rest[0..rest.len() - 1] } else { rest }
+    if name == "/blood_embedder" { return "/apps/hembed/" }
+    if name == "/blood_indexer" { return "/apps/hindex/" }
+    if path.starts_with("/programs") && rest != "" { return "/apps$name/" }
     ""
 }
 

@@ -1,7 +1,7 @@
 title: Sharp on a stamp. Sharp on a wall.
 line: Draw a poster, a logo or an icon from lines and shapes. It has no pixels, so it can be any size.
 shot: vector-poster.webp
-alt: A poster with a sun, mountains and a pink grid in the drawing program
+alt: A poster with a sun, mountains and a pink grid in the drawing app
 tech: windows,one-binary
 ---
 ## Lines, not dots
@@ -29,8 +29,8 @@ There are 73 commands, and the window, the command line and an agent all use the
 
 ## What does not work yet
 
-- **No fonts.** On the screen and in a PNG, letters are drawn with simple lines of our own. In an SVG they are text, so another program shows them with its own font.
-- An SVG from another program can look a little different here.
+- **No fonts.** On the screen and in a PNG, letters are drawn with simple lines of our own. In an SVG they are text, so another app shows them with its own font.
+- An SVG from another app can look a little different here.
 - It is days old, and nobody has made a real poster with it yet that we know of.
 
 It follows [VectorCraft](https://github.com/storytold/vectorcraft), which is open source. The code is written anew.

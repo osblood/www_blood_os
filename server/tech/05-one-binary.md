@@ -1,9 +1,9 @@
-title: One program is one file
+title: One app is one file
 line: Server, command line, schemas, screens and flows in a single file. Copy it, start it, done.
 apps: hplanner,hlab
 ---
 ```drawing
-draw-binary.svg | What goes into one program | No installer, no folder with a thousand files, no second download.
+draw-binary.svg | What goes into one app | No installer, no folder with a thousand files, no second download.
 ```
 
 ## Nothing can get lost
@@ -20,7 +20,7 @@ hplanner --meta         # every file that is inside
 hplanner --stop
 ```
 
-All our programs know the same commands. Learn one, and you know them all.
+All our apps know the same commands. Learn one, and you know them all.
 
 ## They are small
 
@@ -41,7 +41,7 @@ A window has no browser inside, so most are 10 to 13 MB.
 A service carries its own screens, about as text. The Navigator asks for them and draws them. So a new service has a window on the day it is born, also on the machine of a friend who lets you in.
 
 ```pictures
-proxy-doors.webp | The screen of the proxy | This screen came out of the program of the proxy.
+proxy-doors.webp | The screen of the proxy | This screen came out of the app of the proxy.
 pub-books.webp | The screen of the publisher | And this one out of the publisher.
 ```
 

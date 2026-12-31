@@ -8,7 +8,7 @@ tech: router,network
 
 The router looks at which services run, asks each what it can do, and makes the rest. On the machine in these pictures it found **39 services with some 8,900 methods**. For each of them there is, without a line of code:
 
-- an address for programs that speak JSON
+- an address for apps that speak JSON
 - a tool for AI agents, over MCP
 - documentation, as pages and as OpenRPC
 - clients in Python and JavaScript

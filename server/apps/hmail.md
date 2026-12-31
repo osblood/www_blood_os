@@ -37,7 +37,7 @@ Your letter waits on your Hero, which tries again for seven days. You do not hav
 
 ## What does not work yet
 
-- **It writes to other Heroes only.** Mail to and from any address, and your Gmail, are [coming soon](/programs/hcommunicator/).
+- **It writes to other Heroes only.** Mail to and from any address, and your Gmail, are [coming soon](/apps/hcommunicator/).
 - **No attachments**, and plain text only: no bold, no pictures.
 - No signature, no rules, no "I am on holiday".
 - Your router and theirs can read what passes through them.

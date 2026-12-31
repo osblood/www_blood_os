@@ -6,7 +6,7 @@ tech: network,schema
 ---
 ## You do not see it, and it does the work
 
-[hmail](/programs/hmail/), [hchat](/programs/hchat/), [hcal](/programs/hcal/) and [hcontacts](/programs/hcontacts/) are windows. You can close them. `hcommunicator` stays, on your Hero, and does the rest:
+[hmail](/apps/hmail/), [hchat](/apps/hchat/), [hcal](/apps/hcal/) and [hcontacts](/apps/hcontacts/) are windows. You can close them. `hcommunicator` stays, on your Hero, and does the rest:
 
 - **It keeps everything** in one place, on your own disk: letters, messages, events and people.
 - **It brings what you write** to the Hero of the other one. There is no company in between.
@@ -31,9 +31,9 @@ Most of your friends do not have a Hero. So this service will also talk to where
 
 And to be honest about it: what you send through Gmail, Telegram or WhatsApp goes through those companies, as it does now. Only from Hero to Hero is there nobody in the middle.
 
-## For programs and agents
+## For apps and agents
 
-All that the windows do is a call that others can make too. So an agent can read your mail and write a draft, when you allow it. A program knows within a second that something changed.
+All that the windows do is a call that others can make too. So an agent can read your mail and write a draft, when you allow it. An app knows within a second that something changed.
 
 ## What to know first
 

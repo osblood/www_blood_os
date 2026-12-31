@@ -30,6 +30,6 @@
 <text x="714" y="129" font-size="13" fill="#5a504a">sockets of services</text>
 <text x="714" y="149" font-size="13" fill="#5a504a">the network</text>
 <text x="714" y="169" font-size="13" fill="#5a504a">other projects</text>
-<text x="714" y="189" font-size="13" fill="#5a504a">other programs</text>
+<text x="714" y="189" font-size="13" fill="#5a504a">other apps</text>
 <path d="M650 145l30 30M680 145l-30 30" stroke="#dc1f3a" stroke-width="4"/>
 </svg>

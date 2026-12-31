@@ -6,7 +6,7 @@ tech: schema,storage
 ---
 ## Everything is connected to everything
 
-An invoice belongs to a customer. The customer has a deal, the deal a contract, the contract a person. In most companies that is five programs and somebody who copies. Here you open the **map**, press on something, and see what it is connected to.
+An invoice belongs to a customer. The customer has a deal, the deal a contract, the contract a person. In most companies that is five apps and somebody who copies. Here you open the **map**, press on something, and see what it is connected to.
 
 ```pictures
 biz-map.webp | A company in the middle with 22 links around it | The map: press anything to put it in the middle.
@@ -26,4 +26,4 @@ biz-team.webp | A list of employees | The team: contracts, leave, pay runs and e
 
 The window reads from the service what it can do, and makes a form for each of its methods. A new method is there without a change in the window. An agent uses the same methods, with the same rules.
 
-All pictures here show a demo company that comes with the program. Load it, play with it, throw it away.
+All pictures here show a demo company that comes with the app. Load it, play with it, throw it away.

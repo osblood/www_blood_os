@@ -1,7 +1,7 @@
 title: One command, and all of it is there.
-line: It installs Blood, builds the programs, starts them, and brings them up to date.
+line: It installs Blood, builds the apps, starts them, and brings them up to date.
 shot: lab-apps.webp
-alt: The programs that are installed on a machine
+alt: The apps that are installed on a machine
 tech: one-binary,schema
 ---
 ## This is where you start
@@ -15,7 +15,7 @@ hlab update             # everything to the last version
 It gets what is missing, builds it, and starts it. Run it again tomorrow: when nothing is new, nothing happens.
 
 ```pictures
-lab-build.webp | A list of programs to build with options | Choose what to build. Whole programs take seconds to a few minutes.
+lab-build.webp | A list of apps to build with options | Choose what to build. Whole apps take seconds to a few minutes.
 lab-skills.webp | A list of skills for agents | Skills for coding agents, so that they know our tools.
 ```
 

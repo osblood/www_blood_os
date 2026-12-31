@@ -8,7 +8,7 @@ tech: agents,storage
 
 Think of a map on which each text has a place. Two texts about winter clothes lie side by side, also when they have no word in common. A tax form lies far away.
 
-This program finds the place: a row of some hundreds of numbers, made by a small AI model. [hdb](/programs/hdb/) keeps those rows and finds what is near.
+This app finds the place: a row of some hundreds of numbers, made by a small AI model. [hdb](/apps/hdb/) keeps those rows and finds what is near.
 
 ## What you can do with it
 
@@ -26,9 +26,9 @@ The model that it uses by default is the smallest and the fastest, and knows man
 
 ## Nobody reads along
 
-The models run on your own machine. The program keeps nothing of what you send: a text comes in, numbers go out.
+The models run on your own machine. The app keeps nothing of what you send: a text comes in, numbers go out.
 
-Programs that were made for the embeddings of OpenAI can use it as it is, because it answers in the same form. [hproxy](/programs/hproxy/) gives it an address on the web, when you want that.
+Apps that were made for the embeddings of OpenAI can use it as it is, because it answers in the same form. [hproxy](/apps/hproxy/) gives it an address on the web, when you want that.
 
 ## What an agent does with it
 
@@ -45,7 +45,7 @@ hembed language "Goedemorgen allemaal"
 
 ## Compared with the one in Rust
 
-The Rust one needs ONNX Runtime, a library that you have to install. This is one program of 2.5 MB with an engine of our own. It reads the same model files.
+The Rust one needs ONNX Runtime, a library that you have to install. This is one app of 2.5 MB with an engine of our own. It reads the same model files.
 
 ```chart
 title: Calls in a second. Higher is better.

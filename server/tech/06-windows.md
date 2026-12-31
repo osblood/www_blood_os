@@ -8,12 +8,12 @@ draw-window.svg | One window, on the screen or in memory | The same window for y
 
 ## Why not a web page?
 
-Many programs on your computer are a website with a browser around it. Each brings its own browser, of a hundred megabytes and more. Every click goes through layers that were made to show documents.
+Many apps on your computer are a website with a browser around it. Each brings its own browser, of a hundred megabytes and more. Every click goes through layers that were made to show documents.
 
 Our windows are made with [PoraUI](https://porabuild.com/poraui) by Porabuild: 82 native components in Blood, drawn on the graphics card. Buttons, tables, charts, dialogs, dates.
 
 ```pictures
-biz-map.webp | The map of the business program | hbiz
+biz-map.webp | The map of the business app | hbiz
 board-full.webp | A whiteboard | hboard
 nav-charts.webp | Charts in the Navigator | hnav
 planner-money.webp | A chart with budget and costs | hplanner
@@ -37,7 +37,7 @@ with Ui() as ui:
     assert "Saved" in ui("ui_elements", window="test_one")
 ```
 
-An AI agent can do the same. That is how the pictures under [Programs](/programs/) were made: an agent opened the programs on a server without a screen, filled them with invented data, clicked through them, and looked at each picture.
+An AI agent can do the same. That is how the pictures under [Apps](/apps/) were made: an agent opened the apps on a server without a screen, filled them with invented data, clicked through them, and looked at each picture.
 
 ## What to know first
 

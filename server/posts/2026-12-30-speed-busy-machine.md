@@ -3,7 +3,7 @@ line: We gave our Rust service its best chance and put it beside Blood again, on
 date: 30 December 2026
 by: The OurWorld open-source team
 ---
-In our earlier tests, Blood beat our Rust programs on most work. There was a catch, and we said so: our Rust programs are built to be **small**, not fast. So we built one for speed and measured again.
+In our earlier tests, Blood beat our Rust apps on most work. There was a catch, and we said so: our Rust apps are built to be **small**, not fast. So we built one for speed and measured again.
 
 In short: built for speed, the Rust service needs about half the processor time for much of its work. Blood still needs less for lists and for running flows. For the smallest calls and for searching the log, Rust needs less.
 
@@ -11,16 +11,16 @@ In short: built for speed, the Rust service needs about half the processor time 
 
 The service is `hero_reflex`. It keeps flows, checks them for mistakes and runs them. A flow is a small program of steps, such as "ask this service, then add it up". We have this service in Rust and in Blood. Both take the same calls.
 
-We compared four programs, all release builds:
+We compared four apps, all release builds:
 
 - **Rust, small:** as we build it today, with `opt-level = "z"`.
 - **Rust, native:** the same, with `target-cpu=native`. The compiler may then use everything this processor can do.
-- **Rust, fast:** native, and `opt-level = 3`, which asks for speed instead of a small program.
+- **Rust, fast:** native, and `opt-level = 3`, which asks for speed instead of a small app.
 - **Blood:** the normal release build.
 
 ## How the test works
 
-Each program runs in a container of its own that is a complete small Hero, with its own router and process manager, and 100 flows stored. All four get the same questions through that router, and the service has the same four of the 16 processors in each.
+Each app runs in a container of its own that is a complete small Hero, with its own router and process manager, and 100 flows stored. All four get the same questions through that router, and the service has the same four of the 16 processors in each.
 
 The questions are the daily work of the service:
 
@@ -37,8 +37,8 @@ This was not a quiet laboratory. It is the machine we work on, and others were c
 
 That has two effects:
 
-- **Answers per second are of little use here.** A program that has to wait for its turn looks slow. Earlier that day the same ping gave about 6,000 answers per second. In this test it was between 570 and 760, for all four.
-- **Processor time is the better measure.** It counts only the time in which the service really works, not the time it waits. It is not perfect: on a crowded machine the programs also push each other's data out of the fast memory of the processor.
+- **Answers per second are of little use here.** An app that has to wait for its turn looks slow. Earlier that day the same ping gave about 6,000 answers per second. In this test it was between 570 and 760, for all four.
+- **Processor time is the better measure.** It counts only the time in which the service really works, not the time it waits. It is not perfect: on a crowded machine the apps also push each other's data out of the fast memory of the processor.
 
 So we show processor time, and we see a difference of 10 or 20 percent as no difference at all.
 
@@ -90,7 +90,7 @@ title: Highest memory during the test, in MB, with Rust built for speed. Lower i
 row: hero_reflex | 92 | 274
 ```
 
-The Blood program is 23 MB. The Rust one is 110 MB, and 88 MB when built for speed. That the fast one is also the smaller one surprised us, and we do not know why yet.
+The Blood app is 23 MB. The Rust one is 110 MB, and 88 MB when built for speed. That the fast one is also the smaller one surprised us, and we do not know why yet.
 
 None of the four gave a wrong answer.
 
@@ -102,13 +102,13 @@ None of the four gave a wrong answer.
 
 ## What this does not tell you
 
-- It does not say which language is faster. These are two programs of ours, and the Blood one was written later, by people who knew the first one.
+- It does not say which language is faster. These are two apps of ours, and the Blood one was written later, by people who knew the first one.
 - Two turns of one second is a short test. With this much other work, we would want to repeat it on a quiet machine before we trust the small differences.
 - We did not test `opt-level = 3` without `native`, so we cannot say how much each of the two gave.
 - The small Rust build was some hours older than the other two, with slightly different code.
 
 ## What we learned
 
-Look at how a program is built before you compare languages. A large part of what looked like "Blood is faster" was "our Rust was built to be small".
+Look at how an app is built before you compare languages. A large part of what looked like "Blood is faster" was "our Rust was built to be small".
 
 The [full numbers](https://github.com/osblood/blood_reflex/blob/development/docs/speed_fast_rust.md) are in the repo, and so is the [program that measures](https://github.com/osblood/blood_reflex/blob/development/compatibility_test/speed.py).

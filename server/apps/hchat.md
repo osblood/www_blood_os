@@ -30,7 +30,7 @@ draw-groups.svg | Members compare lists and fetch what they lack | One tick mean
 - **You are new.** You get all that was said before, and it does not count as 4,000 unread messages.
 - **More than one can be in charge.** Administrators add and remove people. When the last one leaves, the member who was there longest takes over.
 - **A Hero can only keep copies.** It writes nothing, and it is always on. Good for a small group.
-- **Code belongs to it too.** Link a repository of [Foundry](/programs/hfoundry/) to a group, and give its members their rights there.
+- **Code belongs to it too.** Link a repository of [Foundry](/apps/hfoundry/) to a group, and give its members their rights there.
 
 We tried this with four Heroes in containers. We cut the network, killed them while they wrote, and let three of them write 400 messages each at the same time. In the end all of them had the same list.
 
@@ -41,4 +41,4 @@ We tried this with four Heroes in containers. We cut the network, killed them wh
 - No sign on your screen when the window is closed.
 - It was not tried between two machines far apart.
 - Your routers can read what passes through them.
-- Telegram and WhatsApp in the same place are [coming soon](/programs/hcommunicator/).
+- Telegram and WhatsApp in the same place are [coming soon](/apps/hcommunicator/).

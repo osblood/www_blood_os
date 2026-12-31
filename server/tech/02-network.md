@@ -41,9 +41,9 @@ Knowing a key gives nothing. Bob must allow the key of Ann, and he says what for
 
 **This is not a race between two languages.** The Rust routers had discovery off, so their messages left the machine. It shows what a direct link is worth. Through both Blood routers we made 81,195 calls to a service of the other Hero, up to 7,230 a second, and none got lost.
 
-## And for every other program
+## And for every other app
 
-The node in the router carries the calls of Heroes. There is also [hmycelium](/programs/hmycelium/), the node as a program of its own. It gives the whole machine a network interface, so `ssh`, a browser or a database can use the network too, without knowing it.
+The node in the router carries the calls of Heroes. There is also [hmycelium](/apps/hmycelium/), the node as an app of its own. It gives the whole machine a network interface, so `ssh`, a browser or a database can use the network too, without knowing it.
 
 ## What is not in it
 

@@ -6,9 +6,9 @@ tech: schema,agents
 ---
 ## No more scripts with a surprise
 
-A program wants to unpack an archive. Usually somebody writes a line for the shell, and one day a file has a space or a `;` in its name. Then things happen that nobody asked for.
+An app wants to unpack an archive. Usually somebody writes a line for the shell, and one day a file has a space or a `;` in its name. Then things happen that nobody asked for.
 
-With `hsal` there is no line. A program asks for one thing, by name. Each call says who asks, and may only touch the folders that are allowed. A link that leads out of such a folder is followed first, and then refused.
+With `hsal` there is no line. An app asks for one thing, by name. Each call says who asks, and may only touch the folders that are allowed. A link that leads out of such a folder is followed first, and then refused.
 
 What takes long does not keep you waiting. You get a number at once, and can ask how far it is, read its log, or stop it.
 

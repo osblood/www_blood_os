@@ -6,7 +6,7 @@ tech: windows,schema
 ---
 ## An app store without a store
 
-Each service carries its own screens inside its program file. The Navigator asks a running service for them and draws them as native parts. So when you install the planner, its screens are there. When you update it, they are new too.
+Each service carries its own screens inside its app file. The Navigator asks a running service for them and draws them as native parts. So when you install the planner, its screens are there. When you update it, they are new too.
 
 The same works for a Hero of somebody else, when they let you in. You see their screens, with their data, in your window.
 
@@ -31,4 +31,4 @@ Ask AI needs no account with us. Give it a key of your own for OpenRouter and ch
 
 ## What is not there
 
-No Word or Excel inside: that is [hoffice](/programs/hoffice/), a program of its own. And a web shop will not work in this browser.
+No Word or Excel inside: that is [hoffice](/apps/hoffice/), an app of its own. And a web shop will not work in this browser.

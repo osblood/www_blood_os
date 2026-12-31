@@ -18,9 +18,9 @@ code-today.webp | Open work and the last commits in four repositories | Today: o
 - **Git**: status, history, differences by line, and one button for commit and push.
 - **Jobs and logs** of everything that your Hero runs.
 - **Skills and contexts** for coding agents: what they should know, found by a few words.
-- **A network drive.** A repository or a scratchpad can be opened as a folder by any program that knows WebDAV.
+- **A network drive.** A repository or a scratchpad can be opened as a folder by any app that knows WebDAV.
 
-Repositories in Git and repositories in [Foundry](/programs/hfoundry/) stand side by side, and work the same.
+Repositories in Git and repositories in [Foundry](/apps/hfoundry/) stand side by side, and work the same.
 
 ## How far it is
 

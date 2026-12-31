@@ -29,7 +29,7 @@ A text that changed takes the place of the old one. So you never find a page twi
 
 ## Words, or meaning?
 
-This finds the words that you typed. To find a *parka* when you ask for a *warm coat*, you need [hembed](/programs/hembed/) and [hdb](/programs/hdb/). The best search uses both.
+This finds the words that you typed. To find a *parka* when you ask for a *warm coat*, you need [hembed](/apps/hembed/) and [hdb](/apps/hdb/). The best search uses both.
 
 ## Compared with the one in Rust
 
@@ -44,7 +44,7 @@ row: Sorted by a number | 576 | 1999
 row: A phrase of two words | 9876 | 10692
 ```
 
-Measured in containers with 200,000 documents, on the same four processors, while other work ran on that machine. Two words that must both be there cost the same in both, and a word within a range costs slightly more in Blood. The program is 2.6 MB, the one in Rust 15.2 MB.
+Measured in containers with 200,000 documents, on the same four processors, while other work ran on that machine. Two words that must both be there cost the same in both, and a word within a range costs slightly more in Blood. The app is 2.6 MB, the one in Rust 15.2 MB.
 
 ## Try it
 

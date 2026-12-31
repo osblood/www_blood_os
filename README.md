@@ -2,7 +2,7 @@
 
 The public website of Blood OS, written in the language [Blood](https://blood-lang.org) with [blood-web](https://github.com/anomalyco/blood-web). By the open-source team of [OurWorld](https://ourworld.tf).
 
-It is one program with all pages, fonts and pictures inside. It opens no port: it answers the domain `http` on `rpc_bin.sock`, and a proxy ([blood_proxy](https://forge.ourworld.tf/blood_code/blood_proxy)) puts a name on it.
+It is one app with all pages, fonts and pictures inside. It opens no port: it answers the domain `http` on `rpc_bin.sock`, and a proxy ([blood_proxy](https://forge.ourworld.tf/blood_code/blood_proxy)) puts a name on it.
 
 ```bash
 make            # shows all it can do

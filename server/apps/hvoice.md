@@ -6,7 +6,7 @@ tech: windows,one-binary
 ---
 ## Your voice stays at home
 
-Most programs that write down speech send it to a company. Your doctor's letter, your meeting, your bad mood on a Monday. `hvoice` does the work on the processor of your own machine. You can pull out the network cable, and it goes on.
+Most apps that write down speech send it to a company. Your doctor's letter, your meeting, your bad mood on a Monday. `hvoice` does the work on the processor of your own machine. You can pull out the network cable, and it goes on.
 
 Six and a half minutes of Dutch take it 4.5 seconds on a fast Mac.
 
@@ -35,4 +35,4 @@ It took some tuning to get there. [The whole story, with all numbers](/blog/voic
 - About 1 word in 14 is wrong in English, and 1 in 8 in Dutch.
 - It does not tell who is speaking.
 - The microphone works on a Mac only.
-- It still needs an older Blood than our other programs: 0.0.26.
+- It still needs an older Blood than our other apps: 0.0.26.

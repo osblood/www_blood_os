@@ -6,9 +6,9 @@ tech: windows,router
 ---
 ## A desk for each thing
 
-You are repairing a house. You need the to-do list, the bills and the people who do the work. You do not need forty programs.
+You are repairing a house. You need the to-do list, the bills and the people who do the work. You do not need forty apps.
 
-In `hfreeflow` you make a space for the house and put those three in it. They come from the services that you have already: a list from the planner, bills from the books. Each is a small part of a program, and not the whole.
+In `hfreeflow` you make a space for the house and put those three in it. They come from the services that you have already: a list from the planner, bills from the books. Each is a small part of an app, and not the whole.
 
 ```pictures
 free-space.webp | The screen to make a new space, with a name, a description and the services it works with | You say what it is about, and what it may use.

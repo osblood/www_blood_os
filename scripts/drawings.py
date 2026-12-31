@@ -82,7 +82,7 @@ d.box(20, 376, 520, 48, "Written in the log, called, and the answer written too"
 d = Drawing("room", 960, 330, "What a command can reach in the room")
 d.box(330, 40, 300, 240, "The room", ["any command, no question", "", "starts in 28 ms", "limits on memory, disk", "and time", "", "forty ways out tried:", "none works"], True)
 d.box(20, 40, 240, 104, "Can be read", ["the system, compilers,", "the packages that the", "project names"]); d.box(20, 176, 240, 104, "Can be written", ["the work folder,", "an empty home,", "an empty /tmp"]); d.line((260, 92), (328, 92), red=False); d.line((330, 228), (262, 228), red=False)
-d.box(700, 40, 240, 240, "Is not there", ["your home", "your keys", "sockets of services", "the network", "other projects", "other programs"]); d.out.append(f'<path d="M650 145l30 30M680 145l-30 30" stroke="{RED}" stroke-width="4"/>'); d.save()
+d.box(700, 40, 240, 240, "Is not there", ["your home", "your keys", "sockets of services", "the network", "other projects", "other apps"]); d.out.append(f'<path d="M650 145l30 30M680 145l-30 30" stroke="{RED}" stroke-width="4"/>'); d.save()
 
 d = Drawing("groups", 960, 380, "Members of a group compare what they have and fetch what they lack")
 import math
@@ -104,10 +104,10 @@ d.line((270, 110), (324, 110), (324, 75), (378, 75)); d.line((270, 160), (324, 1
 d.box(710, 145, 230, 140, "Can do", ["read every element", "click and type", "take a picture", "check the layout"]); d.line((630, 215), (708, 215)); d.text(20, 304, "Nearly every picture of a window on this site was made in memory."); d.save()
 
 d = Drawing("web", 960, 330, "How this page came to you")
-for i, (t, l, r) in enumerate([("Your browser", ["https"], False), ("Blood proxy", ["https, and finds the", "door of this name"], True), ("Two routers", ["of two accounts,", "each with a key"], False), ("This site", ["one Blood program,", "no HTTP inside"], True)]):
+for i, (t, l, r) in enumerate([("Your browser", ["https"], False), ("Blood proxy", ["https, and finds the", "door of this name"], True), ("Two routers", ["of two accounts,", "each with a key"], False), ("This site", ["one Blood app,", "no HTTP inside"], True)]):
     d.box(20 + i * 245, 70, 185, 110, t, l, r)
     if i: d.line((20 + i * 245 - 60, 125), (20 + i * 245 - 2, 125))
-d.head(20, 20, "HOW THIS PAGE CAME TO YOU"); d.text(20, 232, "The program that made this page has one Unix socket and opens no port."); d.text(20, 254, "It reads nothing from the disk: every page was made when it started."); d.save()
+d.head(20, 20, "HOW THIS PAGE CAME TO YOU"); d.text(20, 232, "The app that made this page has one Unix socket and opens no port."); d.text(20, 254, "It reads nothing from the disk: every page was made when it started."); d.save()
 
 d = Drawing("foundry", 960, 400, "Three Heroes that each hold the whole repository")
 for x, y, n, t in [(20, 30, "Your Hero", "at home"), (650, 30, "A friend", "another country"), (335, 250, "The office", "off since Friday")]:
@@ -118,16 +118,16 @@ d.text(480, 390, "when it is back, it gets what it missed from whoever is there"
 
 d = Drawing("mycelium", 960, 470, "Two machines reach each other by the address of their key, over a node in between")
 d.head(20, 20, "YOUR LAPTOP, ON A TRAIN"); d.head(660, 20, "YOUR SERVER, AT HOME")
-d.box(20, 56, 280, 84, "Any program", ["ssh, a browser, a game,", "or one of ours"]); d.box(660, 56, 280, 84, "Any program", ["a database, a web page,", "or one of ours"])
+d.box(20, 56, 280, 84, "Any app", ["ssh, a browser, a game,", "or one of ours"]); d.box(660, 56, 280, 84, "Any app", ["a database, a web page,", "or one of ours"])
 d.box(20, 186, 280, 126, "hmycelium", ["address from its key:", "4c2:91f:7a0:...", "seals each packet"], True); d.box(660, 186, 280, 126, "hmycelium", ["address from its key:", "5e1:3d8:b44:...", "opens each packet"], True)
 d.line((160, 140), (160, 184)); d.line((800, 186), (800, 142))
 d.line((300, 226), (658, 226)); d.text(480, 214, "directly, when that is possible", 13, INK, False, True)
 d.box(370, 330, 220, 84, "A node between", ["passes on what it", "cannot read"]); d.line((160, 312), (160, 372), (368, 372), red=False, dash=True); d.line((590, 372), (800, 372), (800, 314), red=False, dash=True)
 d.text(480, 450, "no company, no list of who is who, no address that somebody hands out", 13, DIM, False, True); d.save()
 
-d = Drawing("db", 960, 420, "Programs reach one database in three ways, and it keeps rows on disk")
-d.head(20, 20, "WHO ASKS"); d.box(20, 54, 280, 84, "Our own services", ["binary calls on a socket"]); d.box(340, 54, 280, 84, "Agents and other Heroes", ["through the router"]); d.box(660, 54, 280, 84, "Programs that know Redis", ["the same words as always"])
-d.box(20, 190, 920, 76, "hdb", ["one program, 129 methods, up to 1,000 databases"], True)
+d = Drawing("db", 960, 420, "Apps reach one database in three ways, and it keeps rows on disk")
+d.head(20, 20, "WHO ASKS"); d.box(20, 54, 280, 84, "Our own services", ["binary calls on a socket"]); d.box(340, 54, 280, 84, "Agents and other Heroes", ["through the router"]); d.box(660, 54, 280, 84, "Apps that know Redis", ["the same words as always"])
+d.box(20, 190, 920, 76, "hdb", ["one app, 129 methods, up to 1,000 databases"], True)
 for x in (160, 480, 800): d.line((x, 138), (x, 188))
 for i, (a, b) in enumerate([("Keys", "text, lists, streams"), ("Graph", "things and their links"), ("Ontology", "what may be linked"), ("Vectors", "what looks alike")]): d.box(20 + i * 233, 320, 221, 76, a, [b]); d.line((130 + i * 233, 266), (130 + i * 233, 318))
 d.save()

@@ -6,7 +6,7 @@ tech: one-binary,router
 ---
 ## Nobody should have to watch a machine
 
-Your mail, your planner and your website are programs. Somebody has to start them in the right order, start them again when they fall, and remember what they said. On a Hero that is `hproc`.
+Your mail, your planner and your website are apps. Somebody has to start them in the right order, start them again when they fall, and remember what they said. On a Hero that is `hproc`.
 
 ```pictures
 proc-services.webp | Nine services, eight running and one stopped | Services: what runs, for how long, and what was started again.
@@ -28,10 +28,10 @@ proc-schedules.webp | Four schedules with their next time | Schedules, in words 
 
 ## All logs in one place
 
-Every line of every program, live. Pick one service, only the errors, or the last quarter of an hour.
+Every line of every app, live. Pick one service, only the errors, or the last quarter of an hour.
 
 ```pictures
-proc-logs.webp | Lines of several programs under each other | The garden, the photos and the choir, as they happen.
+proc-logs.webp | Lines of several apps under each other | The garden, the photos and the choir, as they happen.
 ```
 
 ## Also on another machine
@@ -56,15 +56,15 @@ row: 16 at once | 697 | 170
 row: one at a time | 238 | 167
 ```
 
-The program is 12 MB, against 51 in Rust. **But it uses more memory: 52 MB a minute after all this work, against 24.** And as the chart shows, reading one job is slower.
+The app is 12 MB, against 51 in Rust. **But it uses more memory: 52 MB a minute after all this work, against 24.** And as the chart shows, reading one job is slower.
 
-One job at a time is about the same in both: half an hour earlier Rust did 242 in a second. The Rust program is built to be small; built for speed it would be quicker. [All numbers](https://forge.ourworld.tf/blood_code/blood_proc/src/branch/development/docs/blood_proc_manual/12_speed.md).
+One job at a time is about the same in both: half an hour earlier Rust did 242 in a second. The Rust app is built to be small; built for speed it would be quicker. [All numbers](https://forge.ourworld.tf/blood_code/blood_proc/src/branch/development/docs/blood_proc_manual/12_speed.md).
 
 ## How far it is
 
-We gave the same work to both programs in more than 400 cases, and put the answers side by side. They were the same, but for [three small differences that we know](https://forge.ourworld.tf/blood_code/blood_proc/src/branch/development/docs/blood_proc_manual/11_comparison.md).
+We gave the same work to both apps in more than 400 cases, and put the answers side by side. They were the same, but for [three small differences that we know](https://forge.ourworld.tf/blood_code/blood_proc/src/branch/development/docs/blood_proc_manual/11_comparison.md).
 
-**On both our machines it now does the work.** It took the place of the Rust program on both. One of them has the proxy and the way in to this website. All services ran on. The Rust program and a copy of its data are kept, for when we have to go back.
+**On both our machines it now does the work.** It took the place of the Rust app on both. One of them has the proxy and the way in to this website. All services ran on. The Rust app and a copy of its data are kept, for when we have to go back.
 
 It is young: it has done this for hours, and the one in Rust did it for much longer.
 

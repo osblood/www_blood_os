@@ -15,7 +15,7 @@ video-color.webp | Colour settings with a waveform and a colour scope | Colours,
 
 ## Also without the window
 
-Projects are plain text files, and a second program without a screen works on them. A script can ask what is in one, take the captions out, or export it.
+Projects are plain text files, and a second app without a screen works on them. A script can ask what is in one, take the captions out, or export it.
 
 ```bash
 hvideo new demo.bvideo --demo
@@ -29,7 +29,7 @@ We exported a project of three clips and looked at the file. The window shows mo
 
 - **The file has no sound.**
 - **Titles and captions are not in it**, and each clip is there from its beginning to its end, one after the other. The colours are in it.
-- **It does not write down speech yet.** The button is there, and fills in example words that have nothing to do with your video. [hvoice](/programs/hvoice/) can do it; the two are not connected.
+- **It does not write down speech yet.** The button is there, and fills in example words that have nothing to do with your video. [hvoice](/apps/hvoice/) can do it; the two are not connected.
 - **An agent cannot work on your project yet.** `hvideo --mcp` is there for that, but it only knows the example.
 - A spoken voice is made by the Mac, so on Linux there is none.
 - It needs `ffmpeg` on your machine to open and write video.

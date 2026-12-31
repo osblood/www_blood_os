@@ -1,4 +1,4 @@
-/// The files inside the program: style, fonts, pictures and the texts.
+/// The files inside the app: style, fonts, pictures and the texts.
 namespace www
 
 /// The C side. Only `main` or a test can provide it.

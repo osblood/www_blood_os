@@ -38,7 +38,7 @@ pub fn results() -> Vec<u8> {
                 to(mut v, "/blog/router/", "", "The story of the router")
             }
             draw(mut v, Chart { title: "Size and memory of the router, in MB. Lower is better.", rows: [
-                Row { name: "the program", blood: 24, rust: 141 }, Row { name: "memory at rest", blood: 49, rust: 184 }, Row { name: "memory after the load", blood: 65, rust: 158 },
+                Row { name: "the app", blood: 24, rust: 141 }, Row { name: "memory at rest", blood: 49, rust: 184 }, Row { name: "memory after the load", blood: 65, rust: 158 },
             ] })
         } }
         v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
@@ -56,14 +56,14 @@ pub fn results() -> Vec<u8> {
             v.div(class: "stack") { v =>
                 txt(mut v, "h2", "", "Small, and quick to build")
                 txt(mut v, "p", "lead", "One file holds the server, its commands and its screens. Most windows are 10 to 13 MB, as there is no browser inside. Of the big ones, the Navigator is 33 MB.")
-                txt(mut v, "p", "lead", "Change a line of this website, and the new program is there in two seconds. So we try more, and wait less.")
+                txt(mut v, "p", "lead", "Change a line of this website, and the new app is there in two seconds. So we try more, and wait less.")
                 to(mut v, "/tech/one-binary/", "", "What is in one file")
             }
             v.div(class: "stack") { v =>
-                draw(mut v, Chart { title: "Size of the installed program, in MB. Lower is better.", rows: [
+                draw(mut v, Chart { title: "Size of the installed app, in MB. Lower is better.", rows: [
                     Row { name: "planner", blood: 15, rust: 64 }, Row { name: "foundry", blood: 12, rust: 50 }, Row { name: "proxy", blood: 13, rust: 37 },
                 ] })
-                txt(mut v, "p", "", "Measured on 30 December 2026 on Linux, without debug information on both sides. The Rust programs do not hold exactly the same: some have more in them.")
+                txt(mut v, "p", "", "Measured on 30 December 2026 on Linux, without debug information on both sides. The Rust apps do not hold exactly the same: some have more in them.")
             }
         } }
         v.section(class: "band") { v => v.div(class: "inner") { v =>
@@ -87,7 +87,7 @@ pub fn results() -> Vec<u8> {
         v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
             txt(mut v, "h2", "", "How to read these numbers")
             v.div(class: "prose") { v =>
-                txt(mut v, "p", "", "This compares our own programs. It does not say which language is faster. Our Rust programs are built to be small (opt-level \"z\"). Built for speed, hero_reflex in Rust needed about half the processor time for much of its work.")
+                txt(mut v, "p", "", "This compares our own apps. It does not say which language is faster. Our Rust apps are built to be small (opt-level \"z\"). Built for speed, hero_reflex in Rust needed about half the processor time for much of its work.")
                 to(mut v, "/blog/speed-busy-machine/", "", "What happened when we built it for speed")
                 txt(mut v, "p", "", "When we ported a service we also knew it better than the first time. A part of the gain is that.")
                 txt(mut v, "p", "", "The machine was busy, so requests per second swing from run to run. Processor time per request swings least. The charts show the median; the reports also have the lowest and the highest.")
@@ -134,7 +134,7 @@ pub fn start() -> Vec<u8> {
         v.section(class: "band") { v => v.div(class: "inner") { v =>
             v.div(class: "head stack") { v =>
                 txt(mut v, "h2", "", "Or build from source")
-                txt(mut v, "p", "lead", "Build Blood 0.0.28 and individual Hero programs directly from the repositories.")
+                txt(mut v, "p", "lead", "Build Blood 0.0.28 and individual Hero apps directly from the repositories.")
             }
             v.el("ol", class: "steps") { v =>
                 step(mut v, "Read the script", "It installs the language Blood, gets the repos that it needs, and builds hlab. A dry run only says what it would do.",
@@ -148,7 +148,7 @@ pub fn start() -> Vec<u8> {
         v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
             txt(mut v, "h2", "", "Or begin with this website")
             v.div(class: "stack") { v =>
-                txt(mut v, "p", "lead", "It is a good one to read first: one small Blood program with all pages, fonts and pictures inside. It opens no port and reads no file. A proxy asks it for a page over a socket, and it answers.")
+                txt(mut v, "p", "lead", "It is a good one to read first: one small Blood app with all pages, fonts and pictures inside. It opens no port and reads no file. A proxy asks it for a page over a socket, and it answers.")
                 to(mut v, "$GITHUB/www_blood_os", "", "The code of this site")
             }
         } }
@@ -162,11 +162,11 @@ pub fn community() -> Vec<u8> {
         v.section(class: "band") { v => v.div(class: "inner") { v =>
             v.div(class: "head") { v => txt(mut v, "h2", "", "Ways to take part") }
             v.ul(class: "list") { v =>
-                point(mut v, Item { name: "Try it", line: "Install one program and use it for ten minutes. What you did not understand is worth as much to us as a crash.", href: "/start/", link: "Start" })
-                point(mut v, Item { name: "Tell us", line: "Open an issue in the repo of the program, with what you did and what you saw. If you are not sure where, use the one of this website.", href: "$GITHUB/www_blood_os/issues", link: "Issues" })
+                point(mut v, Item { name: "Try it", line: "Install one app and use it for ten minutes. What you did not understand is worth as much to us as a crash.", href: "/start/", link: "Start" })
+                point(mut v, Item { name: "Tell us", line: "Open an issue in the repo of the app, with what you did and what you saw. If you are not sure where, use the one of this website.", href: "$GITHUB/www_blood_os/issues", link: "Issues" })
                 point(mut v, Item { name: "On GitHub too", line: "The same repos are on GitHub, for who works there. We work on our Forge, and copy to it.", href: GITHUB, link: "github.com/osblood" })
                 point(mut v, Item { name: "Measure", line: "Run our tests on your machine. Numbers that are worse than ours are very welcome.", href: "/results/", link: "Results" })
-                point(mut v, Item { name: "Port a piece", line: "Pick a part that says that it is not there yet, and tell us in an issue that you begin.", href: "/programs/", link: "Programs" })
+                point(mut v, Item { name: "Port a piece", line: "Pick a part that says that it is not there yet, and tell us in an issue that you begin.", href: "/apps/", link: "Apps" })
                 point(mut v, Item { name: "Write", line: "Write about what you learned with Blood. A post for this blog is one Markdown file.", href: "$GITHUB/www_blood_os/tree/development/server/posts", link: "Posts" })
                 point(mut v, Item { name: "Say hello", line: "To write to a person at OurWorld, use e-mail.", href: "mailto:info@ourworld.tf", link: "info@ourworld.tf" })
             }

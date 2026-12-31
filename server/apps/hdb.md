@@ -1,12 +1,12 @@
 title: One place to remember everything.
-line: Values, lists, who belongs to whom, and what looks alike. Four kinds of memory in one small program.
+line: Values, lists, who belongs to whom, and what looks alike. Four kinds of memory in one small app.
 shot: draw-db.svg
-alt: Services, agents and programs that know Redis ask hdb, which holds keys, a graph, an ontology and vectors
+alt: Services, agents and apps that know Redis ask hdb, which holds keys, a graph, an ontology and vectors
 tech: storage,router
 ---
-## Every program has to remember
+## Every app has to remember
 
-Who is logged in. What still has to be done. Which customer belongs to which company. Which photo looks like this one. Usually that takes three or four databases, each with its own server and its own trouble. `hdb` does it with one, in a program of 3.6 MB.
+Who is logged in. What still has to be done. Which customer belongs to which company. Which photo looks like this one. Usually that takes three or four databases, each with its own server and its own trouble. `hdb` does it with one, in an app of 3.6 MB.
 
 You can talk to it from the command line. All that you see below was typed, and works.
 
@@ -49,7 +49,7 @@ It finds things by their kind and what is true of them, shows the neighbours, wa
 
 ## 3. An ontology: the rules of that graph
 
-When many programs and agents write in one graph, it becomes a mess. One writes `works_at`, the other `employer`. An ontology says which kinds and which lines there are.
+When many apps and agents write in one graph, it becomes a mess. One writes `works_at`, the other `employer`. An ontology says which kinds and which lines there are.
 
 There are ten in it: business, technology, commercial, people, news, legal, financial, product, health and education. Or you bring your own. Make it strict, and it refuses what is not in there:
 
@@ -74,17 +74,17 @@ hdb VECTOR.BUILD shop
 hdb VECTOR.SEARCH shop "[1,0.2,0]" 1        # number 1 is the nearest
 ```
 
-That is how a search for "warm coat" can find a parka. **The numbers have to come from a model.** `hdb` keeps and compares them, and does not make them. That is the work of [hembed](/programs/hembed/). In our test with 10,000 rows it found 99.9% of the ten nearest.
+That is how a search for "warm coat" can find a parka. **The numbers have to come from a model.** `hdb` keeps and compares them, and does not make them. That is the work of [hembed](/apps/hembed/). In our test with 10,000 rows it found 99.9% of the ten nearest.
 
-To search for the words themselves is another trade. For that there is [hindex](/programs/hindex/).
+To search for the words themselves is another trade. For that there is [hindex](/apps/hindex/).
 
 ## Three ways in
 
 - **Our services** call it straight, over a socket.
-- **Agents and other programs** go through the [router](/programs/hrouter/), which knows who asks.
-- **Programs that know Redis** can stay as they are: `hdb --redis` speaks their language, for the commands that it has.
+- **Agents and other apps** go through the [router](/apps/hrouter/), which knows who asks.
+- **Apps that know Redis** can stay as they are: `hdb --redis` speaks their language, for the commands that it has.
 
-There is room for 1,000 databases beside each other, so programs do not get in each other's way.
+There is room for 1,000 databases beside each other, so apps do not get in each other's way.
 
 ## Compared with the one in Rust
 
@@ -105,7 +105,7 @@ row: Start | 75 | 1526
 
 Measured on 30 December 2026 in containers on the same four processors, while other work ran on that machine. So look at the large differences, and not at the small ones.
 
-With a program that speaks Redis the gain is smaller: between 1.1 and 2.9 times as many calls in a second with 32 connections, and for some calls the slowest answers take longer than with Rust. Right after it is filled, it also holds more memory: 170 MB against 121.
+With an app that speaks Redis the gain is smaller: between 1.1 and 2.9 times as many calls in a second with 32 connections, and for some calls the slowest answers take longer than with Rust. Right after it is filled, it also holds more memory: 170 MB against 121.
 
 ## What to know first
 

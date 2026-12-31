@@ -29,7 +29,7 @@ That is a piece of our whiteboard. `[rootobject]` means: keep these. Now there a
 
 A schema is a promise. When a window asks for something that the service does not have, that is found **when you compile**, not by the person who clicks.
 
-And each method has an id that is made from its name and types. When two programs do not mean the same thing, the call is refused. It is never half understood.
+And each method has an id that is made from its name and types. When two apps do not mean the same thing, the call is refused. It is never half understood.
 
 ## Why this made the port possible
 

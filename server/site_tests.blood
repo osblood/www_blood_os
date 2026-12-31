@@ -23,7 +23,7 @@ priv fn all_after(text: str, before: str) -> Vec<str> {
 test "every page is there, and every link and file in it" {
     provide { Pack } {
         let s = build()
-        for path in ["/", "/programs/", "/results/", "/start/", "/community/", "/about/", "/blog/", "/blog/day-one/", "/blog/router/", "/blog/sixteen-minutes/", "/blog/speed-busy-machine/", "/why/", "/status/", "/tech/", "/tech/network/", "/tech/reflex/", "/programs/hnav/", "/programs/hoschema/"] {
+        for path in ["/", "/apps/", "/results/", "/start/", "/community/", "/about/", "/blog/", "/blog/day-one/", "/blog/router/", "/blog/sixteen-minutes/", "/blog/speed-busy-machine/", "/why/", "/status/", "/tech/", "/tech/network/", "/tech/reflex/", "/apps/hnav/", "/apps/hoschema/"] {
             let r = answer(s, ask(path, []))
             assert r.status == 200
             assert head(r, "content-type") == "text/html; charset=utf-8"
@@ -80,7 +80,10 @@ test "a page that is not there, another method, a missing slash" {
 test "a page that moved sends you to its new address" {
     provide { Pack } {
         let s = build()
-        for (old, new) in [("/programs/blood_embedder", "/programs/hembed/"), ("/programs/blood_indexer", "/programs/hindex/")] {
+        for (old, new) in [
+            ("/programs", "/apps/"), ("/programs/hboard", "/apps/hboard/"), ("/programs/blood_embedder", "/apps/hembed/"), ("/programs/blood_indexer", "/apps/hindex/"),
+            ("/apps/blood_embedder", "/apps/hembed/"), ("/apps/blood_indexer", "/apps/hindex/"),
+        ] {
             for path in [old.clone(), "$old/"] {
                 let r = answer(s, ask(path, []))
                 assert r.status == 303
@@ -92,11 +95,11 @@ test "a page that moved sends you to its new address" {
     }
 }
 
-test "the status page has every program, and stands next to Why" {
+test "the status page has every app, and stands next to Why" {
     provide { Pack } {
         let s = build()
         let html = body_str(answer(s, ask("/status/", [])))
-        for p in all_programs() { assert html.contains("href=\"/programs/${p.name}/\"") }
+        for p in all_programs() { assert html.contains("href=\"/apps/${p.name}/\"") }
         assert html.split("class=\"state\"").len() == all_programs().len() + 1
         for s in ["early drop", "Roadmap", "In 1 week", "not friendly to set up", "Mid January 2027", "hosted version", "Gmail, Telegram and WhatsApp", "on macOS only", "compile it on Linux"] { assert html.contains(s) }
         assert html.split("class=\"at\"").len() == 4
@@ -107,13 +110,13 @@ test "the status page has every program, and stands next to Why" {
     }
 }
 
-test "every program with a manual links to it, on its card and on its page" {
+test "every app with a manual links to it, on its card and on its page" {
     provide { Pack } {
         let s = build()
-        let cards = body_str(answer(s, ask("/programs/", [])))
+        let cards = body_str(answer(s, ask("/apps/", [])))
         let without: u64 = 0
         for p in all_programs() {
-            let own = body_str(answer(s, ask("/programs/${p.name}/", [])))
+            let own = body_str(answer(s, ask("/apps/${p.name}/", [])))
             let href = manual_of(p)
             if href == "" { without += 1; assert !own.contains("Read the manual"); continue }
             assert cards.contains("href=\"$href\"") && own.contains("href=\"$href\"") && own.contains("Read the manual")
@@ -150,7 +153,7 @@ test "numbers and charts" {
     assert post_of("posts/2026-12-28-x.md", "title: only this\n---\ntext") is .None
 }
 
-test "every program has its page, and every page all that it names" {
+test "every app has its page, and every page all that it names" {
     provide { Pack } {
         let apps = in_order(articles("apps"))
         let ideas = articles("tech")
@@ -214,9 +217,9 @@ test "navigation CTA, lightbox script, centered blog, and GitHub mirror links" {
         let post_html = body_str(answer(s, ask("/blog/voice/", [])))
         assert post_html.contains("class=\"post\"")
         assert post_html.contains("https://github.com/osblood/blood_voice")
-        let nav_html = body_str(answer(s, ask("/programs/hnav/", [])))
+        let nav_html = body_str(answer(s, ask("/apps/hnav/", [])))
         assert nav_html.contains("https://github.com/osblood/blood_navigator")
-        let myc_html = body_str(answer(s, ask("/programs/hmycelium/", [])))
+        let myc_html = body_str(answer(s, ask("/apps/hmycelium/", [])))
         assert myc_html.contains("https://forge.ourworld.tf/blood_code/blood_mycelium")
         let start_html = body_str(answer(s, ask("/start/", [])))
         assert start_html.contains("Download Blood OS")

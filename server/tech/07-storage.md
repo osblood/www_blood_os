@@ -8,7 +8,7 @@ Each service keeps its rows in **SQLite**. It is on every phone in the world, it
 
 ## And then with history
 
-[Foundry](/programs/hfoundry/) keeps code with all its versions, issues and a board, and brings them from Hero to Hero. No company sits in the middle. Every Hero has all of it.
+[Foundry](/apps/hfoundry/) keeps code with all its versions, issues and a board, and brings them from Hero to Hero. No company sits in the middle. Every Hero has all of it.
 
 ```pictures
 foundry-code.webp | The code page of Foundry | Code, with its history.

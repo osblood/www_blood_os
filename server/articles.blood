@@ -1,4 +1,4 @@
-/// Pages that are one Markdown file each: the programs (server/apps), the technology (server/tech), and server/words.
+/// Pages that are one Markdown file each: the apps (server/apps), the technology (server/tech), and server/words.
 /// On top stand lines `title:`, `line:` and what the kind needs, then `---`. A block ```chart becomes bars,
 /// ```pictures one figure for each line `file | what is on it | caption`, and ```drawing one wide drawing.
 namespace www
@@ -7,7 +7,7 @@ pub struct Article {
     pub slug: str, pub title: str = "", pub line: str = "", pub text: str = ""
     /// The large picture on top, and what is on it.
     pub shot: str = "", pub alt: str = ""
-    /// Of a program: pages about technology. Of technology: programs.
+    /// Of an app: pages about technology. Of technology: apps.
     pub more: Vec<str> = []
 }
 
@@ -47,7 +47,7 @@ pub fn articles(folder: str) -> Vec<Article> needs { Pack } {
     out
 }
 
-/// The programs in the order of their list.
+/// The apps in the order of their list.
 pub fn in_order(all: Vec<Article>) -> Vec<Article> {
     let out: Vec<Article> = []
     for p in all_programs() { for a in all { if a.slug == p.name { out.push(a.clone()) } } }
@@ -137,7 +137,7 @@ pub fn onward(mut v: web.View<()>, base: str, slug: str, name: str) {
 }
 
 pub fn tech(all: Vec<Article>) -> Vec<u8> {
-    page("How it works: Blood OS", "The router, the network without a middle, flows that are compiled, one file for each program, and more.", "/tech/") { v =>
+    page("How it works: Blood OS", "The router, the network without a middle, flows that are compiled, one file for each app, and more.", "/tech/") { v =>
         opening(mut v, Title { before: "What makes it ", marked: "tick", after: "." }, "Nine ideas under the hood, each on one page. No page asks that you can program, and each says what does not work.")
         v.section(class: "band") { v => v.div(class: "inner") { v => v.div(class: "drawing") { v =>
             picture(mut v, Picture { file: "draw-map.svg", alt: "Windows, agents, the web and other Heroes go through the router to the services", line: "The whole of it. You, an agent, a website and a friend all come in by the same door." })
@@ -158,7 +158,7 @@ pub fn tech_page(all: Vec<Article>, apps: Vec<Article>, a: Article) -> Vec<u8> {
             txt(mut v, "p", "lead", a.line)
         } }
         v.section(class: "band") { v => v.div(class: "inner story") { v => body(mut v, a.text) } }
-        v.section(class: "band") { v => v.div(class: "inner") { v => related(mut v, "See it at work", "/programs/", chosen(apps, a.more)) } }
+        v.section(class: "band") { v => v.div(class: "inner") { v => related(mut v, "See it at work", "/apps/", chosen(apps, a.more)) } }
         onward(mut v, "/tech/", next.slug, next.title)
     }
 }

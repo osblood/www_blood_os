@@ -22,4 +22,4 @@ pub-books.webp | Three sites with their addresses and readers | The app Publishe
 
 Choose some books, give the page a name, and say who may read: everybody, or people with a login. You can also send one person a link, with a last day on it, and see that it was read.
 
-The page in the first picture was made by `hpub` and came through [hproxy](/programs/hproxy/). Two Blood programs, one website.
+The page in the first picture was made by `hpub` and came through [hproxy](/apps/hproxy/). Two Blood apps, one website.

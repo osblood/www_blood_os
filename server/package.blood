@@ -1,4 +1,4 @@
-/// The website of Blood OS as one program: its pages, its files, its server and its command line.
+/// The website of Blood OS as one app: its pages, its files, its server and its command line.
 Package {
     name: "www"
     entry: "www.main"

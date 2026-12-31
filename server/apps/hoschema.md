@@ -25,7 +25,7 @@ Everything in the drawing above: the types, a client, methods to store and find 
 
 ## Rust and Blood say exactly the same
 
-Each method has an id, made from its name and its types. We compared the ids of **7,889 methods in 59 services**, made by the Rust program and by this one. All 7,889 are the same. So a window in Blood can call a service in Rust, and the other way round, without either knowing.
+Each method has an id, made from its name and its types. We compared the ids of **7,889 methods in 59 services**, made by the Rust app and by this one. All 7,889 are the same. So a window in Blood can call a service in Rust, and the other way round, without either knowing.
 
 ## When you change the schema
 

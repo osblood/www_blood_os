@@ -50,6 +50,6 @@ No call got a wrong answer. We have not found out yet why Blood is so much slowe
 
 ## Why it matters to us
 
-Since 30 December 2026 the Blood program does this work on one of our own machines, in place of the Rust one, on the same files. The Rust program is still there, one command away.
+Since 30 December 2026 the Blood app does this work on one of our own machines, in place of the Rust one, on the same files. The Rust app is still there, one command away.
 
 The [full report](https://github.com/osblood/blood_reflex/blob/development/docs/stability.md) has every number.

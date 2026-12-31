@@ -17,7 +17,7 @@ photo-styles.webp | The window for the shadow and the glow of a layer | A shadow
 
 ## Also without a window
 
-The program that does the work has no screen in it. So a script, a server or an agent can do what you do by hand:
+The app that does the work has no screen in it. So a script, a server or an agent can do what you do by hand:
 
 ```bash
 hphoto new demo.bphoto --width 640 --height 440 --demo
@@ -25,7 +25,7 @@ hphoto run demo.bphoto --cmd filter.lens.vignette --params '{"strength":0.45}' -
 hphoto convert demo.bphoto demo.psd
 ```
 
-The window is a second program, `hphoto_ui`. Both use the same code, so both make the same picture.
+The window is a second app, `hphoto_ui`. Both use the same code, so both make the same picture.
 
 ## What does not work yet
 

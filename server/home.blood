@@ -3,7 +3,7 @@ namespace www
 
 priv struct Spot { priv p: Program, priv x: u64, priv y: u64 }
 
-/// Half of the programs left of the heart and half right, on a field of 1000 by 520. They stand near and far by turns,
+/// Half of the apps left of the heart and half right, on a field of 1000 by 520. They stand near and far by turns,
 /// so that two names never touch.
 priv fn spots() -> Vec<Spot> {
     let around = [p.clone() for p in all_programs() if p.shown && p.name != "hrouter"]
@@ -36,9 +36,9 @@ priv fn node(mut v: web.View<()>, name: str, class: str) {
     }
 }
 
-/// The programs around the router. The places of the buttons are in the style sheet that [[spots_css]] makes.
+/// The apps around the router. The places of the buttons are in the style sheet that [[spots_css]] makes.
 priv fn heart(mut v: web.View<()>) {
-    v.div(class: "body", role: "tablist", label: "The programs of Blood OS") { v =>
+    v.div(class: "body", role: "tablist", label: "The apps of Blood OS") { v =>
         v.el("svg", decorative: true) { v =>
             v.attr("viewBox", "0 0 1000 520")
             for s in spots() { v.el("path", class: "vein") { v => v.attr("d", vein(s)) } }
@@ -56,7 +56,7 @@ priv fn heart(mut v: web.View<()>) {
             v.attr("data-bw-panel-id", p.name)
             txt(mut v, "h3", "", p.name)
             v.div { v => txt(mut v, "p", "", p.what); if p.note != "" { txt(mut v, "p", "state", p.note) } }
-            to(mut v, "/programs/${p.name}/", "", "Look inside")
+            to(mut v, "/apps/${p.name}/", "", "Look inside")
         }
     }
 }
@@ -79,7 +79,7 @@ pub fn home(all: Vec<Post>, ideas: Vec<Article>) -> Vec<u8> {
                     to(mut v, BLOOD, "", "Blood")
                     v.text(", and managed to port a large part of it. Here is all of it: the code, the results, and what does not work yet.")
                 }
-                v.div(class: "acts") { v => to(mut v, "/start/", "btn main", "Try it"); to(mut v, "/programs/", "btn", "See the programs"); to(mut v, "/why/", "btn", "Why we built this") }
+                v.div(class: "acts") { v => to(mut v, "/start/", "btn main", "Try it"); to(mut v, "/apps/", "btn", "See the apps"); to(mut v, "/why/", "btn", "Why we built this") }
             }
             heart(mut v)
         } }
@@ -96,14 +96,14 @@ pub fn home(all: Vec<Post>, ideas: Vec<Article>) -> Vec<u8> {
         v.section(class: "band") { v => v.div(class: "inner") { v =>
             v.div(class: "head stack") { v =>
                 txt(mut v, "h2", "", "Real windows, without a browser inside")
-                txt(mut v, "p", "lead", "These are pictures of the programs themselves. They are drawn on the graphics card by Blood.")
+                txt(mut v, "p", "lead", "These are pictures of the apps themselves. They are drawn on the graphics card by Blood.")
             }
             v.div(class: "shots") { v =>
                 picture(mut v, Picture { file: "board-full.webp", alt: "A whiteboard with notes, a flow chart, a mind map, a kanban board and a calendar", line: "hboard: a wall for your ideas." })
                 picture(mut v, Picture { file: "biz-map.webp", alt: "A company in the middle with 22 links around it", line: "hbiz: how everything in a company hangs together." })
                 picture(mut v, Picture { file: "office-sheet.webp", alt: "Blood Office with a household budget in a sheet and a chart beside it", line: "hoffice: a real Excel file." })
             }
-            v.div(class: "acts below") { v => to(mut v, "/start/", "btn main", "Run Blood OS"); to(mut v, "/programs/", "btn", "All thirty-five programs")
+            v.div(class: "acts below") { v => to(mut v, "/start/", "btn main", "Run Blood OS"); to(mut v, "/apps/", "btn", "All thirty-five apps")
             }
         } }
 

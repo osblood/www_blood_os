@@ -8,7 +8,7 @@
 <rect x="680" y="20" width="102" height="22" fill="#dc1f3a"/>
 <text x="688" y="36" font-size="13" fill="#ffffff" font-weight="bold">THE SERVICE</text>
 <rect x="20" y="60" width="250" height="72" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1"/>
-<text x="34" y="86" font-size="15" fill="#17120f" font-weight="bold">A program or window</text>
+<text x="34" y="86" font-size="15" fill="#17120f" font-weight="bold">An app or window</text>
 <text x="34" y="110" font-size="13" fill="#3a322d">binary, no JSON</text>
 <rect x="20" y="152" width="250" height="72" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1"/>
 <text x="34" y="178" font-size="15" fill="#17120f" font-weight="bold">A script or an agent</text>
@@ -37,6 +37,6 @@
 <line x1="270" y1="188" x2="348" y2="188" stroke="#dc1f3a" stroke-width="2" marker-end="url(#a)"/>
 <line x1="270" y1="280" x2="348" y2="280" stroke="#dc1f3a" stroke-width="2" marker-end="url(#a)"/>
 <line x1="600" y1="230" x2="678" y2="230" stroke="#dc1f3a" stroke-width="2" marker-end="url(#a)"/>
-<text x="20" y="362" font-size="13" fill="#5a504a">A program on the same machine can go straight to the socket. It asks the router who a</text>
+<text x="20" y="362" font-size="13" fill="#5a504a">An app on the same machine can go straight to the socket. It asks the router who a</text>
 <text x="20" y="382" font-size="13" fill="#5a504a">caller is. hero_proc starts each service and watches it, and is not on the path of a call.</text>
 </svg>
