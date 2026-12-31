@@ -106,6 +106,8 @@ pub fn start() -> Vec<u8> {
                 txt(mut v, "h2", "", "Download Blood OS")
                 txt(mut v, "p", "lead", "Install the complete local desktop in one package: Hero Navigator, Blood Office, Business, Planner, Foundry, Communicator, Lab, Process Manager, and voice.")
             }
+            command(mut v, "curl -fsSL https://raw.githubusercontent.com/osblood/blood_release/development/get.sh | sh")
+            txt(mut v, "p", "", "One line installs Blood Navigator (heroblood) and the core basics on macOS Apple Silicon or Linux x86_64 with SHA256 verification (supports BLOOD_VARIANT=lite for a smaller download). Once running, install any of the 19 apps (Office, Business, Planner, Whiteboard, Code, Photo, Vector, CAD, Film, Music, Video Director, DB, Indexer, Embedder, and more) file-per-file inside Marketplace or via heroblood install <app>.")
             v.div(class: "acts") { v =>
                 to(mut v, "https://github.com/osblood/blood_release/releases/latest", "btn main", "Download latest release")
                 to(mut v, "$GITHUB/blood_release", "btn", "Packaging & notes")
