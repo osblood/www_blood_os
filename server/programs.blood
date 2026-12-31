@@ -144,9 +144,9 @@ pub fn status() -> Vec<u8> {
                 txt(mut v, "p", "lead", "Between these steps new versions come out all the time, with repairs and with what the lists below say is missing. Dates can still move.")
             }
             v.el("ol", class: "road") { v =>
-                stop(mut v, Stop { at: "Now", day: "31 December 2026", name: "The early drop", points: ["The apps below, to run on your own machine.", "Tested on macOS, and compiled on Linux too."], href: "/start/", link: "Try it" }, "here")
-                stop(mut v, Stop { at: "In 1 week", day: "Around 7 January 2027", name: "Mail, chat, contacts and calendar: easy to set up", points: ["They work, but today they are not friendly to set up.", "To reach somebody you still need their key, 64 letters and digits.", "We make this much simpler."], href: "/apps/hcommunicator/", link: "How they work" }, "")
-                stop(mut v, Stop { at: "In 2 weeks", day: "Mid January 2027", name: "A hosted version", points: ["You need no machine of your own to use it.", "It connects to Gmail, Telegram and WhatsApp.", "And some other things."], href: "/community/", link: "Help us get there" }, "")
+                stop(mut v, Stop { at: "Launch", day: "1 January 2027", name: "The early drop", points: ["The apps below, to run on your own machine.", "Tested on macOS, and compiled on Linux too."], href: "/start/", link: "Try it" }, "here")
+                stop(mut v, Stop { at: "1 week later", day: "Around 8 January 2027", name: "Mail, chat, contacts and calendar: easy to set up", points: ["They work, but today they are not friendly to set up.", "To reach somebody you still need their key, 64 letters and digits.", "We make this much simpler."], href: "/apps/hcommunicator/", link: "How they work" }, "")
+                stop(mut v, Stop { at: "2 weeks later", day: "Mid January 2027", name: "A hosted version", points: ["You need no machine of your own to use it.", "It connects to Gmail, Telegram and WhatsApp.", "And some other things."], href: "/community/", link: "Help us get there" }, "")
             }
         } }
         v.section(class: "band") { v => v.div(class: "inner") { v =>
