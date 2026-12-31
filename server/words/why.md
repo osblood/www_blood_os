@@ -34,7 +34,7 @@ On a day in December we read about [Blood](https://blood-lang.org). A function s
 
 We were in love on day one.
 
-So we asked a question that we could test: **can we take a service out, put one in Blood in its place, and nobody notices?** On 28 December 2026 we made the first commits. Two days later a Blood program did the flows of one of our own machines.
+So we asked a question that we could test: **can we take a service out, put one in Blood in its place, and nobody notices?** The answer is yes. Blood programs now do work on our own machines that the ones in Rust did before.
 
 ## Why in the open?
 

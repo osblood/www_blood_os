@@ -786,7 +786,7 @@ html,body{-webkit-font-smoothing:antialiased}
 <p><strong>We saw Blood, and we were in love on day one.</strong></p>
 <p>For more than a year we had been working on Hero OS, a set of services that people and agents use together: projects, mail, documents, repositories, automation. It is written in Rust. Rust is a fine language, and Hero OS runs on it today.</p>
 <p>Then we found <a href="https://blood-lang.org" target="_blank" rel="noopener noreferrer">Blood</a>. A program says in its own code what it needs: this function reads files, that one uses the network, this one can fail in two ways. It compiles in seconds, and what comes out is one small file. We decided to port parts of Hero OS to it, and to see how far it goes.</p>
-<p>On 28 December 2026 we made the first commits in the repos that you see here. This manual is about what came of it: <strong>Blood OS, parts of Hero OS written again in Blood.</strong></p>
+<p>This manual is about what came of it: <strong>Blood OS, parts of Hero OS written again in Blood.</strong></p>
 <h2 id="sec-1">What we like about Blood</h2>
 <div class="mdbooklet-table-scroll"><table>
 <thead>
@@ -888,7 +888,7 @@ html,body{-webkit-font-smoothing:antialiased}
 </ol>
 <h2 id="sec-9">Blood beside Rust</h2>
 <p>Most services here keep the contract of the Hero service in Rust: the same methods, the same ids, the same stored files. So the two can run beside each other, and we can compare them on the same work. Whiteboards, mail and the agent have a contract of their own.</p>
-<p>Two programs of a Blood OS install are the Rust ones: <code>hero_router</code>, and <code>hero_proc</code>, which keeps the others running. There is a router in Blood too. It does the work on one of our own Heroes since 30 December 2026, but an install does not bring it yet. The proxy that our own Heroes use, <code>hero_proxy</code>, is also still the one in Rust.</p>
+<p>Two programs of a Blood OS install are the Rust ones: <code>hero_router</code>, and <code>hero_proc</code>, which keeps the others running. There is a router, a keeper of services and a proxy in Blood too: <code>hrouter</code>, <code>hproc</code> and <code>hproxy</code>. They already do the work on machines of our own, but an install does not bring them yet.</p>
 
 </section>
 <section class="doc-page" id="page-3" data-title="Quick Start">
@@ -1090,15 +1090,15 @@ html,body{-webkit-font-smoothing:antialiased}
 </tr>
 <tr>
 <td><strong><code>hproxy</code></strong></td>
-<td>The way in from the web: gives a name to a service or a folder, and lets visitors in. It serves our own sites since 30 December 2026</td>
+<td>The way in from the web: gives a name to a service or a folder, and lets visitors in. It serves our own sites</td>
 </tr>
 <tr>
 <td><strong><code>hrouter</code></strong></td>
-<td>The router in Blood. It does the work on one of our own Heroes since 30 December 2026; the others still use the one in Rust</td>
+<td>The router in Blood. It was developed in Rust first, and does the work on one of our own Heroes</td>
 </tr>
 <tr>
 <td><strong><code>hproc</code></strong></td>
-<td>Being written: keeps services running, does jobs, and holds the logs. Today the one in Rust does this everywhere</td>
+<td>Keeps services running, does jobs, and holds the logs. It was developed in Rust first, and does the work on our own Heroes. A new install still brings the one in Rust</td>
 </tr>
 </tbody>
 </table></div>
@@ -1108,10 +1108,10 @@ html,body{-webkit-font-smoothing:antialiased}
 </section>
 <section class="doc-page" id="page-5" data-title="Where It Stands">
 <h1 id="sec-24">Where It Stands</h1>
-<p><strong>Blood OS is a research project that we use ourselves. It is pre-alpha.</strong> Things change every day, and some are missing. This page is from 30 December 2026.</p>
+<p><strong>Blood OS is a research project that we use ourselves. It is pre-alpha.</strong> Things change every day, and some are missing. This page is from 31 December 2026.</p>
 <h2 id="sec-25">What is in use</h2>
 <ul>
-<li><strong><code>hreflex</code> runs one of our own Heroes since 30 December 2026.</strong> It took the place of the service in Rust, with its data. One command brings the old one back.</li>
+<li><strong><code>hreflex</code> runs one of our own Heroes.</strong> It took the place of the service in Rust, with its data. One command brings the old one back.</li>
 <li>The other services run on our development machine, beside those in Rust.</li>
 <li>This manual was made with <code>hdocs</code>.</li>
 </ul>
@@ -1150,15 +1150,23 @@ html,body{-webkit-font-smoothing:antialiased}
 </tr>
 <tr>
 <td>router</td>
-<td>all 21 domains are there, and it is measured and tested. It does the work on one of our own Heroes since 30 December 2026; the others run the router in Rust</td>
+<td>all 21 domains are there, and it is measured and tested. It does the work on one of our own Heroes; the others run the router in Rust</td>
 </tr>
 <tr>
 <td>proxy</td>
-<td>serves pages and passes calls. It serves five of our own sites, with <code>https</code>, since 30 December 2026</td>
+<td>serves pages and passes calls. It serves five of our own sites, with <code>https</code></td>
 </tr>
 <tr>
-<td><code>hero_proc</code>, which keeps services running</td>
-<td>the one in Rust. Nothing in Blood to use yet</td>
+<td><code>hproc</code>, which keeps services running</td>
+<td>all methods are there, and compared with the one in Rust. It does the work on both our Heroes. A new install still brings <code>hero_proc</code>, the one in Rust</td>
+</tr>
+<tr>
+<td><code>hindex</code>, search for words</td>
+<td>all of it is there, and compared with the one in Rust</td>
+</tr>
+<tr>
+<td><code>hembed</code>, texts as numbers</td>
+<td>all methods and models are there, and compared with the one in Rust. Needs Linux</td>
 </tr>
 </tbody>
 </table></div>
@@ -2831,9 +2839,14 @@ service NotesService {
 <td>Services, users and calls. In use on one of our Heroes; the others run the router in Rust</td>
 </tr>
 <tr>
+<td><a href="https://forge.ourworld.tf/blood_code/blood_proc" target="_blank" rel="noopener noreferrer">blood_proc</a></td>
+<td><code>hproc</code></td>
+<td>Keeps services running, does jobs, and holds the logs</td>
+</tr>
+<tr>
 <td><a href="https://forge.ourworld.tf/blood_code/blood_proxy" target="_blank" rel="noopener noreferrer">blood_proxy</a></td>
 <td><code>hproxy</code></td>
-<td>The way in from the web. It serves our own sites since 30 December 2026</td>
+<td>The way in from the web. It serves our own sites</td>
 </tr>
 <tr>
 <td><a href="https://forge.ourworld.tf/blood_code/blood_indexer" target="_blank" rel="noopener noreferrer">blood_indexer</a></td>
@@ -2961,7 +2974,7 @@ service NotesService {
 <h2 id="sec-138">Is this the same as Hero OS?</h2>
 <p>It is parts of it, written again. Hero OS is in Rust and is what runs today. Blood OS keeps most of its contracts, so the two can work together.</p>
 <h2 id="sec-139">Will you leave Rust?</h2>
-<p>We have not decided that. First we want to know what works, and for that we have to use it. The router, the proxy and the process keeper of our own Heroes are still in Rust.</p>
+<p>We have not decided that. First we want to know what works, and for that we have to use it. On our own Heroes the Blood versions already do a part of the work, and the ones in Rust are kept beside them.</p>
 <h2 id="sec-140">Is it really an operating system?</h2>
 <p>No. It runs on Linux or macOS, in your home folder. It is where you work, not what starts your computer.</p>
 <h2 id="sec-141">Are you part of Anomaly or Porabuild?</h2>
