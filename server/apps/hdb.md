@@ -107,9 +107,12 @@ Measured on 30 December 2026 in containers on the same four processors, while ot
 
 With an app that speaks Redis the gain is smaller: between 1.1 and 2.9 times as many calls in a second with 32 connections, and for some calls the slowest answers take longer than with Rust. Right after it is filled, it also holds more memory: 170 MB against 121.
 
+## Try it
+
+Install it on demand from Blood Navigator Marketplace (`heroblood install db`), or build it from [its repo](https://github.com/osblood/blood_db), with `blood_lib` beside it.
+
 ## What to know first
 
-- **Its code is not public yet.** So there is nothing to download here.
 - **When the machine itself goes down, the last writes can be lost.** It puts them on the disk in groups of about a hundred, or ten times in a second. The Rust one does the same.
 - **The Redis door has no password.** Whoever reaches it can read and change all. It listens on your own machine only, unless you say otherwise.
 - **Not all of Redis is there:** no publish and subscribe, no `MULTI`, no scripts.

@@ -12,7 +12,7 @@ Six and a half minutes of Dutch take it 4.5 seconds on a fast Mac.
 
 ## What it can do
 
-- **Write while you speak**, on a Mac, or write out a recording.
+- **Write while you speak**, or write out a recording.
 - **Make paragraphs**, by itself.
 - **Spell names right.** Give it a list, such as Incubaid and Mycelium, and it gets them right more often.
 - **Stay in your language.** You choose it, and it does not wander. Finding it out by itself is there when you ask for it.
@@ -34,5 +34,4 @@ It took some tuning to get there. [The whole story, with all numbers](/blog/voic
 
 - About 1 word in 14 is wrong in English, and 1 in 8 in Dutch.
 - It does not tell who is speaking.
-- The microphone works on a Mac only.
-- It still needs an older Blood than our other apps: 0.0.26.
+- The microphone works on a Mac. On Linux it is built in, but we did not try it on a real one yet.

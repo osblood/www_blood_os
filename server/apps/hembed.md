@@ -64,6 +64,6 @@ Install it on demand from Blood Navigator Marketplace (`heroblood install embedd
 
 ## What to know first
 
-- **It needs Linux, and a processor with AVX2.** Most from Intel and AMD of the last ten years have that.
+- **On Linux it needs a processor with AVX2.** Most from Intel and AMD of the last ten years have that. There is a download for a Mac with Apple Silicon too, but we measured it on Linux only.
 - The first start brings the models, about 3 GB.
 - With all ten models in use it takes some 3 GB of memory. A model that nobody uses for five minutes goes out again.

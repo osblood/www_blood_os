@@ -121,7 +121,7 @@ pub fn start() -> Vec<u8> {
                 })
                 point(mut v, Item {
                     name: "macOS (Apple Silicon)"
-                    line: "Open the .dmg and drag Hero Blood.app to Applications (or use the .zip). Pre-alpha builds are unsigned: use Right-click -> Open on first launch."
+                    line: "It needs macOS 15 or newer. Open the .dmg and drag Hero Blood.app to Applications (or use the .zip). Pre-alpha builds are unsigned: use Right-click -> Open on first launch."
                     href: "https://github.com/osblood/blood_release/releases/latest"
                     link: "macOS .dmg / .zip"
                 })
@@ -130,6 +130,18 @@ pub fn start() -> Vec<u8> {
                     line: "Standard bundles offline tinyasr STT and Gradium Phonon 31M TTS (Apache-2.0) ready offline. Lite ships the hvoice and htts engines with a 1-click offline download in Settings."
                     href: "https://github.com/osblood/blood_release/releases/latest"
                     link: "Compare variants"
+                })
+                point(mut v, Item {
+                    name: "One app at a time"
+                    line: "Each of the 19 apps is also a small download of its own, for Linux and for a Mac. Marketplace gets them for you, or use heroblood list-apps and heroblood install photo."
+                    href: "https://github.com/osblood/blood_release/releases/latest"
+                    link: "All downloads"
+                })
+                point(mut v, Item {
+                    name: "The manuals are inside"
+                    line: "Open the Books tab in the Navigator. They work without internet."
+                    href: MANUAL
+                    link: "Read them on the web"
                 })
             }
         } }

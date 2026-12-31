@@ -232,6 +232,9 @@ test "navigation CTA, lightbox script, centered blog, and GitHub mirror links" {
         assert start_html.contains("https://raw.githubusercontent.com/osblood/blood_release/development/get.sh")
         assert start_html.contains("osblood/blood_release")
         assert start_html.contains("BLOOD_VARIANT=lite")
+        for s in ["macOS 15 or newer", "One app at a time", "heroblood list-apps", "The manuals are inside"] { assert start_html.contains(s) }
+        let db_html = body_str(answer(s, ask("/apps/hdb/", [])))
+        assert db_html.contains("https://github.com/osblood/blood_db") && !db_html.contains("not public")
         assert start_html.contains("heroblood") && start_html.contains("bloodos")
         assert start_html.contains("Right-click -&gt; Open") || start_html.contains("Right-click -> Open")
         assert start_html.contains("Phonon 31M") && start_html.contains("Standard") && start_html.contains("Lite")
