@@ -40,7 +40,7 @@ test "every page is there, and every link and file in it" {
             assert text.split("<h1").len() <= 2
             assert !text.contains("href=\"/manual/\"")
             // The manual opens beside the site, from everywhere.
-            assert text.split("href=\"$MANUAL\"").len() == text.split("target=\"_blank\"").len()
+            assert text.split("href=\"$MANUAL").len() == text.split("target=\"_blank\"").len()
         }
     }
 }
@@ -103,6 +103,23 @@ test "the status page has every program, and stands next to Why" {
         let at: u64 = 0
         while menu[at] != "/why/" { at += 1 }
         assert menu[at + 1] == "/status/"
+    }
+}
+
+test "every program with a manual links to it, on its card and on its page" {
+    provide { Pack } {
+        let s = build()
+        let cards = body_str(answer(s, ask("/programs/", [])))
+        let without: u64 = 0
+        for p in all_programs() {
+            let own = body_str(answer(s, ask("/programs/${p.name}/", [])))
+            let href = manual_of(p)
+            if href == "" { without += 1; assert !own.contains("Read the manual"); continue }
+            assert cards.contains("href=\"$href\"") && own.contains("href=\"$href\"") && own.contains("Read the manual")
+        }
+        assert without == 3
+        assert manual_of(program_of("hsal")) == "https://publisher.twin.tf/osblood/system-sal/"
+        assert manual_of(program_of("hmail")) == "https://publisher.twin.tf/osblood/communicator/#page-3"
     }
 }
 

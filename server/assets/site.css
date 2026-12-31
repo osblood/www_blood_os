@@ -122,6 +122,7 @@ figure a { display: block; } figure a img { cursor: zoom-in; transition: transfo
 .cards a { display: block; height: 100%; color: inherit; text-decoration: none; }
 .cards img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border: 1px solid var(--line); border-radius: 8px; } .cards a:hover img { border-color: var(--ember); }
 .cards h3 { font-family: var(--mono); color: var(--ember); margin-top: 1rem; } .cards p { color: var(--dim); font-size: .95rem; margin-top: .35rem; } .cards .say-it { color: var(--ink); font-size: 1.12rem; line-height: 1.4; }
+.cards .app { display: flex; flex-direction: column; align-items: flex-start; } .cards .app > a { height: auto; width: 100%; } .cards .app > .book { width: auto; margin-top: .6rem; color: var(--ember); font: 500 .88rem var(--mono); text-decoration: underline; } .cards .app > .book:hover { color: var(--ink); }
 .ideas { gap: 0 2.5rem; } .ideas a { border-top: 1px solid var(--line); padding: 1.5rem 0 2.2rem; } .ideas a:hover { border-color: var(--ember); } .ideas :is(h2, h3) { font: 640 1.4rem/1.25 var(--sans); color: var(--ink); margin: 0; } .ideas a:hover :is(h2, h3) { color: var(--ember); } .ideas p { font-size: 1rem; margin-top: .6rem; }
 .acts.below { margin-top: 2.4rem; }
 .small { font-size: 1.3rem; } .more { list-style: none; margin: 1.2rem 0 0; padding: 0; } .more a { display: block; border-top: 1px solid var(--line); padding: 1rem 0; color: inherit; text-decoration: none; } .more p { color: var(--dim); } .more a:hover h3 { color: var(--ember); }

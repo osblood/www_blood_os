@@ -77,6 +77,24 @@ pub fn code_link(mut v: web.View<()>, p: Program, s: str, class: str) {
     v.el("a", label: label, class: class) { v => v.attr("href", "$base/${p.repo}"); v.text(s) }
 }
 
+/// Where the manual of a program is; empty when there is none. The address is the name of the repo, without blood_.
+pub fn manual_of(p: Program) -> str {
+    // Not written yet.
+    if p.repo == "blood_freeflow" || p.repo == "blood_video_director" || p.repo == "blood_music" { return "" }
+    let book = p.repo.replace("blood_", "").replace("_", "-")
+    // Four programs share one book: each goes to its own chapter.
+    let chapter = if p.name == "hcal" { "#page-1" } else if p.name == "hcontacts" { "#page-2" } else if p.name == "hmail" { "#page-3" } else if p.name == "hchat" { "#page-4" } else { "" }
+    let site = MANUAL
+    "$site$book/$chapter"
+}
+
+priv fn manual_link(mut v: web.View<()>, p: Program, s: str, class: str) {
+    let href = manual_of(p)
+    if href == "" { return }
+    let label = "The manual of ${p.name}, in a new tab"
+    v.el("a", label: label, class: class) { v => v.attr("href", href); v.attr("target", "_blank"); v.attr("rel", "noopener"); v.text(s) }
+}
+
 /// All programs as cards, each with its picture.
 pub fn programs(all: Vec<Article>) -> Vec<u8> {
     page("Programs: Blood OS", "Thirty-five programs in Blood, each with pictures, what it does, and how far it is.", "/programs/") { v =>
@@ -165,13 +183,13 @@ priv fn others(mut v: web.View<()>) {
 }
 
 priv fn card(mut v: web.View<()>, p: Program, a: Article) {
-    v.li { v => v.link("/programs/${p.name}/") { v =>
+    v.el("li", class: "app") { v => v.link("/programs/${p.name}/") { v =>
         img(mut v, Picture { file: a.shot.clone(), alt: "", line: "" })
         txt(mut v, "h3", "", p.name)
         txt(mut v, "p", "say-it", a.title)
         txt(mut v, "p", "", p.what)
         if p.note != "" { txt(mut v, "p", "", p.note) }
-    } }
+    }; manual_link(mut v, p, "Manual ↗", "book") }
 }
 
 /// The page of one program.
@@ -185,8 +203,12 @@ pub fn program_page(all: Vec<Article>, tech: Vec<Article>, a: Article) -> Vec<u8
                 txt(mut v, "p", "name", p.name)
                 txt(mut v, "h1", "", a.title)
                 txt(mut v, "p", "lead", a.line)
-                // What nobody can get yet has no buttons.
-                if p.public { v.div(class: "acts") { v => to(mut v, "/start/", "btn main", "Try it"); code_link(mut v, p, "See the code", "btn") } }
+                // What nobody can get yet has only its manual.
+                v.div(class: "acts") { v =>
+                    if p.public { to(mut v, "/start/", "btn main", "Try it") }
+                    manual_link(mut v, p, "Read the manual ↗", "btn")
+                    code_link(mut v, p, "See the code", "btn")
+                }
             }
             v.div(class: "large") { v => picture(mut v, Picture { file: a.shot.clone(), alt: a.alt.clone(), line: "" }) }
         } }

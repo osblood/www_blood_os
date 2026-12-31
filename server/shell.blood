@@ -9,11 +9,11 @@ pub const PORA: str = "https://porabuild.com"
 
 pub fn txt(mut v: web.View<()>, tag: str, class: str, s: str) { v.el(tag, class: class) { v => v.text(s) } }
 
-/// The manuals are on our publisher, with a menu of their own, so they open beside this site.
-pub const MANUAL: str = "https://publisher.twin.tf/v/msjq4bdn2lwvkuvwkcy4v6hewi/"
+/// The list of all manuals, on our publisher. Each has a menu of its own, so they open beside this site.
+pub const MANUAL: str = "https://publisher.twin.tf/osblood/"
 
 priv fn beside(mut v: web.View<()>, href: str) {
-    if href == MANUAL { v.attr("target", "_blank"); v.attr("rel", "noopener") }
+    if href.starts_with(MANUAL) { v.attr("target", "_blank"); v.attr("rel", "noopener") }
 }
 
 pub fn to(mut v: web.View<()>, href: str, class: str, s: str) { v.link(href, class: class) { v => beside(mut v, href); v.text(s) } }
