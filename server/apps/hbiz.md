@@ -1,4 +1,4 @@
-title: The office of a small company, in one file.
+title: Your whole company, all connected.
 line: Customers, deals, invoices, accounts, shares, pay and support. Our largest service: 13 domains and 793 methods.
 shot: biz-overview.webp
 alt: The overview with pipeline, result and invoices of an invented company

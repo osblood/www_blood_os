@@ -31,6 +31,6 @@ output coming_in = likely.map(d, d.name)
 
 The first two lines do not need each other, so they run at the same time. You did not have to say that.
 
-## It does the real work here
+## First in Rust, now in Blood
 
-Since 30 December 2026 the Blood version does the flows of one of our own machines. Under sixteen minutes of heavy load it finished 6,745 runs, the best Rust build 1,414. [Read that post](/blog/sixteen-minutes/), with the disk space that it lost on.
+We developed it in Rust, and then ported it to Blood. The Blood version now does the flows on one of our own machines. Under sixteen minutes of heavy load it finished 6,745 runs, the best Rust build 1,414. [Read that post](/blog/sixteen-minutes/), with the disk space that it lost on.

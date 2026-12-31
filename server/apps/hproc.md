@@ -64,7 +64,7 @@ One job at a time is about the same in both: half an hour earlier Rust did 242 i
 
 We gave the same work to both programs in more than 400 cases, and put the answers side by side. They were the same, but for [three small differences that we know](https://forge.ourworld.tf/blood_code/blood_proc/src/branch/development/docs/blood_proc_manual/11_comparison.md).
 
-**On both our machines it now does the work.** It took the place of the Rust program on the first on 30 December 2026, and on the second a day later, the one with the proxy and the way in to this website. All services ran on. The Rust program and a copy of its data are kept, for when we have to go back.
+**On both our machines it now does the work.** It took the place of the Rust program on both. One of them has the proxy and the way in to this website. All services ran on. The Rust program and a copy of its data are kept, for when we have to go back.
 
 It is young: it has done this for hours, and the one in Rust did it for much longer.
 

@@ -87,7 +87,7 @@ It asks for few rights. The interface can be made once by the administrator, for
 
 ## How far it is
 
-The network has years behind it, this program does not: its first version is of **30 December 2026**. For work that must not stop, the one in Rust is still the one to take. The test starts three nodes on one machine, two with their own network interface and one between them, and sends pings, large packets, messages of 16 MB and a traceroute over them. It also reaches the node in Rust on that machine.
+The network has years behind it. The version in Blood is younger, and was tested on one machine so far. For work that must not stop, the one in Rust is still the one to take. The test starts three nodes on one machine, two with their own network interface and one between them, and sends pings, large packets, messages of 16 MB and a traceroute over them. It also reaches the node in Rust on that machine.
 
 Not tested yet: two machines in different places, a Mac, and running for a long time.
 

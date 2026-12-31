@@ -1,5 +1,5 @@
-title: Code management, truly peer to peer.
-line: Your code, issues and history go straight from your Hero to that of a friend, over Mycelium. No GitHub in the middle.
+title: Like Git, but peer to peer. And more efficient.
+line: Your code, issues and history go straight from your Hero to that of a friend, with no GitHub in the middle. Large files are stored only once, so they take much less space than in Git.
 shot: foundry-code.webp
 alt: The code page of a repository in Foundry
 tech: network,storage

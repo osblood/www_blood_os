@@ -55,7 +55,7 @@ priv fn heart(mut v: web.View<()>) {
             v.attr("data-bw-panel-group", "programs")
             v.attr("data-bw-panel-id", p.name)
             txt(mut v, "h3", "", p.name)
-            v.div { v => txt(mut v, "p", "", p.what); txt(mut v, "p", "state", p.state) }
+            v.div { v => txt(mut v, "p", "", p.what); if p.note != "" { txt(mut v, "p", "state", p.note) } }
             to(mut v, "/programs/${p.name}/", "", "Look inside")
         }
     }
@@ -75,9 +75,9 @@ pub fn home(all: Vec<Post>, ideas: Vec<Article>) -> Vec<u8> {
             v.div(class: "stack") { v =>
                 title(mut v, "h1", Title { before: "We saw Blood. ", marked: "In love", after: " on day one." })
                 v.p(class: "lead") { v =>
-                    v.text("We have built Hero OS for more than a year. Then we met the language ")
+                    v.text("We developed Hero OS in Rust for more than a year. Then we met the language ")
                     to(mut v, BLOOD, "", "Blood")
-                    v.text(", and began to port parts of it. Here is all of it: the code, the results, and what does not work yet.")
+                    v.text(", and managed to port a large part of it. Here is all of it: the code, the results, and what does not work yet.")
                 }
                 v.div(class: "acts") { v => to(mut v, "/start/", "btn main", "Try it"); to(mut v, "/programs/", "btn", "See the programs"); to(mut v, "/why/", "btn", "Why we built this") }
             }
@@ -120,7 +120,7 @@ pub fn home(all: Vec<Post>, ideas: Vec<Article>) -> Vec<u8> {
 
         v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
             v.div(class: "stack") { v =>
-                txt(mut v, "h2", "", "Measured, with the bad news too")
+                txt(mut v, "h2", "", "Measured")
                 txt(mut v, "p", "lead", "The Blood router needs about a seventh of the processor time of our Rust router for a small call, with 64 connections.")
                 v.p(class: "lead") { v => v.text("Our Rust builds are made to be small, not fast. And Blood loses some tests: it took more disk, and it is slower with 128 callers at once.") }
                 v.div(class: "acts") { v => to(mut v, "/results/", "btn", "See all results") }
@@ -139,12 +139,14 @@ pub fn home(all: Vec<Post>, ideas: Vec<Article>) -> Vec<u8> {
         v.section(class: "band") { v => v.div(class: "inner") { v =>
             v.div(class: "head stack") { v =>
                 txt(mut v, "h2", "", "We stand on the work of others")
-                txt(mut v, "p", "lead", "None of this would be here without these projects. Give them your star first.")
+                txt(mut v, "p", "lead", "None of this would be here without these projects and teams. Give them your star first.")
             }
             v.div(class: "who") { v =>
                 thanks(mut v, Item { name: "Blood", line: "The language, by Anomaly. Memory-safe, no garbage collector, and a function says what it may touch.", href: BLOOD, link: "blood-lang.org" })
                 thanks(mut v, Item { name: "PoraUI", line: "82 native components, by Porabuild. The Navigator is made with it.", href: "https://porabuild.com/poraui", link: "porabuild.com" })
                 thanks(mut v, Item { name: "blood-web", line: "The web framework for Blood, also by Anomaly. It makes the pages that you read now.", href: "https://github.com/anomalyco/blood-web", link: "blood-web on GitHub" })
+                thanks(mut v, Item { name: "GeoMind", line: "The Mycelium Network and the Mycelium Operating System, and a lot of the development.", href: "https://geomind.io/", link: "geomind.io" })
+                thanks(mut v, Item { name: "Lhumina", line: "Hero OS, and years of development on all its core components.", href: "https://lhumina.com/", link: "lhumina.com" })
             }
         } }
         join(mut v)

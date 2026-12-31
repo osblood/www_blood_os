@@ -30,7 +30,7 @@ row: Word | 1957 | 5749
 
 A small book is a web page in 6 milliseconds. We made 239 books with the Rust program and with this one and compared the words, the headings, the links and the tables. In 213 books that both could make, the headings of the Word files were the same in all.
 
-It took the place of the Rust program on 30 December 2026.
+It took the place of the Rust program.
 
 ## It leaves your text alone
 

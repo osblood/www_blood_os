@@ -74,9 +74,9 @@ hdb VECTOR.BUILD shop
 hdb VECTOR.SEARCH shop "[1,0.2,0]" 1        # number 1 is the nearest
 ```
 
-That is how a search for "warm coat" can find a parka. **The numbers have to come from a model.** `hdb` keeps and compares them, and does not make them. That will be the work of [blood_embedder](/programs/blood_embedder/). In our test with 10,000 rows it found 99.9% of the ten nearest.
+That is how a search for "warm coat" can find a parka. **The numbers have to come from a model.** `hdb` keeps and compares them, and does not make them. That is the work of [hembed](/programs/hembed/). In our test with 10,000 rows it found 99.9% of the ten nearest.
 
-To search for the words themselves is another trade. For that comes [blood_indexer](/programs/blood_indexer/).
+To search for the words themselves is another trade. For that there is [hindex](/programs/hindex/).
 
 ## Three ways in
 

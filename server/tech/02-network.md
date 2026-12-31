@@ -43,7 +43,7 @@ Knowing a key gives nothing. Bob must allow the key of Ann, and he says what for
 
 ## And for every other program
 
-The node in the router carries the calls of Heroes. Since 30 December 2026 there is also [hmycelium](/programs/hmycelium/), the node as a program of its own. It gives the whole machine a network interface, so `ssh`, a browser or a database can use the network too, without knowing it.
+The node in the router carries the calls of Heroes. There is also [hmycelium](/programs/hmycelium/), the node as a program of its own. It gives the whole machine a network interface, so `ssh`, a browser or a database can use the network too, without knowing it.
 
 ## What is not in it
 
