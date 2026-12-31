@@ -17,7 +17,7 @@ priv fn about(carried: rpcbin.Carried) -> command_line.About { command_line.Abou
 priv layer Web(s: Site): webrpc.Site { fn answer(ask: webrpc.Ask) -> webrpc.Reply fails { rpcbin.Fault } { www.answer(s, ask) } }
 
 /// Everybody may read the site, and there is nothing else here to call.
-priv layer App(s: Site, held: std.sync.Mutex<webrpc.http.Held>): rpcbin.Handler needs { std.sys.Fs, std.sys.Clock, std.sys.Random } {
+priv layer App(s: Site, held: std.sync.Mutex<webrpc.http.Held>): rpcbin.Handler needs { std.os.Libc, std.sys.Fs, std.sys.Clock, std.sys.Random } {
     fn run(index: u64, who: rpcbin.SessionInfo, params: Vec<u8>) -> Vec<u8> fails { rpcbin.Fault, rpcbin.Malformed } {
         provide { Web(s) } { provide { webrpc.http.HttpApi.Live(held) } { webrpc.rpc_dispatch(index, who, params)? } }
     }
@@ -25,11 +25,11 @@ priv layer App(s: Site, held: std.sync.Mutex<webrpc.http.Held>): rpcbin.Handler 
 }
 
 priv fn run(server: rpcbin.Server, s: Site, held: view std.sync.Mutex<webrpc.http.Held>, bus: rpcbin.Bus, watch: std.sys.SignalWatcher) -> u8
-    needs { std.sys.Signals, std.sys.Net, std.sys.Fs, std.sys.Clock, std.sys.Poll, std.sys.Random, std.sys.Stdio, std.tasks.Tasks }
+    needs { std.os.Libc, std.sys.Signals, std.sys.Net, std.sys.Fs, std.sys.Clock, std.sys.Poll, std.sys.Random, std.sys.Stdio, std.tasks.Tasks }
 { provide { App(s, held) } { rpcbin.serve_until_told(server, bus, watch) } }
 
 priv fn serve(about: command_line.About) -> u8
-    needs { Pack, std.sys.Signals, std.sys.Env, std.sys.Net, std.sys.Fs, std.sys.Clock, std.sys.Poll, std.sys.Random, std.sys.Stdio, std.tasks.Tasks }
+    needs { std.os.Libc, Pack, std.sys.Signals, std.sys.Env, std.sys.Net, std.sys.Fs, std.sys.Clock, std.sys.Poll, std.sys.Random, std.sys.Stdio, std.tasks.Tasks }
 {
     let server = rpcbin.Server { path: rpcbin.socket_of(NAME), router: rpcbin.router(), service: NAME, version: VERSION, commit: about.commit_bytes(), methods: webrpc.rpc_methods(NAME), carried: about.carried.clone() }
     let watch = rpcbin.stop_signals() catch { std.sys.IoError { kind, .. } => { std.sys.Stdio.eprintln("$NAME: $kind"); return 1 } }
@@ -82,7 +82,7 @@ priv fn call(path: str) -> u8 needs { std.sys.Net, std.sys.Env, std.sys.Stdio } 
 }
 
 pub fn main() -> u8 {
-    provide { std.sys.Host, std.tasks.PoolTasks, Pack } {
+    provide { std.os.Libc, std.sys.Host, std.tasks.PoolTasks, Pack } {
         let args = std.os.args()
         let about = about(provide { Inside } { carried() })
         if command_line.standard(about, args) is .Some(code) { return code }
