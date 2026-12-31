@@ -31,10 +31,10 @@ pub fn all_programs() -> Vec<Program> {
         Program { name: "hboard", repo: "blood_whiteboard", group: WORK, what: "Whiteboards to work on together, with comments, votes and versions.", state: "Works, on a new and shorter contract of its own." },
         Program { name: "hplanner", repo: "blood_planner", group: WORK, what: "Projects, boards, plans, money and time.", state: "Same calls and same stored file as the Rust one." },
         Program { name: "hbiz", repo: "blood_business", group: WORK, what: "Customers, deals, contracts, invoices, books and people. Our largest service, with 13 domains.", state: "Same calls and same stored file as the Rust one." },
-        Program { name: "hmail", repo: "blood_communicator", group: WORK, what: "Mail with conversations, labels and a search that understands you. From Hero to Hero.", state: "Works between Heroes. Plain text only, without attachments. Mail to the rest of the internet is coming." },
-        Program { name: "hchat", repo: "blood_communicator", group: WORK, what: "Messages and groups of up to 200 people, without a server that reads or keeps them.", state: "Works. No files, pictures or calls yet." },
-        Program { name: "hcal", repo: "blood_communicator", group: WORK, what: "Your calendar, with invitations that go straight to the Heroes of your guests.", state: "Works. No reminders yet, and it repeats by day and by week only." },
-        Program { name: "hcontacts", repo: "blood_communicator", group: WORK, what: "Your address book, and the door: here you decide who may write to you.", state: "Works. You cannot bring in the contacts of your phone yet." },
+        Program { name: "hmail", repo: "blood_communicator", group: WORK, what: "Mail with conversations, labels and a search that understands you. From Hero to Hero.", state: "Works between Heroes, but is not easy to set up yet. Plain text only, without attachments. Mail to the rest of the internet is coming." },
+        Program { name: "hchat", repo: "blood_communicator", group: WORK, what: "Messages and groups of up to 200 people, without a server that reads or keeps them.", state: "Works, but is not easy to set up yet. No files, pictures or calls yet." },
+        Program { name: "hcal", repo: "blood_communicator", group: WORK, what: "Your calendar, with invitations that go straight to the Heroes of your guests.", state: "Works, but is not easy to set up yet. No reminders yet, and it repeats by day and by week only." },
+        Program { name: "hcontacts", repo: "blood_communicator", group: WORK, what: "Your address book, and the door: here you decide who may write to you.", state: "Works, but is not easy to set up yet. You cannot bring in the contacts of your phone yet." },
         Program { name: "hcode", repo: "blood_code", group: WORK, what: "A workbench for code: repositories, files, changes, jobs and skills.", state: "A port of hero_code, with a window." },
         Program { name: "hvoice", repo: "blood_voice", group: WORK, what: "Speech to text on your own computer. You talk, it writes, and no sound leaves the machine.", state: "Works. As many mistakes as the program in Rust that it is a port of. The microphone works on a Mac only." },
         Program { name: "hfreeflow", repo: "blood_freeflow", group: WORK, what: "You make a space for one thing in your life, and put in it only what you need for that.", state: "Early. The first of its steps is under way. Asking in words comes in the second." },
@@ -121,19 +121,32 @@ pub fn programs(all: Vec<Article>) -> Vec<u8> {
     }
 }
 
+/// One step of the roadmap.
+priv struct Stop { priv at: str, priv day: str, priv name: str, priv points: Vec<str>, priv href: str, priv link: str }
+
+priv fn stop(mut v: web.View<()>, s: Stop, class: str) {
+    v.el("li", class: class) { v =>
+        txt(mut v, "p", "at", s.at)
+        txt(mut v, "p", "day", s.day)
+        txt(mut v, "h3", "", s.name)
+        v.ul { v => for p in s.points { txt(mut v, "li", "", p) } }
+        to(mut v, s.href, "", s.link)
+    }
+}
+
 /// How far each program is, in one list. The words are those of its own page.
 pub fn status() -> Vec<u8> {
     page("Status: Blood OS", "How far Blood OS is: our early drop, what comes next, and what works in each program.", "/status/") { v =>
         opening(mut v, Title { before: "What works, and ", marked: "what does not", after: " yet." }, "This is our early drop. Blood is pre-alpha, and so are we. Lots will happen over the next days and weeks, so come back often.")
         v.section(class: "band") { v => v.div(class: "inner") { v =>
             v.div(class: "head stack") { v =>
-                txt(mut v, "h2", "", "What comes next")
-                txt(mut v, "p", "lead", "This is our plan. Dates can still move.")
+                txt(mut v, "h2", "", "Roadmap")
+                txt(mut v, "p", "lead", "Between these steps new versions come out all the time, with repairs and with what the lists below say is missing. Dates can still move.")
             }
-            v.ul(class: "list") { v =>
-                point(mut v, Item { name: "Now", line: "The early drop: the programs below, to run on your own machine.", href: "/start/", link: "Try it" })
-                point(mut v, Item { name: "Next days and weeks", line: "Many new versions. We repair what you and we find, and work on what the lists below say is missing.", href: "/community/", link: "Help us" })
-                point(mut v, Item { name: "Mid January 2027", line: "A hosted version, so that you need no machine of your own to use it. It can connect to Gmail, Telegram and WhatsApp. And some other things.", href: "/programs/hcommunicator/", link: "Mail and messages" })
+            v.el("ol", class: "road") { v =>
+                stop(mut v, Stop { at: "Now", day: "31 December 2026", name: "The early drop", points: ["The programs below, to run on your own machine.", "Tested on macOS, and compiled on Linux too."], href: "/start/", link: "Try it" }, "here")
+                stop(mut v, Stop { at: "In 1 week", day: "Around 7 January 2027", name: "Mail, chat, contacts and calendar: easy to set up", points: ["They work, but today they are not friendly to set up.", "To reach somebody you still need their key, 64 letters and digits.", "We make this much simpler."], href: "/programs/hcommunicator/", link: "How they work" }, "")
+                stop(mut v, Stop { at: "In 2 weeks", day: "Mid January 2027", name: "A hosted version", points: ["You need no machine of your own to use it.", "It connects to Gmail, Telegram and WhatsApp.", "And some other things."], href: "/community/", link: "Help us get there" }, "")
             }
         } }
         v.section(class: "band") { v => v.div(class: "inner") { v =>
@@ -141,6 +154,7 @@ pub fn status() -> Vec<u8> {
             v.ul(class: "list") { v =>
                 point(mut v, Item { name: "Be careful", line: "Use a machine or an account where it does no harm when something breaks.", href: "/start/", link: "Start" })
                 point(mut v, Item { name: "Tested on macOS", line: "We tested this early drop on macOS only. We also compile it on Linux. It should work on other platforms too, but we did not test that yet. There are packages for Linux and for a Mac with Apple Silicon.", href: "/start/", link: "Get it" })
+                point(mut v, Item { name: "Hard to set up", line: "Mail, chat, contacts and calendar are not friendly to set up yet. That has to improve, and it is the next step of the roadmap.", href: "/programs/hcommunicator/", link: "How they work" })
                 point(mut v, Item { name: "Blood is young", line: "We use version 0.0.28. The language still changes, and a new version can ask for work in every repo.", href: BLOOD, link: "blood-lang.org" })
                 point(mut v, Item { name: "Speed", line: "We measured Blood beside Rust, and also show where Blood does worse.", href: "/results/", link: "Results" })
             }

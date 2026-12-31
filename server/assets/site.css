@@ -148,6 +148,15 @@ figure a { display: block; } figure a img { cursor: zoom-in; transition: transfo
 .list p { color: var(--dim); }
 .list p + p { margin-top: .3rem; }
 .list .state { color: var(--ink); font-size: .93rem; }
+/* The roadmap: a line with a dot for each step. Where we are now is a full dot. */
+.road { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.road > li { position: relative; padding: 2.4rem 2.5rem 0 0; border-top: 3px solid var(--line); }
+.road > li.here { border-color: var(--red); }
+.road > li::before { content: ""; position: absolute; top: -.72rem; left: 0; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--ground); border: 3px solid var(--red); }
+.road > li.here::before { background: var(--red); box-shadow: 0 0 0 5px var(--vein); }
+.road .at { font: 600 1.15rem var(--mono); color: var(--ember); } .road .day { font: 400 .88rem var(--mono); color: var(--dim); margin-top: .3rem; }
+.road h3 { font-size: 1.45rem; line-height: 1.2; margin: 1.2rem 0 .9rem; }
+.road ul { margin: 0 0 1.1rem; padding-left: 1.1rem; color: var(--dim); } .road ul li + li { margin-top: .4rem; } .road ul li::marker { color: var(--ember); }
 .group + .group { margin-top: 3.5rem; } .group h2 { font-size: 1.5rem; margin-bottom: 1.1rem; }
 
 .posts { list-style: none; margin: 0; padding: 0; }
@@ -187,6 +196,7 @@ figure a { display: block; } figure a img { cursor: zoom-in; transition: transfo
   .vein, .flow { display: none; }
   .node { position: static; transform: none; } .node.heart { position: absolute; top: 7.6rem; left: 50%; transform: translate(-50%, -50%); }
   .say { grid-template-columns: 1fr; margin-top: 1.5rem; min-height: 13rem; align-content: start; }
+  .road { grid-template-columns: minmax(0, 1fr); } .road > li { border-top: 0; border-left: 3px solid var(--line); margin-left: .6rem; padding: 0 0 2.6rem 1.9rem; } .road > li:last-child { padding-bottom: 0; } .road > li::before { top: 0; left: -.75rem; }
   .list > li { grid-template-columns: 1fr; } .posts a { grid-template-columns: 1fr; }
   .chart, .chart tbody, .chart tr, .chart th, .chart td { display: block; width: 100%; } .chart th { padding: .7rem 0 0; } .chart table { display: block; } .chart tbody tr + tr > td { border: 0; }
   .foot .inner { grid-template-columns: 1fr 1fr; } .foot .inner > :first-child { grid-column: 1 / -1; }
