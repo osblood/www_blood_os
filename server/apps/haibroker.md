@@ -46,4 +46,4 @@ It talks with Anthropic, Google, OpenRouter and everybody who speaks as OpenAI d
 
 ## How far it is
 
-New, and written again rather than ported: the one in Rust had grown to 144,000 lines and four windows. This one is one app with six screens. **Its tests use a seller that we made up.** It has no manual yet.
+New, and written again rather than ported: the one in Rust had grown to 144,000 lines and four windows. This one is one app with six screens. **Its tests use a seller that we made up.**

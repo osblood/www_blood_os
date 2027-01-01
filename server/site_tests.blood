@@ -122,7 +122,7 @@ test "every app with a manual links to it, on its card and on its page" {
             if href == "" { without += 1; assert !own.contains("Read the manual"); continue }
             assert cards.contains("href=\"$href\"") && own.contains("href=\"$href\"") && own.contains("Read the manual")
         }
-        assert without == 5
+        assert without == 1
         assert manual_of(program_of("hsal")) == "https://publisher.twin.tf/osblood/system-sal/"
         assert manual_of(program_of("hmail")) == "https://publisher.twin.tf/osblood/communicator/#page-3"
     }
@@ -264,7 +264,7 @@ test "every app says how to install it, and the new ones do not show their code"
             assert own.contains("sh -s -- $files") || files == ""
         }
         let site = MANUAL
-        for (name, book) in [("hmeet", "videoconf"), ("hacp", "acp"), ("haibroker", ""), ("hledger", "ledger"), ("hbuilder", "builder"), ("bloodscript", "")] {
+        for (name, book) in [("hmeet", "videoconf"), ("hacp", "acp"), ("haibroker", "aibroker"), ("hledger", "ledger"), ("hbuilder", "builder"), ("bloodscript", "")] {
             let p = program_of(name)
             let own = body_str(answer(s, ask("/apps/$name/", [])))
             assert !own.contains("See the code") && !own.contains("github.com/osblood/${p.repo}") && !own.contains("blood_code/${p.repo}")

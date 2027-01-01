@@ -53,7 +53,7 @@ pub fn all_programs() -> Vec<Program> {
         Program { name: "hreflex", repo: "blood_reflex", group: BASE, what: "Turns a request into a checked flow, and runs it.", state: "Developed and used in Rust first, and now ported to Blood. It works on the same files.", note: "Developed in Rust first, now in Blood." },
         Program { name: "hagent", repo: "blood_agent", group: BASE, what: "An agent with a job. What it wants to write or send waits for your yes.", state: "Early. Phases 1 to 5 of its plan work." },
         Program { name: "hacp", repo: "blood_acp", group: BASE, what: "One remote control for coding agents: Claude Code, Codex, Gemini, Kimi and our own.", state: "New. It takes the same calls as the Rust one. Its tests use an agent that we made up, and the real ones come next.", public: false, github: false },
-        Program { name: "haibroker", repo: "blood_aibroker", group: BASE, what: "One door to all AI models. It picks one, takes another when that is down, and knows what it cost.", state: "New. Its tests use a seller of models that we made up. No manual yet.", public: false, github: false },
+        Program { name: "haibroker", repo: "blood_aibroker", group: BASE, what: "One door to all AI models. It picks one, takes another when that is down, and knows what it cost.", state: "New. Its tests use a seller of models that we made up.", public: false, github: false },
         Program { name: "hcommunicator", repo: "blood_communicator", group: BASE, what: "The service behind mail, chat, calendar and contacts. It brings what you write to other Heroes.", state: "Works between Heroes, tried on one machine. Internet mail, Gmail, Telegram and WhatsApp are coming soon.", note: "Internet mail, Gmail, Telegram and WhatsApp are coming soon." },
         Program { name: "hsal", repo: "blood_system_sal", group: BASE, what: "The machine itself as calls: files, programs, network, containers and git.", state: "325 of 333 methods are written, and most answers were compared with the Rust one. Some that change a machine never ran." },
         Program { name: "hdb", repo: "blood_db", group: BASE, what: "The memory of a Hero: values, lists, who belongs to whom, and what looks alike. It speaks Redis.", state: "All 129 methods are written, and 41,167 answers were compared with the Rust one." },
@@ -105,7 +105,7 @@ pub fn code_link(mut v: web.View<()>, p: Program, s: str, class: str) {
 /// Where the manual of an app is; empty when there is none. The address is the name of the repo, without blood_.
 pub fn manual_of(p: Program) -> str {
     // Not written yet.
-    if p.repo == "blood_freeflow" || p.repo == "blood_video_director" || p.repo == "blood_music" || p.repo == "blood_aibroker" || p.repo == "bloodscript" { return "" }
+    if p.repo == "bloodscript" { return "" }
     let book = p.repo.replace("blood_", "").replace("_", "-")
     // Four apps share one book: each goes to its own chapter.
     let chapter = if p.name == "hcal" { "#page-1" } else if p.name == "hcontacts" { "#page-2" } else if p.name == "hmail" { "#page-3" } else if p.name == "hchat" { "#page-4" } else { "" }
