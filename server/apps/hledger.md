@@ -56,5 +56,5 @@ Spend the same money twice at two nodes, at the same moment. Change the amount o
 - The list of members is fixed at the start. Nobody can join or leave yet.
 - One call that makes an app crash makes it crash at every node. That has to be solved before any real use.
 - Everybody with a copy can read all that is in it. That is how it is meant: put no secrets in it.
-- It cannot be installed with one line yet, as the other apps can.
+- It is ready to install for Linux only, not for the Mac yet.
 - Strangers cannot join, and it has no coin of its own. It is for groups who know each other.

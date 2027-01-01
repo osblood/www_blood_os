@@ -91,7 +91,9 @@ pub fn files_of(p: Program) -> str {
     for n in WINDOWS { if n == p.name { return "${p.name} ${p.name}_ui" } }
     p.name.clone()
 }
-priv const NOT_BUILT: [str; 2] = ["hledger", "bloodscript"]
+priv const NOT_BUILT: [str; 1] = ["bloodscript"]
+/// Built for Linux only, so far.
+priv fn on_mac(p: Program) -> bool { p.name != "hledger" }
 
 pub fn code_link(mut v: web.View<()>, p: Program, s: str, class: str) {
     if !p.public { return }
@@ -283,7 +285,7 @@ pub fn program_page(all: Vec<Article>, tech: Vec<Article>, a: Article) -> Vec<u8
                     code_link(mut v, p, "See the code", "btn")
                 }
                 if files != "" {
-                    txt(mut v, "p", "", "This line installs it on Linux or a Mac, or brings it up to date:")
+                    txt(mut v, "p", "", if on_mac(p) { "This line installs it on Linux or a Mac, or brings it up to date:" } else { "This line installs it on Linux, or brings it up to date. It is not there for the Mac yet:" })
                     command(mut v, get_line(files))
                 }
             }
