@@ -99,62 +99,61 @@ pub fn results() -> Vec<u8> {
 }
 
 pub fn start() -> Vec<u8> {
-    page("Start: Blood OS", "Download Blood OS for Linux or Apple Silicon Mac, or build from source.", "/start/") { v =>
+    page("Start: Blood OS", "Install Blood OS on Linux or an Apple Silicon Mac with one line, or build it from source.", "/start/") { v =>
         opening(mut v, Title { before: "From nothing to ", marked: "running", after: "." }, "Blood is pre-alpha, and so are we. Use a machine or an account where it does no harm when something breaks.")
         v.section(class: "band") { v => v.div(class: "inner stack") { v =>
             v.div(class: "head stack") { v =>
-                txt(mut v, "h2", "", "Download Blood OS")
-                txt(mut v, "p", "lead", "Install the complete local desktop in one package: Hero Navigator, Blood Office, Business, Planner, Foundry, Communicator, Lab, Process Manager, and voice.")
+                txt(mut v, "h2", "", "Install Blood OS")
+                txt(mut v, "p", "lead", "You need only curl. No account, no compiler, and no rights of an administrator.")
             }
-            command(mut v, "curl -fsSL https://raw.githubusercontent.com/osblood/blood_release/development/get.sh | sh")
-            txt(mut v, "p", "", "One line installs Blood Navigator (heroblood) and the core basics on macOS Apple Silicon or Linux x86_64 with SHA256 verification (supports BLOOD_VARIANT=lite for a smaller download). Once running, install any of the 19 apps (Office, Business, Planner, Whiteboard, Code, Photo, Vector, CAD, Film, Music, Video Director, DB, Indexer, Embedder, and more) file-per-file inside Marketplace or via heroblood install <app>.")
-            v.div(class: "acts") { v =>
-                to(mut v, "https://github.com/osblood/blood_release/releases/latest", "btn main", "Download latest release")
-                to(mut v, "$GITHUB/blood_release", "btn", "Packaging & notes")
+            v.el("ol", class: "steps") { v =>
+                step(mut v, "Get the Navigator", "It is the window to all the rest. The line sees which computer you have, and checks each file by its checksum.", "${get_line("hnav")}\nexport PATH=$$HOME/hero/bin:$$PATH\nhnav")
+                step(mut v, "Or get the usual set", "hlab brings mail, chat, projects, documents, whiteboards and what they stand on, and starts them.", "${get_line("hlab")}\n~/hero/bin/hlab service workstation --download")
+                step(mut v, "Or only what you want", "Without a name it says what there is. With names it gets those.", "curl -fsSL $BUILDS/latest/install.sh | sh\n${get_line("hmeet hplanner hplanner_ui")}")
             }
             v.ul(class: "list") { v =>
                 point(mut v, Item {
+                    name: "Always the newest"
+                    line: "Our own build machines build each change within minutes, for Linux and for the Mac, and test it on Linux. Run the same line again, and you have it. What is the newest already stays."
+                    href: "/apps/hbuildmaster/"
+                    link: "Who builds them"
+                })
+                point(mut v, Item {
                     name: "Linux (x86_64)"
-                    line: "Install the .deb package (sudo apt install ./hero-blood_*_amd64.deb) or extract the portable .tar.gz. Launch from your app menu or run heroblood / bloodos."
-                    href: "https://github.com/osblood/blood_release/releases/latest"
-                    link: "Linux .deb / .tar.gz"
+                    line: "Ubuntu or Debian. A window needs the libraries of a desktop, which are there on most of them. If not, hlab says which are missing, and how to get them."
+                    href: "$BUILDS/latest/development/linux-x86_64/"
+                    link: "All files for Linux"
                 })
                 point(mut v, Item {
                     name: "macOS (Apple Silicon)"
-                    line: "It needs macOS 15 or newer. Open the .dmg and drag Hero Blood.app to Applications (or use the .zip). Pre-alpha builds are unsigned: use Right-click -> Open on first launch."
-                    href: "https://github.com/osblood/blood_release/releases/latest"
-                    link: "macOS .dmg / .zip"
+                    line: "It needs macOS 15 or newer. Intel Macs cannot run it. The apps for the Mac are built by themselves like the others, but we tried fewer of them there."
+                    href: "$BUILDS/latest/development/macos-arm64/"
+                    link: "All files for the Mac"
                 })
                 point(mut v, Item {
-                    name: "Standard vs Lite"
-                    line: "Standard bundles offline tinyasr STT and Gradium Phonon 31M TTS (Apache-2.0) ready offline. Lite ships the hvoice and htts engines with a 1-click offline download in Settings."
-                    href: "https://github.com/osblood/blood_release/releases/latest"
-                    link: "Compare variants"
+                    name: "Where it goes"
+                    line: "The apps are in ~/hero/bin, and your data is in ~/hero/var. To be rid of an app, delete its file."
+                    href: "${MANUAL}apps/"
+                    link: "More about downloads"
                 })
                 point(mut v, Item {
                     name: "One app at a time"
-                    line: "Each of the 19 apps is also a small download of its own, for Linux and for a Mac. Marketplace gets them for you, or use heroblood list-apps and heroblood install photo."
-                    href: "https://github.com/osblood/blood_release/releases/latest"
-                    link: "All downloads"
-                })
-                point(mut v, Item {
-                    name: "The manuals are inside"
-                    line: "Open the Books tab in the Navigator. They work without internet."
-                    href: MANUAL
-                    link: "Read them on the web"
+                    line: "The page of each app has its own line. Some are two files: the service, and a window with _ui behind its name."
+                    href: "/apps/"
+                    link: "All apps"
                 })
             }
         } }
         v.section(class: "band") { v => v.div(class: "inner") { v =>
             v.div(class: "head stack") { v =>
                 txt(mut v, "h2", "", "Or build from source")
-                txt(mut v, "p", "lead", "Build Blood 0.0.29 and individual Hero apps directly from the repositories.")
+                txt(mut v, "p", "lead", "For who wants to change something. It installs Blood 0.0.29, gets the repos, and builds the apps on your machine.")
             }
             v.el("ol", class: "steps") { v =>
-                step(mut v, "Read the script", "It installs the language Blood, gets the repos that it needs, and builds hlab. A dry run only says what it would do.",
-                    "curl -sSfL \"https://raw.githubusercontent.com/osblood/blood_lab/development/scripts/hlab_build.sh\" -o hlab_build.sh\nless hlab_build.sh\nbash hlab_build.sh --dry-run --only-hlab")
-                step(mut v, "Build hlab", "hlab is the tool that gets, builds and starts all the rest. All goes in ~/hero, and Blood itself in ~/.blood.", "bash hlab_build.sh --only-hlab")
-                step(mut v, "Install something", "Begin with the whiteboard, or see what else there is.", "~/hero/bin/hlab deployments\n~/hero/bin/hlab install hboard")
+                step(mut v, "Read the script", "A dry run only says what it would do.",
+                    "curl -sSfL \"https://forge.ourworld.tf/api/v1/repos/blood_code/blood_lab/raw/scripts/hlab_build.sh?ref=development\" -o hlab_build.sh\nless hlab_build.sh\nbash hlab_build.sh --build --dry-run --only-hlab")
+                step(mut v, "Build hlab", "hlab is the tool that gets, builds and starts all the rest. All goes in ~/hero, and Blood itself in ~/.blood.", "bash hlab_build.sh --build --only-hlab")
+                step(mut v, "Build something", "Begin with the whiteboard, or see what else there is.", "~/hero/bin/hlab deployments\n~/hero/bin/hlab install hboard")
                 step(mut v, "Read on", "The manual tells how the parts fit together, how to call a service, and how to write one.", "")
             }
             v.div(class: "acts") { v => to(mut v, MANUAL, "btn main", "Open the manual"); to(mut v, GITHUB, "btn", "All repos") }

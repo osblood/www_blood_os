@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" role="img" aria-label="A script runs in an engine with a limit on steps and memory, and reaches only what the app gave it">
+<defs><marker id="r" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#dc1f3a"/></marker><marker id="d" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#5a504a"/></marker></defs>
+<rect width="960" height="360" fill="#ffffff"/>
+<rect x="20" y="20" width="145" height="24" fill="#dc1f3a"/>
+<text x="28" y="37" font-size="14" fill="#ffffff" font-weight="600">SOMEBODY WRITES</text>
+<rect x="20" y="64" width="240" height="170" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="90" font-size="15" fill="#17120f" font-weight="600">A few lines</text>
+<text x="34" y="113" font-size="13" fill="#5a504a">if it is Tuesday</text>
+<text x="34" y="133" font-size="13" fill="#5a504a">and above 50 euro</text>
+<text x="34" y="153" font-size="13" fill="#5a504a">then 10% less</text>
+<rect x="350" y="64" width="260" height="170" rx="6" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="2"/>
+<text x="364" y="90" font-size="15" fill="#17120f" font-weight="600">The engine</text>
+<text x="364" y="113" font-size="13" fill="#5a504a">counts each step</text>
+<text x="364" y="133" font-size="13" fill="#5a504a">counts the memory</text>
+<text x="364" y="153" font-size="13" fill="#5a504a">stops it at the limit</text>
+<text x="364" y="173" font-size="13" fill="#5a504a">says what was wrong</text>
+<polyline points="260,149 348,149" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<rect x="700" y="20" width="145" height="24" fill="#dc1f3a"/>
+<text x="708" y="37" font-size="14" fill="#ffffff" font-weight="600">WHAT IT REACHES</text>
+<rect x="700" y="64" width="240" height="76" rx="6" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="2"/>
+<text x="714" y="90" font-size="15" fill="#17120f" font-weight="600">What your app gave</text>
+<text x="714" y="113" font-size="13" fill="#5a504a">this order, this price</text>
+<rect x="700" y="158" width="240" height="76" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="714" y="184" font-size="15" fill="#17120f" font-weight="600">Nothing else</text>
+<text x="714" y="207" font-size="13" fill="#5a504a">no files, no network</text>
+<polyline points="610,102 698,102" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="610,196 650,196" fill="none" stroke="#5a504a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#d)"/>
+<path d="M662 184l24 24M686 184l-24 24" stroke="#dc1f3a" stroke-width="4"/>
+<text x="20" y="290" font-size="14" fill="#17120f">Your app stays in charge. When the script goes wrong, only the script stops.</text>
+<text x="20" y="326" font-size="14" fill="#5a504a">The engine is a library in Blood, without a piece of another language in it.</text>
+</svg>

@@ -161,7 +161,7 @@ pub fn steps(mut v: web.View<()>, all: Vec<(str, str)>) {
 
 pub fn tech(all: Vec<Article>) -> Vec<u8> {
     page("How it works: Blood OS", "Build one app, and get the rest for free: a network, rights, tools for agents, a client, documentation and a window.", "/tech/") { v =>
-        opening(mut v, Title { before: "Build one app. Get ", marked: "the rest", after: " for free." }, "Most of the work on an app is not the app. It is the login, the API, the sharing, the documentation, and now the tools for AI. We built that once, below all apps. That is why a small team could make thirty-five of them.")
+        opening(mut v, Title { before: "Build one app. Get ", marked: "the rest", after: " for free." }, "Most of the work on an app is not the app. It is the login, the API, the sharing, the documentation, and now the tools for AI. We built that once, below all apps. That is why a small team could make forty-one of them.")
         v.section(class: "band") { v => v.div(class: "inner") { v =>
             v.div(class: "head stack") { v =>
                 txt(mut v, "h2", "", "You write two things. Six more appear.")
@@ -207,7 +207,7 @@ pub fn tech(all: Vec<Article>) -> Vec<u8> {
         v.section(class: "band") { v => v.div(class: "inner") { v =>
             v.div(class: "head") { v => txt(mut v, "h2", "", "Why this could be for you") }
             v.div(class: "who") { v =>
-                v.div { v => txt(mut v, "h3", "", "You make software"); txt(mut v, "p", "", "You skip the part that is the same each time. Your app speaks with thirty-five others on its first day, and agents can use it."); to(mut v, "/tech/schema/", "", "Start with a schema") }
+                v.div { v => txt(mut v, "h3", "", "You make software"); txt(mut v, "p", "", "You skip the part that is the same each time. Your app speaks with forty others on its first day, and agents can use it."); to(mut v, "/tech/schema/", "", "Start with a schema") }
                 v.div { v => txt(mut v, "h3", "", "You work with AI"); txt(mut v, "p", "", "You get agents with hands and with limits. They do not think twice about what they already know, and any model will do."); to(mut v, "/tech/agents/", "", "How agents stay in line") }
                 v.div { v => txt(mut v, "h3", "", "You run a company"); txt(mut v, "p", "", "Your data stays with you, in files that you can read without us. You can begin with one app, and leave when you like."); to(mut v, "/tech/storage/", "", "Where your data is") }
             }

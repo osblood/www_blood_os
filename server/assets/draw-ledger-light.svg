@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" role="img" aria-label="A signed call goes to a few writers that were drawn by lot. They agree on its place, and every Hero writes the same line">
+<defs><marker id="r" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#dc1f3a"/></marker><marker id="d" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#5a504a"/></marker></defs>
+<rect width="960" height="440" fill="#ffffff"/>
+<rect x="20" y="20" width="111" height="24" fill="#dc1f3a"/>
+<text x="28" y="37" font-size="14" fill="#ffffff" font-weight="600">1. YOU SIGN</text>
+<rect x="20" y="110" width="200" height="120" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="34" y="136" font-size="15" fill="#17120f" font-weight="600">A call</text>
+<text x="34" y="159" font-size="13" fill="#5a504a">5 to Ann</text>
+<text x="34" y="179" font-size="13" fill="#5a504a">signed by you,</text>
+<text x="34" y="199" font-size="13" fill="#5a504a">in two ways</text>
+<rect x="300" y="20" width="136" height="24" fill="#dc1f3a"/>
+<text x="308" y="37" font-size="14" fill="#ffffff" font-weight="600">2. A FEW AGREE</text>
+<rect x="300" y="60" width="260" height="220" rx="10" fill="none" stroke="#dc1f3a" stroke-width="2"/>
+<rect x="318" y="78" width="108" height="40" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="332" y="104" font-size="15" fill="#17120f" font-weight="600">Hero 2</text>
+<rect x="434" y="78" width="108" height="40" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="448" y="104" font-size="15" fill="#17120f" font-weight="600">Hero 5</text>
+<rect x="318" y="126" width="108" height="40" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="332" y="152" font-size="15" fill="#17120f" font-weight="600">Hero 7</text>
+<rect x="434" y="126" width="108" height="40" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="448" y="152" font-size="15" fill="#17120f" font-weight="600">Hero 9</text>
+<rect x="318" y="174" width="108" height="40" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="332" y="200" font-size="15" fill="#17120f" font-weight="600">Hero 12</text>
+<rect x="434" y="174" width="108" height="40" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="448" y="200" font-size="15" fill="#17120f" font-weight="600">Hero 17</text>
+<text x="318" y="246" font-size="13" fill="#5a504a">drawn by lot, and soon</text>
+<text x="318" y="266" font-size="13" fill="#5a504a">others have their turn</text>
+<polyline points="220,170 298,170" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="560,170 638,170" fill="none" stroke="#dc1f3a" stroke-width="2" marker-end="url(#r)"/>
+<rect x="640" y="20" width="231" height="24" fill="#dc1f3a"/>
+<text x="648" y="37" font-size="14" fill="#ffffff" font-weight="600">3. ALL HAVE THE SAME BOOK</text>
+<rect x="640" y="60" width="300" height="66" rx="6" fill="#f7f4f2" stroke="#dc1f3a" stroke-width="2"/>
+<text x="654" y="86" font-size="15" fill="#17120f" font-weight="600">Your Hero</text>
+<text x="654" y="109" font-size="13" fill="#5a504a">41  42  43: 5 to Ann</text>
+<rect x="640" y="138" width="300" height="66" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="654" y="164" font-size="15" fill="#17120f" font-weight="600">Ann's Hero</text>
+<text x="654" y="187" font-size="13" fill="#5a504a">41  42  43: 5 to Ann</text>
+<rect x="640" y="216" width="300" height="66" rx="6" fill="#f7f4f2" stroke="#cfc5bf" stroke-width="1.5"/>
+<text x="654" y="242" font-size="15" fill="#17120f" font-weight="600">Every other one</text>
+<text x="654" y="265" font-size="13" fill="#5a504a">41  42  43: 5 to Ann</text>
+<text x="20" y="346" font-size="14" fill="#17120f">To change a line, you would have to change it in every copy, and have the</text>
+<text x="20" y="368" font-size="14" fill="#17120f">signatures of more than two thirds of the writers of that moment.</text>
+<text x="20" y="408" font-size="14" fill="#5a504a">Ann does not have to trust you, and you do not have to trust a company.</text>
+</svg>

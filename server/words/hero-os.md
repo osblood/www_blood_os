@@ -64,7 +64,7 @@ draw-hero-os.svg | You, your agents and other Heroes use the apps of Hero OS, wh
 
 ## What makes it one thing
 
-Thirty-five apps from thirty-five companies would be thirty-five logins. Here they share what matters:
+Forty-one apps from forty-one companies would be forty-one logins. Here they share what matters:
 
 - **One way in.** Every app is called in the same way. The [router](/apps/hrouter/) knows who asks, and what they may do.
 - **One window.** The [Navigator](/apps/hnav/) shows the services, the files and the books of your Hero.

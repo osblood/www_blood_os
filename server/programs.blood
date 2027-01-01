@@ -13,7 +13,7 @@ pub struct Program {
     pub group: str,
     /// Has a place around the heart.
     pub shown: bool = true,
-    /// Its repo can be read by everybody.
+    /// Its page shows where the code is. An app can be had without that.
     pub public: bool = true,
     /// Has a live mirror on GitHub.
     pub github: bool = true,
@@ -35,6 +35,7 @@ pub fn all_programs() -> Vec<Program> {
         Program { name: "hchat", repo: "blood_communicator", group: WORK, what: "Messages and groups of up to 200 people, without a server that reads or keeps them.", state: "Works, but is not easy to set up yet. No files, pictures or calls yet." },
         Program { name: "hcal", repo: "blood_communicator", group: WORK, what: "Your calendar, with invitations that go straight to the Heroes of your guests.", state: "Works, but is not easy to set up yet. No reminders yet, and it repeats by day and by week only." },
         Program { name: "hcontacts", repo: "blood_communicator", group: WORK, what: "Your address book, and the door: here you decide who may write to you.", state: "Works, but is not easy to set up yet. You cannot bring in the contacts of your phone yet." },
+        Program { name: "hmeet", repo: "blood_videoconf", group: WORK, what: "Meet with sound and a shared screen, straight from machine to machine. No company holds the room.", state: "A first version. No webcam yet, and a call between two different machines is not among its tests yet.", public: false, github: false },
         Program { name: "hcode", repo: "blood_code", group: WORK, what: "A workbench for code: repositories, files, changes, jobs and skills.", state: "A port of hero_code, with a window." },
         Program { name: "hvoice", repo: "blood_voice", group: WORK, what: "Speech to text on your own computer. You talk, it writes, and no sound leaves the machine.", state: "Works. As many mistakes as the app in Rust that it is a port of. The microphone works on a Mac. On Linux it is built in, but not tried on a real one yet." },
         Program { name: "hfreeflow", repo: "blood_freeflow", group: WORK, what: "You make a space for one thing in your life, and put in it only what you need for that.", state: "Early. The first of its steps is under way. Asking in words comes in the second." },
@@ -51,16 +52,21 @@ pub fn all_programs() -> Vec<Program> {
         Program { name: "hfoundry", repo: "blood_foundry", group: BASE, what: "Like Git, but peer to peer, and more efficient with large files. Repositories, issues and boards go from Hero to Hero, without a company in the middle.", state: "Works, and reads and writes the same repositories as the Rust one. Inviting a person was not tried yet." },
         Program { name: "hreflex", repo: "blood_reflex", group: BASE, what: "Turns a request into a checked flow, and runs it.", state: "Developed and used in Rust first, and now ported to Blood. It works on the same files.", note: "Developed in Rust first, now in Blood." },
         Program { name: "hagent", repo: "blood_agent", group: BASE, what: "An agent with a job. What it wants to write or send waits for your yes.", state: "Early. Phases 1 to 5 of its plan work." },
+        Program { name: "hacp", repo: "blood_acp", group: BASE, what: "One remote control for coding agents: Claude Code, Codex, Gemini, Kimi and our own.", state: "New. It takes the same calls as the Rust one. Its tests use an agent that we made up, and the real ones come next.", public: false, github: false },
+        Program { name: "haibroker", repo: "blood_aibroker", group: BASE, what: "One door to all AI models. It picks one, takes another when that is down, and knows what it cost.", state: "New. Its tests use a seller of models that we made up. No manual yet.", public: false, github: false },
         Program { name: "hcommunicator", repo: "blood_communicator", group: BASE, what: "The service behind mail, chat, calendar and contacts. It brings what you write to other Heroes.", state: "Works between Heroes, tried on one machine. Internet mail, Gmail, Telegram and WhatsApp are coming soon.", note: "Internet mail, Gmail, Telegram and WhatsApp are coming soon." },
         Program { name: "hsal", repo: "blood_system_sal", group: BASE, what: "The machine itself as calls: files, programs, network, containers and git.", state: "325 of 333 methods are written, and most answers were compared with the Rust one. Some that change a machine never ran." },
         Program { name: "hdb", repo: "blood_db", group: BASE, what: "The memory of a Hero: values, lists, who belongs to whom, and what looks alike. It speaks Redis.", state: "All 129 methods are written, and 41,167 answers were compared with the Rust one." },
         Program { name: "hindex", repo: "blood_indexer", group: BASE, what: "Finds words in all your texts, also when you type them wrong.", state: "All three domains and the screens are there. 63,181 answers were compared with the Rust one.", note: "Twelve months of development in Rust, now in Blood.", shown: false, github: true },
         Program { name: "hembed", repo: "blood_embedder", group: BASE, what: "Turns a text into numbers, so that a search can find what you mean.", state: "All 21 methods and ten models are there, and compared with the Rust one. On Linux it needs a processor with AVX2. There is a download for a Mac too, but we measured it on Linux only.", note: "Eleven months of development in Rust, now in Blood.", shown: false, github: true },
+        Program { name: "hledger", repo: "blood_ledger", group: BASE, what: "Several Heroes keep the same book, and nobody can change it afterwards. Apps run on it as on any Hero.", state: "Research: a prototype that works on four to twenty nodes. Put nothing of value on it.", shown: false, public: false, github: false },
         Program { name: "hdocs", repo: "blood_doc_generator", group: MAKE, what: "Books from folders of Markdown: HTML, EPUB, Word and PDF. It made our manual.", state: "Works." },
         Program { name: "hpub", repo: "blood_publisher", group: MAKE, what: "Finds the books in your repositories, and keeps them on the web, up to date.", state: "Works." },
         Program { name: "hlab", repo: "blood_lab", group: MAKE, what: "Installs and builds all the rest, and brings it up to date.", state: "Works. This is where you start." },
         Program { name: "hoschema", repo: "blood_oschema", group: MAKE, what: "Makes a service, its client and its list of methods from a schema.", state: "Works. Our services are made with it.", shown: false },
         Program { name: "hbuildmaster", repo: "blood_buildmaster", group: MAKE, what: "Takes a request for a build, keeps the log, and can try the result in a fresh container.", state: "Works.", shown: false },
+        Program { name: "hbuilder", repo: "blood_builder", group: MAKE, what: "Builds and tests a repository, in a closed container when it is in Blood. Runs on Linux and on a Mac.", state: "New, and in use: it builds our own repos on four machines with Linux and one Mac.", shown: false, public: false, github: false },
+        Program { name: "bloodscript", repo: "bloodscript", group: MAKE, what: "A small language for rules inside your app. A script touches nothing that you did not give it.", state: "Works, for Blood 0.0.25. It still has to move to the version of our other apps.", shown: false, public: false, github: false },
     ]
 }
 
@@ -69,6 +75,23 @@ pub fn program_of(name: str) -> Program {
     for p in all_programs() { if p.name == name { return p.clone() } }
     all_programs()[0].clone()
 }
+
+/// Where our build master puts each app after every good build, for Linux and for the Mac.
+pub const BUILDS: str = "https://builds.twin.tf"
+/// These have a window in a file of its own, with _ui behind the name.
+priv const WINDOWS: [str; 15] = ["hbiz", "hboard", "hcad", "hcode", "hdocs", "hfilm", "hfoundry", "hfreeflow", "hlab", "hmusic", "hphoto", "hplanner", "hvector", "hvideo", "hvoice"]
+
+/// The line that installs these apps.
+pub fn get_line(names: str) -> str { "curl -fsSL $BUILDS/latest/install.sh | sh -s -- $names" }
+
+/// The names to ask the build master for; empty when it has none.
+pub fn files_of(p: Program) -> str {
+    // Their builds do not go well there yet.
+    for n in NOT_BUILT { if n == p.name { return "" } }
+    for n in WINDOWS { if n == p.name { return "${p.name} ${p.name}_ui" } }
+    p.name.clone()
+}
+priv const NOT_BUILT: [str; 2] = ["hledger", "bloodscript"]
 
 pub fn code_link(mut v: web.View<()>, p: Program, s: str, class: str) {
     if !p.public { return }
@@ -80,7 +103,7 @@ pub fn code_link(mut v: web.View<()>, p: Program, s: str, class: str) {
 /// Where the manual of an app is; empty when there is none. The address is the name of the repo, without blood_.
 pub fn manual_of(p: Program) -> str {
     // Not written yet.
-    if p.repo == "blood_freeflow" || p.repo == "blood_video_director" || p.repo == "blood_music" { return "" }
+    if p.repo == "blood_freeflow" || p.repo == "blood_video_director" || p.repo == "blood_music" || p.repo == "blood_aibroker" || p.repo == "bloodscript" { return "" }
     let book = p.repo.replace("blood_", "").replace("_", "-")
     // Four apps share one book: each goes to its own chapter.
     let chapter = if p.name == "hcal" { "#page-1" } else if p.name == "hcontacts" { "#page-2" } else if p.name == "hmail" { "#page-3" } else if p.name == "hchat" { "#page-4" } else { "" }
@@ -97,12 +120,12 @@ priv fn manual_link(mut v: web.View<()>, p: Program, s: str, class: str) {
 
 /// All apps as cards, each with its picture.
 pub fn programs(all: Vec<Article>) -> Vec<u8> {
-    page("Apps: Blood OS", "Thirty-five apps in Blood, each with pictures, what it does, and how far it is.", "/apps/") { v =>
-        opening(mut v, Title { before: "Thirty-five apps, ", marked: "one Hero OS", after: "." }, "Together these apps are Hero OS: one place to work for people and agents, on a machine that is yours. Many of them we developed in Rust for a long time, and then we managed to port them to Blood. Each is one file with its server, its commands and its screens inside. Press on one to see it, and how far it is. The data in the pictures is invented, the apps are real.")
+    page("Apps: Blood OS", "Forty-one apps in Blood, each with pictures, what it does, and how far it is.", "/apps/") { v =>
+        opening(mut v, Title { before: "Forty-one apps, ", marked: "one Hero OS", after: "." }, "Together these apps are Hero OS: one place to work for people and agents, on a machine that is yours. Many of them we developed in Rust for a long time, and then we managed to port them to Blood. Each is one file with its server, its commands and its screens inside. Press on one to see it, and how far it is. The data in the pictures is invented, the apps are real.")
         v.section(class: "band") { v => v.div(class: "inner") { v =>
             v.div(class: "head stack") { v =>
                 txt(mut v, "h2", "", "Tested on Linux and macOS Apple Silicon")
-                txt(mut v, "p", "lead", "We build and test this early drop on Linux (x86_64) and macOS (Apple Silicon). Windows and mobile are not supported yet. Grab the 1-line installer or a direct package for Linux or Mac.")
+                txt(mut v, "p", "lead", "We build and test this early drop on Linux (x86_64) and macOS (Apple Silicon). Windows and mobile are not supported yet. Every app is one line to install.")
             }
             v.div(class: "acts") { v => to(mut v, "/start/", "btn main", "Get it for Linux or Mac"); to(mut v, "/hero-os/", "btn", "What is Hero OS?") }
         } }
@@ -153,7 +176,7 @@ pub fn status() -> Vec<u8> {
             v.div(class: "head") { v => txt(mut v, "h2", "", "For all of them") }
             v.ul(class: "list") { v =>
                 point(mut v, Item { name: "Be careful", line: "Use a machine or an account where it does no harm when something breaks.", href: "/start/", link: "Start" })
-                point(mut v, Item { name: "Linux and macOS", line: "We build and test this early drop on Linux (x86_64) and macOS (Apple Silicon). Windows and mobile are not supported yet. Grab the 1-line installer or direct packages on Start.", href: "/start/", link: "Get it" })
+                point(mut v, Item { name: "Linux and macOS", line: "We build and test this early drop on Linux (x86_64) and macOS (Apple Silicon). Windows and mobile are not supported yet. One line on Start installs what you want.", href: "/start/", link: "Get it" })
                 point(mut v, Item { name: "Hard to set up", line: "Mail, chat, contacts and calendar are not friendly to set up yet. That has to improve, and it is the next step of the roadmap.", href: "/apps/hcommunicator/", link: "How they work" })
                 point(mut v, Item { name: "Blood is young", line: "We use version 0.0.29. The language still changes, and a new version can ask for work in every repo.", href: BLOOD, link: "blood-lang.org" })
                 point(mut v, Item { name: "Speed", line: "We measured Blood beside Rust, and also show where Blood does worse.", href: "/results/", link: "Results" })
@@ -188,7 +211,6 @@ priv fn others(mut v: web.View<()>) {
         v.ul(class: "list") { v =>
             point(mut v, Item { name: "blood_lib", line: "The libraries that our apps share: calls, rows in SQLite, PDF, fonts, and more. You can use them without the rest.", href: "$GITHUB/blood_lib", link: "The libraries" })
             point(mut v, Item { name: "blood_skills", line: "What an AI agent has to know to write Blood with us. Good to read for people too.", href: "$GITHUB/blood_skills", link: "The skills" })
-            point(mut v, Item { name: "blood_release", line: "Makes the packages for Linux and the Mac that you find under Start.", href: "$GITHUB/blood_release", link: "The packages" })
             point(mut v, Item { name: "blood_home", line: "The manual, and the plans that concern all repos.", href: "$GITHUB/blood_home", link: "The manual as text" })
             point(mut v, Item { name: "www_blood_os", line: "This website. It is a small Blood app too.", href: "$GITHUB/www_blood_os", link: "The code of this site" })
             point(mut v, Item { name: "poraui", line: "A copy of PoraUI by Porabuild, which draws our windows. We keep one so that a build does not depend on one place.", href: "https://github.com/Porabuild/PoraUI", link: "The original" })
@@ -254,11 +276,15 @@ pub fn program_page(all: Vec<Article>, tech: Vec<Article>, a: Article) -> Vec<u8
                 txt(mut v, "h1", "", a.title)
                 txt(mut v, "p", "lead", a.line)
                 v.p(class: "part") { v => v.text("One of the apps of "); to(mut v, "/hero-os/", "", "Hero OS"); v.text(", which is all of them together.") }
-                // What nobody can get yet has only its manual.
+                let files = files_of(p)
                 v.div(class: "acts") { v =>
-                    if p.public { to(mut v, "/start/", "btn main", "Try it") }
+                    if files != "" { to(mut v, "/start/", "btn main", "Try it") }
                     manual_link(mut v, p, "Read the manual ↗", "btn")
                     code_link(mut v, p, "See the code", "btn")
+                }
+                if files != "" {
+                    txt(mut v, "p", "", "This line installs it on Linux or a Mac, or brings it up to date:")
+                    command(mut v, get_line(files))
                 }
             }
             v.div(class: "large") { v => picture(mut v, Picture { file: a.shot.clone(), alt: a.alt.clone(), line: "" }) }

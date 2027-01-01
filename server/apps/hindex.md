@@ -48,10 +48,10 @@ Measured in containers with 200,000 documents, on the same four processors, whil
 
 ## Try it
 
-Install it on demand from Blood Navigator Marketplace (`heroblood install indexer`), or build it from [its repo](https://github.com/osblood/blood_indexer), with `blood_lib` beside it:
+Install it with the line at the top of this page, or build it from [its repo](https://github.com/osblood/blood_indexer), with `blood_lib` beside it and `make run`. Then:
 
 ```
-make run            # builds hindex, and starts it
+hindex --start
 hindex --status
 ```
 

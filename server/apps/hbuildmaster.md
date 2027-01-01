@@ -15,6 +15,10 @@ hbuildmaster build blood_code/blood_publisher --wait
 hbuildmaster try <build> '/build/hpub --info'
 ```
 
+## And then you can have it
+
+Each change of our apps is built by itself within minutes, for Linux and for the Mac. When that goes well, the new app is on [builds.twin.tf](https://builds.twin.tf/latest/development/) for everybody. All that you install from this site comes from there.
+
 ## Does it also work somewhere else?
 
 `try` answers that. It puts the files in a fresh container, runs your command, and throws the container away. "It works on my machine" is not enough for us.

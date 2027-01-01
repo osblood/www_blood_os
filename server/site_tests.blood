@@ -122,7 +122,7 @@ test "every app with a manual links to it, on its card and on its page" {
             if href == "" { without += 1; assert !own.contains("Read the manual"); continue }
             assert cards.contains("href=\"$href\"") && own.contains("href=\"$href\"") && own.contains("Read the manual")
         }
-        assert without == 3
+        assert without == 5
         assert manual_of(program_of("hsal")) == "https://publisher.twin.tf/osblood/system-sal/"
         assert manual_of(program_of("hmail")) == "https://publisher.twin.tf/osblood/communicator/#page-3"
     }
@@ -192,7 +192,7 @@ test "every picture of a window has one for a light page, but those of which the
     for f in files_in() {
         if !f.name.ends_with(".webp") || f.name.ends_with("-light.webp") { continue }
         let name = f.name["assets/".len()..f.name.len()].clone()
-        if name.starts_with("office-") || name == "pub-site.webp" || name == "voice-window.webp" { continue }
+        if name.starts_with("office-") || name == "pub-site.webp" || name == "voice-window.webp" || name == "builder-build.webp" { continue }
         assert light_of(name) != name
         assert extent(light_of(name)) == extent(name)
     }
@@ -227,17 +227,15 @@ test "navigation CTA, lightbox script, centered blog, and GitHub mirror links" {
         assert body_str(answer(s, ask("/apps/hindex/", []))).contains("https://github.com/osblood/blood_indexer")
         assert body_str(answer(s, ask("/apps/hembed/", []))).contains("https://github.com/osblood/blood_embedder")
         let start_html = body_str(answer(s, ask("/start/", [])))
-        assert start_html.contains("Download Blood OS")
-        assert start_html.contains("https://github.com/osblood/blood_release/releases/latest")
-        assert start_html.contains("https://raw.githubusercontent.com/osblood/blood_release/development/get.sh")
-        assert start_html.contains("osblood/blood_release")
-        assert start_html.contains("BLOOD_VARIANT=lite")
-        for s in ["macOS 15 or newer", "One app at a time", "heroblood list-apps", "The manuals are inside"] { assert start_html.contains(s) }
+        for x in ["Install Blood OS", "$BUILDS/latest/install.sh | sh -s -- hnav", "hlab service workstation --download", "$BUILDS/latest/development/macos-arm64/", "macOS 15 or newer", "One app at a time", "Blood 0.0.29"] { assert start_html.contains(x) }
+        // What people install comes from our build master, and not from GitHub.
+        for (path, p) in s.pages.entries() {
+            if !p.kind.starts_with("text/html") || p.book { continue }
+            let text = std.text.from_utf8_lossy(p.plain)
+            if text.contains("blood_release") || text.contains("heroblood") || text.contains("raw.githubusercontent.com") { assert path == "" }
+        }
         let db_html = body_str(answer(s, ask("/apps/hdb/", [])))
         assert db_html.contains("https://github.com/osblood/blood_db") && !db_html.contains("not public")
-        assert start_html.contains("heroblood") && start_html.contains("bloodos")
-        assert start_html.contains("Right-click -&gt; Open") || start_html.contains("Right-click -> Open")
-        assert start_html.contains("Phonon 31M") && start_html.contains("Standard") && start_html.contains("Lite")
     }
 }
 
@@ -253,5 +251,25 @@ test "Hero OS is in the heart, has a page, and is explained on every page" {
             if !p.kind.starts_with("text/html") || p.book { continue }
             if !std.text.from_utf8_lossy(p.plain).contains("is all our apps together") { assert path == "" }
         }
+    }
+}
+
+test "every app says how to install it, and the new ones do not show their code" {
+    provide { Pack } {
+        let s = build()
+        for p in all_programs() {
+            let own = body_str(answer(s, ask("/apps/${p.name}/", [])))
+            let files = files_of(p)
+            assert own.contains("$BUILDS/latest/install.sh") == (files != "")
+            assert own.contains("sh -s -- $files") || files == ""
+        }
+        let site = MANUAL
+        for (name, book) in [("hmeet", "videoconf"), ("hacp", "acp"), ("haibroker", ""), ("hledger", "ledger"), ("hbuilder", "builder"), ("bloodscript", "")] {
+            let p = program_of(name)
+            let own = body_str(answer(s, ask("/apps/$name/", [])))
+            assert !own.contains("See the code") && !own.contains("github.com/osblood/${p.repo}") && !own.contains("blood_code/${p.repo}")
+            assert manual_of(p) == (if book == "" { "" } else { "$site$book/" })
+        }
+        assert files_of(program_of("hplanner")) == "hplanner hplanner_ui" && files_of(program_of("hledger")) == ""
     }
 }

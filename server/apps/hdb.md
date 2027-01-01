@@ -109,7 +109,7 @@ With an app that speaks Redis the gain is smaller: between 1.1 and 2.9 times as 
 
 ## Try it
 
-Install it on demand from Blood Navigator Marketplace (`heroblood install db`), or build it from [its repo](https://github.com/osblood/blood_db), with `blood_lib` beside it.
+Install it with the line at the top of this page, or build it from [its repo](https://github.com/osblood/blood_db), with `blood_lib` beside it.
 
 ## What to know first
 

@@ -119,7 +119,7 @@ pub fn home(all: Vec<Post>, ideas: Vec<Article>) -> Vec<u8> {
                 picture(mut v, Picture { file: "music-studio.webp", alt: "Blood Music studio with tracks, score, and audio generation", line: "hmusic: compose tracks, scores, and generated audio." })
                 picture(mut v, Picture { file: "film-color.webp", alt: "Blood Film timeline and color grading scopes", line: "hfilm: native video timeline and color grading." })
             }
-            v.div(class: "acts below") { v => to(mut v, "/start/", "btn main", "Run Blood OS"); to(mut v, "/apps/", "btn", "All thirty-five apps")
+            v.div(class: "acts below") { v => to(mut v, "/start/", "btn main", "Run Blood OS"); to(mut v, "/apps/", "btn", "All forty-one apps")
             }
         } }
 
