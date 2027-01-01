@@ -78,7 +78,7 @@ pub fn results() -> Vec<u8> {
         v.section(class: "band") { v => v.div(class: "inner") { v =>
             v.div(class: "head") { v => txt(mut v, "h2", "", "Know this before you build on it") }
             v.ul(class: "list") { v =>
-                point(mut v, Item { name: "Blood is young", line: "We use version 0.0.28. The language still changes, and a new version can ask for work in every repo.", href: BLOOD, link: "blood-lang.org" })
+                point(mut v, Item { name: "Blood is young", line: "We use version 0.0.29. The language still changes, and a new version can ask for work in every repo.", href: BLOOD, link: "blood-lang.org" })
                 point(mut v, Item { name: "So we pin it", line: "Each repo names the exact version of the compiler that it needs. We move them on purpose, and run the tests of a repo before it lands.", href: "/start/", link: "Start" })
                 point(mut v, Item { name: "Rust stays beside it", line: "A service in Blood and one in Rust speak the same binary protocol. We change one at a time, and can go back.", href: "/why/", link: "Why" })
                 point(mut v, Item { name: "Linux and macOS", line: "We build and test this early drop on Linux (x86_64) and macOS (Apple Silicon), and these numbers were measured on Linux. Windows and mobile are not supported yet.", href: "/status/", link: "Status" })
@@ -148,7 +148,7 @@ pub fn start() -> Vec<u8> {
         v.section(class: "band") { v => v.div(class: "inner") { v =>
             v.div(class: "head stack") { v =>
                 txt(mut v, "h2", "", "Or build from source")
-                txt(mut v, "p", "lead", "Build Blood 0.0.28 and individual Hero apps directly from the repositories.")
+                txt(mut v, "p", "lead", "Build Blood 0.0.29 and individual Hero apps directly from the repositories.")
             }
             v.el("ol", class: "steps") { v =>
                 step(mut v, "Read the script", "It installs the language Blood, gets the repos that it needs, and builds hlab. A dry run only says what it would do.",

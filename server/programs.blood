@@ -155,7 +155,7 @@ pub fn status() -> Vec<u8> {
                 point(mut v, Item { name: "Be careful", line: "Use a machine or an account where it does no harm when something breaks.", href: "/start/", link: "Start" })
                 point(mut v, Item { name: "Linux and macOS", line: "We build and test this early drop on Linux (x86_64) and macOS (Apple Silicon). Windows and mobile are not supported yet. Grab the 1-line installer or direct packages on Start.", href: "/start/", link: "Get it" })
                 point(mut v, Item { name: "Hard to set up", line: "Mail, chat, contacts and calendar are not friendly to set up yet. That has to improve, and it is the next step of the roadmap.", href: "/apps/hcommunicator/", link: "How they work" })
-                point(mut v, Item { name: "Blood is young", line: "We use version 0.0.28. The language still changes, and a new version can ask for work in every repo.", href: BLOOD, link: "blood-lang.org" })
+                point(mut v, Item { name: "Blood is young", line: "We use version 0.0.29. The language still changes, and a new version can ask for work in every repo.", href: BLOOD, link: "blood-lang.org" })
                 point(mut v, Item { name: "Speed", line: "We measured Blood beside Rust, and also show where Blood does worse.", href: "/results/", link: "Results" })
             }
         } }
