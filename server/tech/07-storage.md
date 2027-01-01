@@ -1,6 +1,10 @@
 title: Your data in a file that you own
 line: SQLite for the work of today, Foundry for the whole history. Copy a file, and you have a backup.
 apps: hfoundry,hbiz
+today: Your data is in a database of somebody else. You may look at it as long as you pay.
+here: It is in files on your own disk, in a format that the whole world can read.
+proof: 1 file | to copy, and you have a backup of a service
+gives: You can leave at any time, also from us. That is why it is safe to begin.
 ---
 ## Boring on purpose
 
@@ -21,6 +25,12 @@ foundry-issues.webp | Issues in Foundry | Issues, which travel with the code.
 - **Two copies can be joined** in any order, and come out the same.
 
 Services can keep their rows in it too. Then your invoices and your projects have a history, as code has.
+
+## What you can do with it
+
+- **Open your data without us.** Any tool that reads SQLite can.
+- **See what an invoice was in March**, and who changed it, when a service keeps its rows in Foundry.
+- **Work on a train.** Both of you change things, and the two copies join later.
 
 ## We are rough with it
 

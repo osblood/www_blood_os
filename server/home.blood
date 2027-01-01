@@ -6,7 +6,7 @@ priv struct Spot { priv p: Program, priv x: u64, priv y: u64 }
 /// Half of the apps left of the heart and half right, on a field of 1000 by 520. They stand near and far by turns,
 /// so that two names never touch.
 priv fn spots() -> Vec<Spot> {
-    let around = [p.clone() for p in all_programs() if p.shown && p.name != "hrouter"]
+    let around = [p.clone() for p in all_programs() if p.shown]
     let left = (around.len() + 1) / 2
     let out: Vec<Spot> = []
     let n: u64 = 0
@@ -27,31 +27,41 @@ priv fn vein(s: Spot) -> str {
 
 priv fn tenth(n: u64, of: u64) -> str { let t = n * 1000 / of; "${t / 10}.${t % 10}%" }
 
-priv fn node(mut v: web.View<()>, name: str, class: str) {
+/// What stands in the heart: all apps together.
+priv const WHOLE: str = "hero-os"
+
+priv fn node(mut v: web.View<()>, name: str, says: str, class: str) {
     v.el("button", class: class) { v =>
         v.attr("type", "button")
         v.attr("data-spot", name)
-        v.tap(.Tab { group: "programs", panel: name.clone(), selected: name == "hrouter" })
-        v.text(name)
+        v.tap(.Tab { group: "programs", panel: name.clone(), selected: name == WHOLE })
+        v.text(says)
     }
 }
 
-/// The apps around the router. The places of the buttons are in the style sheet that [[spots_css]] makes.
+/// The apps around Hero OS, which is all of them. The places of the buttons are in the style sheet that [[spots_css]] makes.
 priv fn heart(mut v: web.View<()>) {
-    v.div(class: "body", role: "tablist", label: "The apps of Blood OS") { v =>
+    v.div(class: "body", role: "tablist", label: "Hero OS and its apps") { v =>
         v.el("svg", decorative: true) { v =>
             v.attr("viewBox", "0 0 1000 520")
             for s in spots() { v.el("path", class: "vein") { v => v.attr("d", vein(s)) } }
             let i: u64 = 0
             for s in spots() { v.el("path", class: if i % 2 == 0 { "flow" } else { "flow back" }) { v => v.attr("d", vein(s)) }; i += 1 }
-            v.el("path", class: "organ") { v => v.attr("d", "M500 130C462 200 404 238 404 292a96 88 0 0 0 192 0C596 238 538 200 500 130Z"); v.attr("fill", "#dc1f3a") }
+            v.el("path", class: "organ") { v => v.attr("d", "M500 394C444 346 388 308 388 250C388 210 418 184 450 184C472 184 491 197 500 218C509 197 528 184 550 184C582 184 612 210 612 250C612 308 556 346 500 394Z"); v.attr("fill", "#dc1f3a") }
         }
-        node(mut v, "hrouter", "node heart")
-        for s in spots() { node(mut v, s.p.name, "node") }
+        node(mut v, WHOLE, "Hero OS", "node heart")
+        for s in spots() { node(mut v, s.p.name, s.p.name, "node") }
+    }
+    v.div(class: "say", role: "tabpanel") { v =>
+        v.attr("data-bw-panel-group", "programs")
+        v.attr("data-bw-panel-id", WHOLE)
+        txt(mut v, "h3", "", "Hero OS")
+        v.div { v => txt(mut v, "p", "", "All these apps together: one place to work for you, your team and your agents, on a machine that is yours. Press on an app to see what it does.") }
+        to(mut v, "/hero-os/", "", "What is Hero OS?")
     }
     for p in all_programs() {
         if !p.shown { continue }
-        v.div(class: "say", role: "tabpanel", hidden: p.name != "hrouter") { v =>
+        v.div(class: "say", role: "tabpanel", hidden: true) { v =>
             v.attr("data-bw-panel-group", "programs")
             v.attr("data-bw-panel-id", p.name)
             txt(mut v, "h3", "", p.name)
@@ -63,7 +73,7 @@ priv fn heart(mut v: web.View<()>) {
 
 /// The page may hold no style of its own, so the places are a file.
 pub fn spots_css() -> str {
-    let out = "@media (min-width: 861px) {\n  .node.heart { left: 50%; top: 54.5%; }\n"
+    let out = "@media (min-width: 861px) {\n  .node.heart { left: 50%; top: 51.5%; }\n"
     for s in spots() { out.push("  [data-spot=\"${s.p.name}\"] { left: ${tenth(s.x, 1000)}; top: ${tenth(s.y, 520)}; }\n") }
     out.push("}\n")
     out
@@ -75,11 +85,12 @@ pub fn home(all: Vec<Post>, ideas: Vec<Article>) -> Vec<u8> {
             v.div(class: "stack") { v =>
                 title(mut v, "h1", Title { before: "We saw Blood. ", marked: "In love", after: " on day one." })
                 v.p(class: "lead") { v =>
-                    v.text("We developed Hero OS in Rust for more than a year. Then we met the language ")
+                    to(mut v, "/hero-os/", "", "Hero OS")
+                    v.text(" is all our apps together: one place to work, on a machine that is yours. We developed it in Rust for more than a year. Then we met the language ")
                     to(mut v, BLOOD, "", "Blood")
                     v.text(", and managed to port a large part of it. Here is all of it: the code, the results, and what does not work yet.")
                 }
-                v.div(class: "acts") { v => to(mut v, "/start/", "btn main", "Try it"); to(mut v, "/apps/", "btn", "See the apps"); to(mut v, "/why/", "btn", "Why we built this") }
+                v.div(class: "acts") { v => to(mut v, "/start/", "btn main", "Try it"); to(mut v, "/hero-os/", "btn", "What is Hero OS?"); to(mut v, "/apps/", "btn", "See the apps"); to(mut v, "/why/", "btn", "Why we built this") }
             }
             heart(mut v)
         } }
@@ -87,7 +98,7 @@ pub fn home(all: Vec<Post>, ideas: Vec<Article>) -> Vec<u8> {
         v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
             title(mut v, "h2", Title { before: "One rule: ", marked: "nobody notices", after: "." })
             v.div(class: "prose") { v =>
-                txt(mut v, "p", "", "Hero OS is a set of services that people and agents use together. We port them one at a time. A service in Blood takes the same calls as the one in Rust, gives the same answers, and in most cases writes the same file.")
+                txt(mut v, "p", "", "Hero OS is the combination of all our apps. We port them from Rust to Blood one at a time. A service in Blood takes the same calls as the one in Rust, gives the same answers, and in most cases writes the same file.")
                 txt(mut v, "p", "", "So we can send the same requests to both and compare. We can put one in the place of the other. And when it fails, we can go back.")
                 txt(mut v, "p", "", "Where we saw a better way, as for the whiteboard and the messages, we made a new contract and say so.")
             }

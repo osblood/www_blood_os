@@ -1,6 +1,10 @@
 title: A network without a middle
 line: Two Heroes find each other, prove who they are, and call each other's services. No cloud, no VPN, no fixed address.
 apps: hmycelium,hrouter,hchat,hcommunicator,hfoundry
+today: Two people who want to work together both need an account at the same company. It sits in the middle of everything they do.
+here: Each Hero is a key, and calls the other one straight. The service of a friend looks like one on your own machine.
+proof: 0.26 ms | for a message to another Hero and back, on one machine
+gives: You share an app as you share a file. Nobody in the middle has to allow it.
 ---
 ```drawing
 draw-network.svg | Two Heroes over the mesh | The window of Ann opens a socket on her own machine. It does not know that Bob is far away.
@@ -30,6 +34,13 @@ No account anywhere, and no code in the whiteboard for it. Every service that we
 ## It is closed until you open it
 
 Knowing a key gives nothing. Bob must allow the key of Ann, and he says what for: one service, one domain, or one method. Two people can also pair with a password that works once, for which we use the handshake of the Noise protocol.
+
+## What you can do with it
+
+- **Open the whiteboard of a friend** in your own window, while it stays on their machine.
+- **Move your Hero** from a laptop to a server. Its key goes along, so your friends notice nothing.
+- **Let two companies work together** without one of them being a guest in the system of the other.
+- **Make an app that works between people**, without running a server for all of them.
 
 ## Measured
 

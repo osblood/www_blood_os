@@ -1,4 +1,4 @@
-title: The heart. Every call goes through here.
+title: Every call finds its way here.
 line: It knows each service, who asks, what they may do, and in which language they speak.
 shot: router-overview.webp
 alt: The overview of the router with 39 running services
@@ -30,6 +30,6 @@ row: 256 connections | 93 | 748
 
 At rest it holds 49 MB, where our Rust router holds 184 MB. It has 224 threads though, against 12. [All results](/results/) has the rest, and [a post](/blog/router/) tells how we measured.
 
-## What else lives in the heart
+## What else lives in the router
 
 A node of the network between Heroes. The encrypted secrets. Access for people and for other Heroes. The door to AI models, with a second model when the first is down. Signing keys. How all that works is on the page about [the router](/tech/router/).

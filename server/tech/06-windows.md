@@ -1,6 +1,10 @@
 title: Windows without a browser
 line: Drawn on the graphics card, as in a game. And a test can use them without a screen.
 apps: hnav,hboard
+today: Many apps are a website with a browser around it, and each brings a browser of its own. Nobody tests the window, because that takes a hand and a screen.
+here: Real windows, drawn on the graphics card. A test or an agent can use them without a screen.
+proof: 10 to 13 MB | for most windows, with everything in it
+gives: Apps that feel quick, and an agent that can check its own work by looking at it.
 ---
 ```drawing
 draw-window.svg | One window, on the screen or in memory | The same window for you, for a test and for an agent.
@@ -38,6 +42,12 @@ with Ui() as ui:
 ```
 
 An AI agent can do the same. That is how the pictures under [Apps](/apps/) were made: an agent opened the apps on a server without a screen, filled them with invented data, clicked through them, and looked at each picture.
+
+## What you can do with it
+
+- **Let an agent build a screen and look at it.** It clicks, sees what is wrong, and repairs it.
+- **Test every button at night**, on a server without a screen.
+- **Make tools as heavy as film, photo and 3D**, in the same way as a list of contacts. [We did](/apps/).
 
 ## What to know first
 

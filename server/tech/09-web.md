@@ -1,6 +1,10 @@
 title: A website without a web server
 line: How this page came to you, and why the app that made it has no port and never reads a file.
 apps: hproxy,hpub
+today: A small website needs a web server, a framework, a database, a cookie banner and a monthly update.
+here: This site is one app that keeps its pages in memory. It has no port, no cookies and no script of others.
+proof: 1 command | opens a site to the world, with a name
+gives: What is not there cannot break, leak or need an update.
 ---
 ```drawing
 draw-web.svg | The way of this page | Five apps on the way, and you do not notice them.
@@ -25,6 +29,12 @@ hproxy open bloodos.example.org www_blood_os
 ```
 
 That is the whole setup.
+
+## What you can do with it
+
+- **Put a site online from your own Hero**, and keep its text as plain files.
+- **Move it to another machine** without a visitor noticing.
+- **Show a book, a manual or an app** through the same door.
 
 ## Strict with the browser
 

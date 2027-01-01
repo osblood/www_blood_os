@@ -44,7 +44,7 @@ pub fn all_programs() -> Vec<Program> {
         Program { name: "hfilm", repo: "blood_film", group: CREATE, what: "A cutting room: timeline, colours, sound, and lists that other editors read.", state: "A port of FilmCraft. It works with stills and sound, and does not open or write video files yet." },
         Program { name: "hvideo", repo: "blood_video_director", group: CREATE, what: "A quick editor for short videos, with captions and 169 effects.", state: "A port of Concat. The exported file has no sound, titles or captions yet.", github: true }
         Program { name: "hmusic", repo: "blood_music", group: CREATE, what: "Describe a song, and get it with its score, its separate tracks and its cover.", state: "Without the large model it plays simple tones and does not sing words. The model runs on a Mac only.", github: true }
-        Program { name: "hrouter", repo: "blood_router", group: BASE, what: "The heart. It finds the service that you ask for, checks who asks, and passes the call on.", state: "Twelve months of development in Rust went into it, and now it is ported to Blood.", note: "Twelve months of development in Rust, now in Blood." },
+        Program { name: "hrouter", repo: "blood_router", group: BASE, what: "The way in for every call. It finds the service that you ask for, checks who asks, and passes the call on.", state: "Twelve months of development in Rust went into it, and now it is ported to Blood.", note: "Twelve months of development in Rust, now in Blood." },
         Program { name: "hmycelium", repo: "blood_mycelium", group: BASE, what: "One encrypted network over all your machines. Each gets an address that belongs to its key, and every app can use it.", state: "Years of development in Rust went into it, and it ran in production. Now it is ported to Blood. The version in Blood was tested on one machine so far.", note: "Years of development in Rust, now in Blood.", github: true },
         Program { name: "hproc", repo: "blood_proc", group: BASE, what: "Keeps the services running, does the jobs, and holds their logs.", state: "Nine months of development in Rust went into it, and now it is ported to Blood. All that a Hero needs is there, and the answers of both were compared.", note: "Nine months of development in Rust, now in Blood." },
         Program { name: "hproxy", repo: "blood_proxy", group: BASE, what: "The way in from the web. It gives a service a name, and lets visitors in.", state: "Twelve months of development in Rust went into it, and now it is ported to Blood. It serves this site and four others, with https. Renewing a certificate was only tried with the test service of Let's Encrypt.", note: "Twelve months of development in Rust, now in Blood." },
@@ -98,13 +98,13 @@ priv fn manual_link(mut v: web.View<()>, p: Program, s: str, class: str) {
 /// All apps as cards, each with its picture.
 pub fn programs(all: Vec<Article>) -> Vec<u8> {
     page("Apps: Blood OS", "Thirty-five apps in Blood, each with pictures, what it does, and how far it is.", "/apps/") { v =>
-        opening(mut v, Title { before: "Thirty-five apps, ", marked: "one heart", after: "." }, "Many of these we developed in Rust for a long time, and then we managed to port them to Blood. Each is one file with its server, its commands and its screens inside. Press on one to see it, and how far it is. The data in the pictures is invented, the apps are real.")
+        opening(mut v, Title { before: "Thirty-five apps, ", marked: "one Hero OS", after: "." }, "Together these apps are Hero OS: one place to work for people and agents, on a machine that is yours. Many of them we developed in Rust for a long time, and then we managed to port them to Blood. Each is one file with its server, its commands and its screens inside. Press on one to see it, and how far it is. The data in the pictures is invented, the apps are real.")
         v.section(class: "band") { v => v.div(class: "inner") { v =>
             v.div(class: "head stack") { v =>
                 txt(mut v, "h2", "", "Tested on Linux and macOS Apple Silicon")
                 txt(mut v, "p", "lead", "We build and test this early drop on Linux (x86_64) and macOS (Apple Silicon). Windows and mobile are not supported yet. Grab the 1-line installer or a direct package for Linux or Mac.")
             }
-            v.div(class: "acts") { v => to(mut v, "/start/", "btn main", "Get it for Linux or Mac") }
+            v.div(class: "acts") { v => to(mut v, "/start/", "btn main", "Get it for Linux or Mac"); to(mut v, "/hero-os/", "btn", "What is Hero OS?") }
         } }
         for g in [WORK, CREATE, BASE, MAKE] {
             v.section(class: "band") { v => v.div(class: "inner") { v =>
@@ -206,6 +206,42 @@ priv fn card(mut v: web.View<()>, p: Program, a: Article) {
     }; manual_link(mut v, p, "Manual ↗", "book") }
 }
 
+/// What Hero OS is, and all that is in it.
+pub fn hero_os(a: Article) -> Vec<u8> {
+    page("What is Hero OS?", a.line, "/hero-os/") { v =>
+        opening(mut v, Title { before: "All our apps together are ", marked: "Hero OS", after: "." }, a.line)
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head stack") { v =>
+                txt(mut v, "h2", "", "Everybody has a Hero. Heroes talk.")
+                txt(mut v, "p", "lead", "Each heart is a Hero: a being that works for one person, one family or one company. The threads between them are Mycelium, our network without a middle.")
+            }
+            alive(mut v)
+        } }
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head stack") { v =>
+                txt(mut v, "h2", "", "Mycelium: the living layer below all Heroes")
+                txt(mut v, "p", "lead", "In a forest the trees are connected below the ground, by the threads of a fungus. Nobody owns it, and it has no centre. Our Heroes stand on such a layer. It makes one place out of homes, phones, offices and data centres.")
+            }
+            layer(mut v)
+            steps(mut v, [
+                ("A Hero is its key", "On the internet you are where your cable is. Here you are who you are. Move from home to a train to a server, and your address stays."),
+                ("It finds the way", "Heroes near each other link directly. Others help to carry. When a link breaks, messages go another way, and you do not have to do anything."),
+                ("Sealed from Hero to Hero", "Who passes a message on cannot read it. There is no company in the middle that can look, stop it, or send a bill."),
+                ("Closed until you open it", "Knowing your key gives nobody anything. You say who may ask what: one app, one domain, or one single method."),
+            ])
+            v.div(class: "head stack below") { v =>
+                txt(mut v, "h3", "", "And then distance is gone")
+                txt(mut v, "p", "lead", "An app on the Hero of a friend looks like an app on yours. So messages, invitations, whiteboards and code go straight from one to the other. And each app that we add gets this on its first day, without a line of code for it.")
+            }
+            v.div(class: "numbers") { v => for n in ["2 seconds | until two Heroes on one network found each other by themselves", "0.26 ms | for a message there and back, on one machine", "81,195 | calls to an app of the other Hero, and none got lost", "0 | servers of ours that have to be up for two linked Heroes to talk"] { big(mut v, n) } }
+            txt(mut v, "p", "now", "It is built into the router, so there is nothing to install. These numbers are from one machine; between two that are far apart it is slower.")
+            v.div(class: "acts below") { v => to(mut v, "/tech/network/", "btn", "How the network works"); to(mut v, "/apps/hmycelium/", "btn", "Use it for all your programs") }
+        } }
+        v.section(class: "band") { v => v.div(class: "inner story") { v => body(mut v, a.text) } }
+        join(mut v)
+    }
+}
+
 /// The page of one app.
 pub fn program_page(all: Vec<Article>, tech: Vec<Article>, a: Article) -> Vec<u8> {
     let p = program_of(a.slug)
@@ -217,6 +253,7 @@ pub fn program_page(all: Vec<Article>, tech: Vec<Article>, a: Article) -> Vec<u8
                 txt(mut v, "p", "name", p.name)
                 txt(mut v, "h1", "", a.title)
                 txt(mut v, "p", "lead", a.line)
+                v.p(class: "part") { v => v.text("One of the apps of "); to(mut v, "/hero-os/", "", "Hero OS"); v.text(", which is all of them together.") }
                 // What nobody can get yet has only its manual.
                 v.div(class: "acts") { v =>
                     if p.public { to(mut v, "/start/", "btn main", "Try it") }

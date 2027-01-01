@@ -1,6 +1,10 @@
 title: Agents that ask first
 line: Assume that a model can be talked into anything. Then build it so that this does not matter.
 apps: hagent,hreflex
+today: An agent gets your keys and a friendly request to be careful. One bad web page can talk it into anything.
+here: Two walls of ordinary code stand around it, without any AI in them. What leaves waits for your yes.
+proof: 40 ways out | tried on each machine, and none works
+gives: You can give an agent real work, because you do not have to trust it blindly.
 ---
 ## The rule
 
@@ -36,6 +40,13 @@ On each machine we try forty ways to get out. None works. Without the walls thir
 ## Proof, not promises
 
 Models like to say "done". We do not ask. A change to code comes with a test that was bad before and is good after, on a clean copy. An exit code is a fact.
+
+## What you can do with it
+
+- **Let an agent read your mail, and not send any.** That is a right, and not a request.
+- **Say yes to exactly this letter.** When one word changes, the yes is gone.
+- **Let a coder work all night** in a room without your files, your keys or a network.
+- **See what it cost and why it did it**, line by line.
 
 ## What stays dangerous
 

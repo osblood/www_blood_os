@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" role="img" aria-label="Hero OS is all the apps together, on your own machine">
+<defs><marker id="r" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#ff4258"/></marker><marker id="d" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#c9c3bc"/></marker></defs>
+<rect width="960" height="560" fill="#0a0a0a"/>
+<rect x="20" y="20" width="290" height="62" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="34" y="46" font-size="15" fill="#f4f1ee" font-weight="600">You</text>
+<text x="34" y="69" font-size="13" fill="#c9c3bc">in windows</text>
+<rect x="335" y="20" width="290" height="62" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="349" y="46" font-size="15" fill="#f4f1ee" font-weight="600">Your agents</text>
+<text x="349" y="69" font-size="13" fill="#c9c3bc">they ask first</text>
+<rect x="650" y="20" width="290" height="62" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="664" y="46" font-size="15" fill="#f4f1ee" font-weight="600">Other Heroes</text>
+<text x="664" y="69" font-size="13" fill="#c9c3bc">friends, colleagues</text>
+<polyline points="165,82 165,128" fill="none" stroke="#ff4258" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="480,82 480,128" fill="none" stroke="#ff4258" stroke-width="2" marker-end="url(#r)"/>
+<polyline points="795,82 795,128" fill="none" stroke="#ff4258" stroke-width="2" marker-end="url(#r)"/>
+<rect x="20" y="130" width="920" height="330" rx="10" fill="none" stroke="#ff4258" stroke-width="2"/>
+<rect x="40" y="150" width="76" height="24" fill="#ff4258"/>
+<text x="48" y="167" font-size="14" fill="#0a0a0a" font-weight="600">HERO OS</text>
+<rect x="40" y="190" width="430" height="116" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="54" y="216" font-size="15" fill="#f4f1ee" font-weight="600">To work with</text>
+<text x="54" y="239" font-size="13" fill="#c9c3bc">mail, chat, calendar, contacts</text>
+<text x="54" y="259" font-size="13" fill="#c9c3bc">projects, boards, documents</text>
+<text x="54" y="279" font-size="13" fill="#c9c3bc">code, a whole company</text>
+<rect x="490" y="190" width="430" height="116" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="504" y="216" font-size="15" fill="#f4f1ee" font-weight="600">To create with</text>
+<text x="504" y="239" font-size="13" fill="#c9c3bc">photos, drawings, 3D</text>
+<text x="504" y="259" font-size="13" fill="#c9c3bc">film and video</text>
+<text x="504" y="279" font-size="13" fill="#c9c3bc">music</text>
+<rect x="40" y="324" width="430" height="116" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="54" y="350" font-size="15" fill="#f4f1ee" font-weight="600">Underneath</text>
+<text x="54" y="373" font-size="13" fill="#c9c3bc">the router, the network, the proxy</text>
+<text x="54" y="393" font-size="13" fill="#c9c3bc">data, search, flows, agents</text>
+<text x="54" y="413" font-size="13" fill="#c9c3bc">what keeps it all running</text>
+<rect x="490" y="324" width="430" height="116" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="504" y="350" font-size="15" fill="#f4f1ee" font-weight="600">To build with</text>
+<text x="504" y="373" font-size="13" fill="#c9c3bc">books from text</text>
+<text x="504" y="393" font-size="13" fill="#c9c3bc">services from a schema</text>
+<text x="504" y="413" font-size="13" fill="#c9c3bc">what installs and updates</text>
+<polyline points="480,460 480,484" fill="none" stroke="#ff4258" stroke-width="2" marker-end="url(#r)"/>
+<rect x="20" y="486" width="920" height="54" rx="6" fill="#161413" stroke="#3a3431" stroke-width="1.5"/>
+<text x="34" y="512" font-size="15" fill="#f4f1ee" font-weight="600">Your own machine: Linux or a Mac, at home or rented</text>
+</svg>

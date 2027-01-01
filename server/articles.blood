@@ -9,6 +9,8 @@ pub struct Article {
     pub shot: str = "", pub alt: str = ""
     /// Of an app: pages about technology. Of technology: apps.
     pub more: Vec<str> = []
+    /// Of technology: what goes wrong today, what we do, a number with what it counts, and what you have from it.
+    pub today: str = "", pub here: str = "", pub proof: str = "", pub gives: str = ""
 }
 
 /// `tech/02-network.md` is `network`: the number is only for the order.
@@ -30,6 +32,10 @@ pub fn article_of(name: str, text: str) -> Option<Article> {
             "line" => a.line = what
             "shot" => a.shot = what
             "alt" => a.alt = what
+            "today" => a.today = what
+            "here" => a.here = what
+            "proof" => a.proof = what
+            "gives" => a.gives = what
             "tech" | "apps" => a.more = [w.clone() for w in what.split(",")]
             _ => return .None
         }
@@ -136,15 +142,76 @@ pub fn onward(mut v: web.View<()>, base: str, slug: str, name: str) {
     } }
 }
 
+/// `7× less | than what`: the number large, and below it what it counts.
+pub fn big(mut v: web.View<()>, proof: str) {
+    let cut = proof.find(" | ") ?? proof.len()
+    v.div(class: "number") { v =>
+        txt(mut v, "strong", "", proof[0..cut].clone())
+        if cut < proof.len() { txt(mut v, "p", "", proof[cut + 3..proof.len()].clone()) }
+    }
+}
+
+priv fn told(mut v: web.View<()>, a: Article) {
+    v.el("dl") { v => for (name, line) in [("Today", a.today.clone()), ("Here", a.here.clone()), ("So", a.gives.clone())] { v.div { v => txt(mut v, "dt", "", name); txt(mut v, "dd", "", line) } } }
+}
+
+pub fn steps(mut v: web.View<()>, all: Vec<(str, str)>) {
+    v.el("ol", class: "told") { v => for (name, line) in all { v.li { v => txt(mut v, "h3", "", name); txt(mut v, "p", "", line) } } }
+}
+
 pub fn tech(all: Vec<Article>) -> Vec<u8> {
-    page("How it works: Blood OS", "The router, the network without a middle, flows that are compiled, one file for each app, and more.", "/tech/") { v =>
-        opening(mut v, Title { before: "What makes it ", marked: "tick", after: "." }, "Nine ideas under the hood, each on one page. No page asks that you can program, and each says what does not work.")
-        v.section(class: "band") { v => v.div(class: "inner") { v => v.div(class: "drawing") { v =>
-            picture(mut v, Picture { file: "draw-map.svg", alt: "Windows, agents, the web and other Heroes go through the router to the services", line: "The whole of it. You, an agent, a website and a friend all come in by the same door." })
-        } } }
-        v.section(class: "band") { v => v.div(class: "inner") { v => v.ul(class: "cards ideas") { v =>
-            for a in all { v.li { v => v.link("/tech/${a.slug}/") { v => txt(mut v, "h2", "", a.title); txt(mut v, "p", "", a.line) } } }
-        } } }
+    page("How it works: Blood OS", "Build one app, and get the rest for free: a network, rights, tools for agents, a client, documentation and a window.", "/tech/") { v =>
+        opening(mut v, Title { before: "Build one app. Get ", marked: "the rest", after: " for free." }, "Most of the work on an app is not the app. It is the login, the API, the sharing, the documentation, and now the tools for AI. We built that once, below all apps. That is why a small team could make thirty-five of them.")
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head stack") { v =>
+                txt(mut v, "h2", "", "You write two things. Six more appear.")
+                txt(mut v, "p", "lead", "Describe your data, and write what your app does with it. All that stands on the right is made from that, or is already there.")
+            }
+            free(mut v)
+        } }
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head stack") { v =>
+                txt(mut v, "h2", "", "Not slides. Numbers.")
+                txt(mut v, "p", "lead", "All of it runs, and we measured it on our own machines.")
+            }
+            v.div(class: "numbers") { v =>
+                for n in ["8,900 | methods on one Hero that an agent can use as a tool. Nobody wrote one of those tools by hand", "785,412 | answers of the router read one by one under load. None was wrong", "7,889 | methods the same in Rust and in Blood, so one can take the place of the other", "28 ms | to make a closed room in which an agent can run commands"] { big(mut v, n) }
+            }
+            v.div(class: "acts below") { v => to(mut v, "/results/", "btn", "All results, also the bad ones") }
+        } }
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head stack") { v =>
+                txt(mut v, "h2", "", "Nine ideas that change the rules")
+                txt(mut v, "p", "lead", "None of them is magic. Each takes away something that everybody got used to. Together they make another kind of computer.")
+            }
+            for a in all { v.link("/tech/${a.slug}/", class: "idea") { v =>
+                big(mut v, a.proof)
+                v.div { v => txt(mut v, "h3", "", a.title); told(mut v, a); txt(mut v, "span", "go", "How it works") }
+            } }
+        } }
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head stack") { v =>
+                txt(mut v, "h2", "", "One question, through all of it")
+                txt(mut v, "p", "lead", "\"Which customers did not pay yet? Write them a friendly letter.\" This is what we build it for. Each step is there today; the whole chain is early.")
+            }
+            steps(mut v, [
+                ("The agent looks around", "It asks the router what it can call. The schema of the business app tells it what an invoice is."),
+                ("It writes a flow", "The model never sees your customers. The compiler refuses what cannot work, before it runs."),
+                ("It asks you", "You see each letter as it will go out. One yes is for exactly that one."),
+                ("It is a tool now", "Next month the same flow finds who did not pay, without a model."),
+            ])
+            v.div(class: "drawing below") { v =>
+                picture(mut v, Picture { file: "draw-map.svg", alt: "Windows, agents, the web and other Heroes go through the router to the services", line: "You, an agent, a website and a friend all come in by the same door." })
+            }
+        } }
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head") { v => txt(mut v, "h2", "", "Why this could be for you") }
+            v.div(class: "who") { v =>
+                v.div { v => txt(mut v, "h3", "", "You make software"); txt(mut v, "p", "", "You skip the part that is the same each time. Your app speaks with thirty-five others on its first day, and agents can use it."); to(mut v, "/tech/schema/", "", "Start with a schema") }
+                v.div { v => txt(mut v, "h3", "", "You work with AI"); txt(mut v, "p", "", "You get agents with hands and with limits. They do not think twice about what they already know, and any model will do."); to(mut v, "/tech/agents/", "", "How agents stay in line") }
+                v.div { v => txt(mut v, "h3", "", "You run a company"); txt(mut v, "p", "", "Your data stays with you, in files that you can read without us. You can begin with one app, and leave when you like."); to(mut v, "/tech/storage/", "", "Where your data is") }
+            }
+        } }
         join(mut v)
     }
 }
@@ -157,6 +224,7 @@ pub fn tech_page(all: Vec<Article>, apps: Vec<Article>, a: Article) -> Vec<u8> {
             txt(mut v, "h1", "", a.title)
             txt(mut v, "p", "lead", a.line)
         } }
+        v.section(class: "band") { v => v.div(class: "inner case") { v => big(mut v, a.proof); told(mut v, a) } }
         v.section(class: "band") { v => v.div(class: "inner story") { v => body(mut v, a.text) } }
         v.section(class: "band") { v => v.div(class: "inner") { v => related(mut v, "See it at work", "/apps/", chosen(apps, a.more)) } }
         onward(mut v, "/tech/", next.slug, next.title)
@@ -166,6 +234,41 @@ pub fn tech_page(all: Vec<Article>, apps: Vec<Article>, a: Article) -> Vec<u8> {
 pub fn why(a: Article) -> Vec<u8> {
     page("Why we built this: Blood OS", a.line, "/why/") { v =>
         opening(mut v, Title { before: "Your computer should ", marked: "work for you", after: "." }, a.line)
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head stack") { v =>
+                txt(mut v, "h2", "", "Where is your life?")
+                txt(mut v, "p", "lead", "At five companies, and none talks to the others. Now an AI should help you, so it gets a key to everything, at a sixth. We think that this is upside down. Apps should come to your data, and so should the AI.")
+            }
+            life(mut v)
+        } }
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head stack") { v =>
+                txt(mut v, "h2", "", "So everybody gets a Hero")
+                v.p(class: "lead") { v => v.text("A Hero is a computer, or an account on one, that works for one person or one team. What runs on it is "); to(mut v, "/hero-os/", "", "Hero OS"); v.text(": all our apps together.") }
+            }
+            steps(mut v, [
+                ("It is yours", "It runs without a cloud account. Your data is in files that you can copy."),
+                ("All apps know each other", "One way to call, and one list of what can be done."),
+                ("Agents use the same door", "An agent can do what you allow, and nothing else."),
+                ("Heroes find each other", "Your calendar invites a friend, without a company in the middle."),
+            ])
+        } }
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head stack") { v =>
+                txt(mut v, "h2", "", "Why not take what was there?")
+                txt(mut v, "p", "lead", "We tried. There are good apps for each of these things. But each brings its own login, database and idea of who you are. After ten of them you are a system administrator. One idea all the way down did not exist. So we made it, for more than a year, in Rust.")
+            }
+            stacks(mut v)
+        } }
+        v.section(class: "band") { v => v.div(class: "inner") { v =>
+            v.div(class: "head stack") { v =>
+                txt(mut v, "h2", "", "Then came Blood")
+                v.p(class: "lead") { v => v.text("On a day in December we read about "); to(mut v, BLOOD, "", "Blood"); v.text(". A function says what it may touch. It says how it can fail. And it compiles in seconds. We were in love on day one, and asked one question: can we take a service out, put one in Blood in its place, and nobody notices?") }
+            }
+            swap(mut v)
+            v.div(class: "head stack below") { v => txt(mut v, "h3", "", "Yes."); txt(mut v, "p", "lead", "Blood apps now do work on our own machines that the ones in Rust did before.") }
+            v.div(class: "numbers") { v => for n in ["7,889 | methods compared. All were the same", "7× less | processor time for a small call through the router, at 64 connections", "24 MB | for the router. It was 141", "30 s | to build the router from nothing. It was ten minutes, for a larger program"] { big(mut v, n) } }
+        } }
         v.section(class: "band") { v => v.div(class: "inner story") { v => body(mut v, a.text) } }
         join(mut v)
     }

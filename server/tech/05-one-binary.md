@@ -1,6 +1,10 @@
 title: One app is one file
 line: Server, command line, schemas, screens and flows in a single file. Copy it, start it, done.
 apps: hplanner,hlab
+today: An app is a server, a website, a database, settings and a page that says how they fit together. One day they do not.
+here: All of it is in one file. Copy it, start it, done.
+proof: 24 MB | for the whole router. The one in Rust is 141 MB
+gives: No containers to stack and no manual to follow. An update is one file, and so is the way back.
 ---
 ```drawing
 draw-binary.svg | What goes into one app | No installer, no folder with a thousand files, no second download.
@@ -21,6 +25,12 @@ hplanner --stop
 ```
 
 All our apps know the same commands. Learn one, and you know them all.
+
+## What you can do with it
+
+- **Give somebody an app as a file.** They start it, and it has its screens, its commands and its documentation.
+- **Go back in a second.** The version of yesterday is a file too.
+- **Run a whole office on a small machine.** There is no runtime below and no browser inside.
 
 ## They are small
 

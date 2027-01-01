@@ -93,7 +93,7 @@ priv fn drop(mut v: web.View<()>) {
 }
 
 priv fn top(mut v: web.View<()>, here: str) {
-    let all: Vec<(str, str)> = [("/why/", "Why"), ("/status/", "Status"), ("/apps/", "Apps"), ("/tech/", "Tech"), ("/results/", "Results"), ("/blog/", "Blog"), (MANUAL, "Manual ↗"), ("/community/", "Community")]
+    let all: Vec<(str, str)> = [("/hero-os/", "Hero OS"), ("/why/", "Why"), ("/status/", "Status"), ("/apps/", "Apps"), ("/tech/", "Tech"), ("/results/", "Results"), ("/blog/", "Blog"), (MANUAL, "Manual ↗"), ("/community/", "Community")]
     v.header(class: "top") { v =>
         v.link("/", class: "brand") { v => drop(mut v); v.span { v => v.text("Blood OS") } }
         v.nav(label: "Main") { v =>
@@ -130,10 +130,11 @@ priv fn foot(mut v: web.View<()>) {
     v.footer(class: "foot") { v => v.div(class: "inner") { v =>
         v.div { v =>
             txt(mut v, "h2", "", "Blood OS")
+            v.p { v => to(mut v, "/hero-os/", "", "Hero OS"); v.text(" is all our apps together: one place to work for people and agents, on a machine that is yours. Blood OS is Hero OS in the language Blood.") }
             v.p { v => v.text("Made by the open-source team of "); to(mut v, "https://ourworld.tf", "", "OurWorld"); v.text(". Apache 2.0, copyright 2026 Incubaid NV, Belgium.") }
             v.p { v => v.text("Blood is made by Anomaly, and PoraUI by Porabuild. We are fans, and not part of either.") }
         }
-        links(mut v, "Here", [("/why/", "Why we built this"), ("/status/", "How far it is"), ("/apps/", "Apps"), ("/tech/", "How it works"), ("/results/", "Results"), ("/blog/", "Blog"), (MANUAL, "Manual, in a new tab"), ("/about/", "Who we are")])
+        links(mut v, "Here", [("/hero-os/", "What is Hero OS?"), ("/why/", "Why we built this"), ("/status/", "How far it is"), ("/apps/", "Apps"), ("/tech/", "How it works"), ("/results/", "Results"), ("/blog/", "Blog"), (MANUAL, "Manual, in a new tab"), ("/about/", "Who we are")])
         links(mut v, "Built with", [(BLOOD, "The language Blood"), ("https://porabuild.com/poraui", "PoraUI"), ("https://github.com/anomalyco/blood-web", "blood-web")])
         links(mut v, "Take part", [("/start/", "Start"), ("/community/", "Community"), (GITHUB, "All repos on GitHub"), ("$GITHUB/www_blood_os", "The code of this site")])
     } }

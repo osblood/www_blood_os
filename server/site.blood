@@ -49,7 +49,7 @@ pub fn build() -> Site needs { Pack } {
     for a in apps { s.add(page_of("/apps/${a.slug}/", html, program_page(apps, ideas, a))) }
     s.add(page_of("/tech/", html, tech(ideas)))
     for a in ideas { s.add(page_of("/tech/${a.slug}/", html, tech_page(ideas, apps, a))) }
-    for a in articles("words") { if a.slug == "why" { s.add(page_of("/why/", html, why(a))) } }
+    for a in articles("words") { if a.slug == "why" { s.add(page_of("/why/", html, why(a))) }; if a.slug == "hero-os" { s.add(page_of("/hero-os/", html, hero_os(a))) } }
     s.add(page_of("/status/", html, status()))
     s.add(page_of("/results/", html, results()))
     s.add(page_of("/start/", html, start()))

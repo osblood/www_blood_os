@@ -1,6 +1,10 @@
-title: One heart for all calls
+title: One door for all calls
 line: A service only does its work. Who asks, from where, and in which language is the job of the router.
 apps: hrouter,hproxy
+today: Every service builds its own login, web server, API and documentation. Twenty times the same work, and twenty times a bit wrong.
+here: One router does it for all. A service has one socket and does its work.
+proof: 7× less | processor time for a small call than our own Rust router, at 64 connections
+gives: You write what is special about your app. All the rest is there on the first day.
 ---
 ```drawing
 draw-call.svg | How a call travels to a service | Apps go straight to the service. All others go through the router.
@@ -40,6 +44,13 @@ An agent goes in by the same door as you. There is no back door for it.
 ## Models are a service too
 
 Chat with a model goes through the router as well. The keys stay there, encrypted. When a provider is down, it takes the next one. A service asks for "a good writer" or "a cheap one", and you decide in one place which model that is.
+
+## What you can do with it
+
+- **Write a service on Monday, and let an agent use it on Monday.** Its methods are tools at once. You write no plugin.
+- **Change your AI provider for everything in one place.** No app holds a key, so no app has to change.
+- **Give a colleague one method, and not the whole app.** The right is on the call, and not on a login page.
+- **Call it from a script** in Python or JavaScript, with a client that was made for you.
 
 ## How fast is it?
 

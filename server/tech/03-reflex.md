@@ -1,6 +1,10 @@
 title: Intelligence that you compile
 line: Let a model think once, check what it wrote, and then run it without a model. That is Reflex.
 apps: hreflex,hagent
+today: An AI agent thinks again at each step. The same job costs the same money every day, and goes another way every time.
+here: A model writes a small program once. A compiler checks it, and after that it runs without a model.
+proof: 6,745 | flows finished in sixteen minutes of heavy load. The Rust one did 1,414
+gives: The first time you pay for thinking. After that you have a tool.
 ---
 ```drawing
 draw-reflex.svg | From a sentence to a run | A model takes part the first time. After that it is not needed.
@@ -57,6 +61,13 @@ reflex-runs.webp | The list of runs | Each run, with what each step did. They ar
 A flow that worked can be saved, with names for what changes: a date, a customer. From then on it runs with new values and no model at all. The hundredth time costs almost nothing.
 
 It can also find by itself that a new question fits an old flow. That part is a setting, and it is off here: we have not used it enough to praise it.
+
+## What you can do with it
+
+- **Every Monday: who did not pay?** You ask it once. Then it is a flow, and it runs by itself.
+- **Let a model work with private data that it never sees.** It gets the list of methods, and not the rows.
+- **Read what an agent will do before it does it.** A flow is a page of text, and not a mystery.
+- **Keep what you learned.** A company collects flows as it collects knowledge.
 
 ## Is Blood good at this?
 

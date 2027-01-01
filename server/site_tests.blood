@@ -23,7 +23,7 @@ priv fn all_after(text: str, before: str) -> Vec<str> {
 test "every page is there, and every link and file in it" {
     provide { Pack } {
         let s = build()
-        for path in ["/", "/apps/", "/results/", "/start/", "/community/", "/about/", "/blog/", "/blog/day-one/", "/blog/router/", "/blog/sixteen-minutes/", "/blog/speed-busy-machine/", "/why/", "/status/", "/tech/", "/tech/network/", "/tech/reflex/", "/apps/hnav/", "/apps/hoschema/"] {
+        for path in ["/", "/apps/", "/results/", "/start/", "/community/", "/about/", "/blog/", "/blog/day-one/", "/blog/router/", "/blog/sixteen-minutes/", "/blog/speed-busy-machine/", "/why/", "/hero-os/", "/status/", "/tech/", "/tech/network/", "/tech/reflex/", "/apps/hnav/", "/apps/hoschema/"] {
             let r = answer(s, ask(path, []))
             assert r.status == 200
             assert head(r, "content-type") == "text/html; charset=utf-8"
@@ -238,5 +238,20 @@ test "navigation CTA, lightbox script, centered blog, and GitHub mirror links" {
         assert start_html.contains("heroblood") && start_html.contains("bloodos")
         assert start_html.contains("Right-click -&gt; Open") || start_html.contains("Right-click -> Open")
         assert start_html.contains("Phonon 31M") && start_html.contains("Standard") && start_html.contains("Lite")
+    }
+}
+
+test "Hero OS is in the heart, has a page, and is explained on every page" {
+    provide { Pack } {
+        let s = build()
+        let first = body_str(answer(s, ask("/", [])))
+        assert first.contains("data-spot=\"hero-os\"") && first.contains("data-spot=\"hrouter\"")
+        let whole = body_str(answer(s, ask("/hero-os/", [])))
+        assert whole.contains("Heroes talk") && whole.contains("href=\"/apps/\"")
+        for a in articles("tech") { assert !a.today.is_empty() && !a.here.is_empty() && !a.gives.is_empty() && a.proof.contains(" | ") }
+        for (path, p) in s.pages.entries() {
+            if !p.kind.starts_with("text/html") || p.book { continue }
+            if !std.text.from_utf8_lossy(p.plain).contains("is all our apps together") { assert path == "" }
+        }
     }
 }

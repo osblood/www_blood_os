@@ -1,0 +1,284 @@
+/// The living drawings on the page of Hero OS: Heroes as beings that talk with each other. Three scenes, one at a time.
+/// All that moves is in site.css, and stands still for who asked for that. So no two balloons of a scene may overlap.
+namespace www
+
+priv struct Scene { priv id: str, priv tab: str, priv says: str, priv state: str, priv steps: Vec<(str, str)> }
+
+priv fn scenes() -> Vec<Scene> {
+    [
+        Scene {
+            id: "talk", tab: "Heroes talk", says: "Ann's Hero asks the Heroes of Bob and of a bakery about Friday, over a living network. Kim's Hero sleeps."
+            state: "Heroes send each other messages, mail, invitations and code today. That they arrange a whole evening by themselves is where we go."
+            steps: [
+                ("Ann asks her own Hero", "Not a company, and not a website. She says what she wants, once."),
+                ("It knows whom to ask", "It calls the Hero of Bob and the one of the bakery. Each has a key of its own, and that key is its address."),
+                ("Each answers for its person", "Bob's Hero says what Ann may know: he is free. Not why, and not what else he does."),
+                ("Ann decides", "Her Hero comes back with a plan. Kim's laptop is closed, so Kim hears it later."),
+            ]
+        }
+        Scene {
+            id: "pull", tab: "It pulls in your old accounts", says: "Gmail, WhatsApp and Telegram flow into your Hero, which puts them in one place for you and your agent."
+            state: "Coming soon. Gmail and Telegram are written in Blood and pass their tests, and must still be tried with real accounts. WhatsApp comes after them."
+            steps: [
+                ("You connect an account once", "Gmail, WhatsApp, Telegram. Your friends change nothing, and do not need a Hero."),
+                ("Your Hero fetches what is new", "It is always on, also when your laptop is closed. That is why many will want a hosted one."),
+                ("It all lands in one place", "Letters in hmail, chats in hchat, people in hcontacts. Kept by your Hero, and not only by three companies."),
+                ("Your agent can help", "It reads all of it, says what needs you, and writes a draft. You press send."),
+            ]
+        }
+        Scene {
+            id: "agent", tab: "Your agent lives in it", says: "An agent in your Hero uses any model and all your apps, and asks you before it sends something."
+            state: "Early. On one Hero agents read, write and ask today."
+            steps: [
+                ("You say what you need", "In your own words, by typing or by voice."),
+                ("It thinks with the model that you choose", "One on your own machine, or one of any company. Change it in one place. Your data and your agent stay."),
+                ("It works with your apps", "The same ones that you use: mail, calendar, documents, books. It can do what you allow, and nothing else."),
+                ("It asks, and it learns", "Before something leaves, you see exactly what. What it did once can become a flow that runs again without a model."),
+            ]
+        }
+    ]
+}
+
+priv fn path(mut v: web.View<()>, class: str, d: str) { v.el("path", class: class) { v => v.attr("d", d) } }
+
+priv fn says(mut v: web.View<()>, class: str, x: i64, y: i64, s: str) {
+    v.el("text", class: class) { v => v.attr("x", "$x"); v.attr("y", "$y"); v.text(s) }
+}
+
+/// A thread of the network, with what travels over it.
+priv fn thread(mut v: web.View<()>, d: str, back: bool) { path(mut v, "vein", d); path(mut v, if back { "flow back" } else { "flow" }, d) }
+
+/// A Hero: a heart with a face. `size` in hundredths.
+priv fn being(mut v: web.View<()>, x: i64, y: i64, size: u64, name: str, place: str, asleep: bool) {
+    v.el("g") { v =>
+        v.attr("transform", "translate($x $y) scale(${size / 100}.${size % 100 / 10})")
+        v.el("g", class: if asleep { "being asleep" } else { "being" }) { v =>
+            path(mut v, "skin", "M0 42C-23 22 -46 6 -46 -18C-46 -35 -33 -45 -20 -45C-10 -45 -3 -40 0 -31C3 -40 10 -45 20 -45C33 -45 46 -35 46 -18C46 6 23 22 0 42Z")
+            if asleep { path(mut v, "line", "M-22 -13q6 5 12 0M10 -13q6 5 12 0M-4 6h8") } else {
+                for at in ["-16", "16"] { v.el("circle", class: "eye") { v => v.attr("cx", at); v.attr("cy", "-13"); v.attr("r", "4.6") } }
+                path(mut v, "line", "M-10 3q10 9 20 0")
+            }
+        }
+    }
+    let below = y + (62 * size / 100).to_i64()
+    says(mut v, "who-is", x, below, name)
+    says(mut v, "where-is", x, below + 20, place)
+}
+
+/// What one says. `turn`: when in the round of four it is heard.
+priv fn balloon(mut v: web.View<()>, turn: u64, x: i64, y: i64, w: u64, lines: Vec<str>) {
+    let class = "balloon turn$turn"
+    v.el("g", class: class.clone()) { v =>
+        v.el("rect") { v => v.attr("x", "$x"); v.attr("y", "$y"); v.attr("width", "$w"); v.attr("height", "${16 + lines.len() * 22}"); v.attr("rx", "12") }
+        let at = y + 24
+        for l in lines { says(mut v, "", x + 14, at, l); at += 22 }
+    }
+}
+
+priv fn thing(mut v: web.View<()>, x: i64, y: i64, name: str, line: str) {
+    v.el("g", class: "thing") { v =>
+        v.el("rect") { v => v.attr("x", "$x"); v.attr("y", "$y"); v.attr("width", "196"); v.attr("height", "66"); v.attr("rx", "8") }
+        says(mut v, "name", x + 14, y + 27, name)
+        says(mut v, "", x + 14, y + 49, line)
+    }
+}
+
+priv fn talk(mut v: web.View<()>) {
+    for d in ["M150 220C260 90 330 200 470 120", "M200 300C330 350 380 260 470 320S560 260 600 250", "M540 210C600 160 620 270 690 250", "M330 190C360 260 420 250 452 300", "M640 160C660 220 620 260 650 330", "M560 400C620 380 640 340 700 350"] { path(mut v, "hair", d) }
+    thread(mut v, "M226 232C330 140 420 262 520 190S700 120 754 152", false)
+    thread(mut v, "M226 244C340 214 430 150 540 214S690 190 754 168", true)
+    thread(mut v, "M224 258C320 330 420 250 530 318S670 392 714 386", false)
+    thread(mut v, "M220 266C330 292 450 356 560 330S660 360 714 376", true)
+    thread(mut v, "M846 170C905 230 890 320 806 376", false)
+    path(mut v, "vein", "M206 284C270 380 350 390 424 416")
+    path(mut v, "vein", "M516 424C590 446 650 424 716 398")
+    for (x, y) in [("331", "190"), ("452", "210"), ("540", "203"), ("640", "160"), ("452", "300"), ("560", "330"), ("650", "357"), ("315", "381"), ("600", "440")] { v.el("circle", class: "knot") { v => v.attr("cx", x); v.attr("cy", y); v.attr("r", "5") } }
+    being(mut v, 180, 246, 110, "Ann's Hero", "a small box at home", false)
+    being(mut v, 800, 158, 100, "Bob's Hero", "hosted", false)
+    being(mut v, 760, 388, 100, "The bakery's Hero", "a rented server", false)
+    being(mut v, 470, 424, 90, "Kim's Hero", "a laptop, closed now", true)
+    balloon(mut v, 1, 40, 104, 250, ["Dinner on Friday.", "Who can come?"])
+    balloon(mut v, 2, 700, 34, 210, ["Bob is free from 7."])
+    balloon(mut v, 3, 822, 372, 168, ["One cake, ready", "on Friday at 5."])
+    balloon(mut v, 4, 24, 364, 236, ["Ann, this is the plan.", "Shall I send it?"])
+}
+
+priv fn pull(mut v: web.View<()>) {
+    thread(mut v, "M236 103C330 100 330 210 428 222", false)
+    thread(mut v, "M236 243C310 260 350 230 424 240", false)
+    thread(mut v, "M236 383C330 390 330 280 430 262", false)
+    thread(mut v, "M576 222C660 200 680 110 764 103", false)
+    thread(mut v, "M580 240C650 250 690 236 764 243", false)
+    thread(mut v, "M572 262C660 290 680 390 764 383", true)
+    thing(mut v, 40, 70, "Gmail", "your letters")
+    thing(mut v, 40, 210, "WhatsApp", "your chats")
+    thing(mut v, 40, 350, "Telegram", "your groups")
+    thing(mut v, 764, 70, "hmail", "all letters")
+    thing(mut v, 764, 210, "hchat", "all chats")
+    thing(mut v, 764, 350, "Your agent", "reads, and helps")
+    being(mut v, 502, 240, 170, "Your Hero", "hosted or at home, always on", false)
+    balloon(mut v, 1, 268, 40, 200, ["Something new?"])
+    balloon(mut v, 2, 530, 40, 200, ["I put it together."])
+    balloon(mut v, 3, 300, 420, 190, ["Two need you today."])
+    balloon(mut v, 4, 540, 420, 226, ["Here is a draft. Send it?"])
+}
+
+priv fn agent(mut v: web.View<()>) {
+    thread(mut v, "M236 103C330 100 330 210 428 222", true)
+    thread(mut v, "M236 243C310 260 350 230 424 240", true)
+    path(mut v, "vein", "M236 383C330 390 330 280 430 262")
+    thread(mut v, "M576 222C660 200 680 110 764 103", false)
+    thread(mut v, "M580 240C650 250 690 236 764 243", true)
+    thread(mut v, "M572 262C660 290 680 390 764 383", false)
+    thing(mut v, 40, 70, "A model at home", "on your own machine")
+    thing(mut v, 40, 210, "A model far away", "of any company")
+    thing(mut v, 40, 350, "A better one", "tomorrow: just change it")
+    thing(mut v, 764, 70, "Mail, chat", "what people say")
+    thing(mut v, 764, 210, "Calendar, plans", "what has to be done")
+    thing(mut v, 764, 350, "Documents, books", "what you know")
+    being(mut v, 502, 240, 170, "Your Hero", "with your agent in it", false)
+    balloon(mut v, 1, 262, 40, 216, ["Ask the choir who comes."])
+    balloon(mut v, 2, 520, 40, 216, ["I wrote a letter."])
+    balloon(mut v, 3, 268, 420, 224, ["Send exactly this?"])
+    balloon(mut v, 4, 540, 420, 190, ["Yes, do it."])
+}
+
+pub fn alive(mut v: web.View<()>) {
+    v.div(class: "scenes", role: "tablist", label: "Heroes at work") { v =>
+        for s in scenes() {
+            v.el("button", class: "btn") { v => v.attr("type", "button"); v.tap(.Tab { group: "alive", panel: s.id.clone(), selected: s.id == "talk" }); v.text(s.tab) }
+        }
+    }
+    for s in scenes() {
+        v.div(class: "scene", role: "tabpanel", hidden: s.id != "talk") { v =>
+            v.attr("data-bw-panel-group", "alive")
+            v.attr("data-bw-panel-id", s.id)
+            v.div(class: "stage") { v =>
+                v.el("svg", role: "img", label: s.says) { v =>
+                    v.attr("viewBox", "0 0 1000 520")
+                    if s.id == "talk" { talk(mut v) } else if s.id == "pull" { pull(mut v) } else { agent(mut v) }
+                }
+            }
+            v.el("ol", class: "told") { v => for (name, line) in s.steps { v.li { v => txt(mut v, "h3", "", name); txt(mut v, "p", "", line) } } }
+            txt(mut v, "p", "now", s.state)
+        }
+    }
+}
+
+/// On the page of the technology: two things go in, six come out.
+pub fn free(mut v: web.View<()>) {
+    v.div(class: "stage") { v => v.el("svg", role: "img", label: "A schema and your own code make a service. From it come tools for agents, clients, rights, a place on the network, a window, and documentation.") { v =>
+        v.attr("viewBox", "0 0 1000 540")
+        thread(mut v, "M236 193C320 193 350 240 424 254", false)
+        thread(mut v, "M236 347C320 347 350 300 424 284", false)
+        let all: Vec<(i64, str, str)> = [(24, "Tools for agents", "every method, at once"), (110, "Clients", "Python and JavaScript"), (196, "Who may do what", "asked at each call"), (282, "The network", "friends can use it too"), (368, "A window", "on any Hero that may"), (454, "Documentation", "never out of date")]
+        for (y, name, line) in all {
+            let at = y + 33
+            let bend = 254 + (y - 24) / 14
+            let d = "M580 ${bend}C670 $bend 670 $at 764 $at"
+            thread(mut v, d, false)
+            thing(mut v, 764, y, name, line)
+        }
+        thing(mut v, 40, 160, "1. A schema", "what your data is")
+        thing(mut v, 40, 314, "2. Your code", "what your app does")
+        being(mut v, 502, 262, 170, "Your app", "one file", false)
+        says(mut v, "name", 40, 130, "You write")
+        says(mut v, "name", 560, 50, "You get")
+    } }
+}
+
+/// A block with one or two lines in its middle. `class` says whose it is: `block`, `block mine` or `block old`.
+priv fn block_of(mut v: web.View<()>, class: str, x: i64, y: i64, w: i64, h: i64, name: str, line: str) {
+    v.el("g", class: class) { v =>
+        v.el("rect") { v => v.attr("x", "$x"); v.attr("y", "$y"); v.attr("width", "$w"); v.attr("height", "$h"); v.attr("rx", "7") }
+        let mid = x + w / 2
+        if line.is_empty() { says(mut v, "", mid, y + h / 2 + 5, name) } else { says(mut v, "", mid, y + h / 2 - 3, name); says(mut v, "under", mid, y + h / 2 + 15, line) }
+    }
+}
+
+/// A wide drawing that says in words what is on it.
+priv fn stage(mut v: web.View<()>, size: str, label: str, inside: (mut web.View<()>) -> ()) {
+    v.div(class: "stage") { v => v.el("svg", role: "img", label: label) { v => v.attr("viewBox", size); inside(mut v) } }
+}
+
+/// Mycelium as the layer between the Heroes and whatever carries them.
+pub fn layer(mut v: web.View<()>) {
+    stage(mut v, "0 0 1000 600", "Four Heroes stand on one living layer, Mycelium. Below it are home Wi-Fi, a phone network, a data centre and an office. One link broke, and the messages take another way.") { v =>
+        v.el("rect", class: "soil") { v => v.attr("x", "20"); v.attr("y", "222"); v.attr("width", "960"); v.attr("height", "196"); v.attr("rx", "26") }
+        for d in ["M40 300C160 250 240 380 380 330S600 250 720 340S900 380 960 300", "M60 380C200 330 300 300 420 370S700 400 940 350", "M120 260C260 300 340 250 480 270S760 300 900 250", "M210 400C260 340 330 360 350 290", "M620 400C640 340 600 320 660 260", "M800 400C790 350 850 330 830 270"] { path(mut v, "hair", d) }
+        thread(mut v, "M140 190C140 262 200 284 262 290S330 352 412 356S540 330 622 334S700 290 760 284S860 262 860 190", false)
+        thread(mut v, "M380 190C380 246 340 262 262 290", true)
+        thread(mut v, "M620 190C620 240 690 262 760 284", false)
+        path(mut v, "broken", "M262 290C400 262 620 262 760 284")
+        says(mut v, "cross", 511, 276, "×")
+        says(mut v, "where-is", 511, 304, "a link broke: they go another way")
+        for (x, y) in [("262", "290"), ("412", "356"), ("622", "334"), ("760", "284"), ("140", "350"), ("880", "350")] { v.el("circle", class: "knot") { v => v.attr("cx", x); v.attr("cy", y); v.attr("r", "7") } }
+        says(mut v, "layer-name", 500, 402, "MYCELIUM")
+        let all: Vec<(i64, str, str)> = [(40, "Wi-Fi at home", "behind the box of a provider"), (280, "A phone network", "another address each hour"), (520, "A data centre", "a server that you rent"), (760, "An office", "behind a firewall")]
+        for (x, name, line) in all {
+            let mid = x + 100
+            path(mut v, "broken calm", "M$mid 418V490")
+            block_of(mut v, "block old", x, 490, 200, 66, name, line)
+        }
+        being(mut v, 140, 96, 100, "Your Hero", "at home", false)
+        being(mut v, 380, 96, 100, "Hero of a friend", "on a laptop", false)
+        being(mut v, 620, 96, 100, "Hero of a shop", "hosted", false)
+        being(mut v, 860, 96, 100, "Hero of your work", "in the office", false)
+    }
+}
+
+/// Why: a life in pieces, and the same life in one place.
+pub fn life(mut v: web.View<()>) {
+    stage(mut v, "0 0 1000 460", "Today your mail, chats, plans, papers, photos and AI are at six companies. With a Hero all six are in one place that is yours.") { v =>
+        says(mut v, "name", 30, 38, "Today: in pieces")
+        says(mut v, "name", 530, 38, "With a Hero: in one place")
+        path(mut v, "broken calm", "M500 20V440")
+        let parts: Vec<(i64, bool, str)> = [(75, false, "Your mail"), (75, true, "Your chats"), (205, false, "Your plans"), (205, true, "Your papers"), (335, false, "Your photos"), (335, true, "Your AI")]
+        for (y, right, name) in parts {
+            let at = y + 28
+            let a: i64 = if right { 340 } else { 20 }
+            let b: i64 = a + 500
+            path(mut v, "broken calm", if right { "M262 236L340 $at" } else { "M218 236L160 $at" })
+            thread(mut v, if right { "M830 222C840 222 820 $at 840 $at" } else { "M660 ${at}C680 $at 660 222 670 222" }, !right)
+            block_of(mut v, "block old", a, y, 140, 56, name, if name == "Your AI" { "has a key to all" } else { "a login, a price" })
+            block_of(mut v, "block", b, y, 140, 56, name, "yours")
+        }
+        v.el("g", class: "person") { v => path(mut v, "", "M240 196a22 22 0 1 0 .1 0ZM196 300c0-62 88-62 88 0Z") }
+        says(mut v, "where-is", 240, 326, "you, in between")
+        being(mut v, 750, 214, 170, "Your Hero", "", false)
+    }
+}
+
+/// Why: what ten apps do ten times, done once.
+pub fn stacks(mut v: web.View<()>) {
+    stage(mut v, "0 0 1000 420", "On the left six apps that each have their own login, database, web server, users and API. On the right six apps on one shared ground.") { v =>
+        says(mut v, "name", 30, 38, "What there was: each app brings everything")
+        says(mut v, "name", 530, 38, "What we wanted: one ground below all")
+        let apps = ["Mail", "Plans", "Files", "Books", "Code", "Chat"]
+        for i in 0..6 {
+            let x = (i * 74).to_i64()
+            block_of(mut v, "block mine", 30 + x, 64, 68, 54, apps[i].clone(), "")
+            block_of(mut v, "block mine", 530 + x, 64, 68, 54, apps[i].clone(), "")
+            let y: i64 = 124
+            for own in ["Login", "Users", "Data", "Web", "API"] { block_of(mut v, "block old", 30 + x, y, 68, 46, own, ""); y += 52 }
+        }
+        let y: i64 = 124
+        for one in ["One door, and one way to call", "One answer to: who are you?", "One way to keep data, in your files", "One description, for people and for AI", "One network between all Heroes"] { block_of(mut v, "block", 530, y, 438, 46, one, ""); y += 52 }
+        says(mut v, "", 30, 408, "30 parts to keep alive")
+        says(mut v, "", 530, 408, "5 parts, and each new app is only the app")
+    }
+}
+
+/// Why: the question that we asked Blood.
+pub fn swap(mut v: web.View<()>) {
+    stage(mut v, "0 0 1000 300", "The same question goes to a service in Rust and to one in Blood, and the two answers are compared.") { v =>
+        path(mut v, "broken calm", "M236 143C320 143 320 83 402 83")
+        thread(mut v, "M236 157C320 157 320 217 402 217", false)
+        path(mut v, "broken calm", "M598 83C680 83 680 143 764 143")
+        thread(mut v, "M598 217C680 217 680 157 764 157", false)
+        thing(mut v, 40, 117, "A question", "of a window, or an agent")
+        block_of(mut v, "block old", 402, 50, 196, 66, "The service in Rust", "goes out")
+        block_of(mut v, "block mine", 402, 184, 196, 66, "The service in Blood", "comes in")
+        thing(mut v, 764, 117, "The same answer", "and nobody notices")
+    }
+}

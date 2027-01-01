@@ -27,7 +27,7 @@ Most of your friends do not have a Hero. So this service will also talk to where
 | **Telegram** | your chats, in `hchat` |
 | **WhatsApp** | your chats, in `hchat` |
 
-**None of these four works in Blood today.** Our older service in Rust has bridges for mail, Telegram and WhatsApp. We bring them over to this one.
+**You cannot use these four yet.** Gmail and Telegram are written in Blood and pass their tests, and must still be tried with real accounts. WhatsApp and other mail still have to be brought over from our older service in Rust.
 
 And to be honest about it: what you send through Gmail, Telegram or WhatsApp goes through those companies, as it does now. Only from Hero to Hero is there nobody in the middle.
 
