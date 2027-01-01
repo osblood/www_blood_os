@@ -9,7 +9,7 @@ tech: storage,windows
 ```bash
 hdocs init my_book
 hdocs build my_book -f ebook,pdf --open
-hdocs_ui my_book
+hnav --books my_book --alone
 ```
 
 The last one opens the book in a window, with search, bookmarks and how far you read. The picture above is [our manual](https://publisher.twin.tf/osblood/blood-os/) in it.

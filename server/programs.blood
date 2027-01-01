@@ -79,7 +79,9 @@ pub fn program_of(name: str) -> Program {
 /// Where our build master puts each app after every good build, for Linux and for the Mac.
 pub const BUILDS: str = "https://builds.twin.tf"
 /// These have a window in a file of its own, with _ui behind the name.
-priv const WINDOWS: [str; 15] = ["hbiz", "hboard", "hcad", "hcode", "hdocs", "hfilm", "hfoundry", "hfreeflow", "hlab", "hmusic", "hphoto", "hplanner", "hvector", "hvideo", "hvoice"]
+priv const WINDOWS: [str; 9] = ["hboard", "hcad", "hfilm", "hfreeflow", "hmusic", "hphoto", "hvector", "hvideo", "hvoice"]
+/// The window of these is drawn by hnav.
+priv const IN_NAVIGATOR: [str; 6] = ["hbiz", "hcode", "hdocs", "hfoundry", "hlab", "hplanner"]
 
 /// The line that installs these apps.
 pub fn get_line(names: str) -> str { "curl -fsSL $BUILDS/latest/install.sh | sh -s -- $names" }
@@ -89,6 +91,7 @@ pub fn files_of(p: Program) -> str {
     // Their builds do not go well there yet.
     for n in NOT_BUILT { if n == p.name { return "" } }
     for n in WINDOWS { if n == p.name { return "${p.name} ${p.name}_ui" } }
+    for n in IN_NAVIGATOR { if n == p.name { return "${p.name} hnav" } }
     p.name.clone()
 }
 priv const NOT_BUILT: [str; 1] = ["bloodscript"]

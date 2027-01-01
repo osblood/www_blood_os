@@ -267,7 +267,7 @@ test "every app says how to install it, and the new ones do not show their code"
             assert !own.contains("See the code") && !own.contains("github.com/osblood/${p.repo}") && !own.contains("blood_code/${p.repo}")
             assert manual_of(p) == "$site$book/"
         }
-        assert files_of(program_of("hplanner")) == "hplanner hplanner_ui" && files_of(program_of("hledger")) == "hledger" && files_of(program_of("bloodscript")) == ""
+        assert files_of(program_of("hplanner")) == "hplanner hnav" && files_of(program_of("hboard")) == "hboard hboard_ui" && files_of(program_of("hledger")) == "hledger" && files_of(program_of("bloodscript")) == ""
         assert body_str(answer(s, ask("/apps/hledger/", []))).contains("installs it on Linux or a Mac")
     }
 }

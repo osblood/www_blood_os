@@ -109,7 +109,7 @@ pub fn start() -> Vec<u8> {
             v.el("ol", class: "steps") { v =>
                 step(mut v, "Get the Navigator", "It is the window to all the rest. The line sees which computer you have, and checks each file by its checksum.", "${get_line("hnav")}\nexport PATH=$$HOME/hero/bin:$$PATH\nhnav")
                 step(mut v, "Or get the usual set", "hlab brings mail, chat, projects, documents, whiteboards and what they stand on, and starts them.", "${get_line("hlab")}\n~/hero/bin/hlab service workstation --download")
-                step(mut v, "Or only what you want", "Without a name it says what there is. With names it gets those.", "curl -fsSL $BUILDS/latest/install.sh | sh\n${get_line("hmeet hplanner hplanner_ui")}")
+                step(mut v, "Or only what you want", "Without a name it says what there is. With names it gets those.", "curl -fsSL $BUILDS/latest/install.sh | sh\n${get_line("hmeet hplanner hnav")}")
             }
             v.ul(class: "list") { v =>
                 point(mut v, Item {
@@ -138,7 +138,7 @@ pub fn start() -> Vec<u8> {
                 })
                 point(mut v, Item {
                     name: "One app at a time"
-                    line: "The page of each app has its own line. Some are two files: the service, and a window with _ui behind its name."
+                    line: "The page of each app has its own line. Some are two files: the service, and its window. That is a file with _ui behind its name, or hnav, which draws the screens of many services."
                     href: "/apps/"
                     link: "All apps"
                 })
