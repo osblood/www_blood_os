@@ -219,7 +219,7 @@ pub fn about_us() -> Vec<u8> {
         v.section(class: "band") { v => v.div(class: "inner two top-line") { v =>
             txt(mut v, "h2", "", "Why in the open")
             v.div(class: "prose") { v =>
-                txt(mut v, "p", "", "If your work and your data live on software, you should be able to read it, change it and keep it. So the code is open, and so are the results that we are not proud of.")
+                txt(mut v, "p", "", "If your work and your data live on software, you should be able to read it, change it and keep it. So almost all code is open, and so are the results that we are not proud of.")
                 txt(mut v, "p", "", "Blood OS is an experiment of our team. It is not a product that you can buy, and Hero OS in Rust goes on.")
                 v.p { v => v.text("The copyright is with Incubaid NV, Belgium, whose work goes on in OurWorld. More about all of us is on "); to(mut v, "https://ourworld.tf", "", "ourworld.tf"); v.text(".") }
             }

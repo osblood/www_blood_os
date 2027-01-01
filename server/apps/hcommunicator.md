@@ -23,11 +23,11 @@ Most of your friends do not have a Hero. So this service will also talk to where
 | | |
 |---|---|
 | **Internet mail** | any address, with the mailbox that you have |
-| **Gmail** | your letters from Google, in `hmail` |
-| **Telegram** | your chats, in `hchat` |
-| **WhatsApp** | your chats, in `hchat` |
+| **[Gmail](https://publisher.twin.tf/osblood/gmail/)** | your letters from Google, in `hmail` |
+| **[Telegram](https://publisher.twin.tf/osblood/telegram/)** | your chats, in `hchat` |
+| **[WhatsApp](https://publisher.twin.tf/osblood/whatsapp/)** | your chats, in `hchat` |
 
-**You cannot use these four yet.** Gmail and Telegram are written in Blood and pass their tests, and must still be tried with real accounts. WhatsApp and other mail still have to be brought over from our older service in Rust.
+**You cannot use these four yet.** The links go to their manuals, which say what there is so far. Gmail and Telegram are written in Blood and pass their tests, and must still be tried with real accounts. WhatsApp and other mail still have to be brought over from our older service in Rust.
 
 And to be honest about it: what you send through Gmail, Telegram or WhatsApp goes through those companies, as it does now. Only from Hero to Hero is there nobody in the middle.
 

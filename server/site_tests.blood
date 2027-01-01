@@ -111,18 +111,15 @@ test "the status page has every app, and stands next to Why" {
     }
 }
 
-test "every app with a manual links to it, on its card and on its page" {
+test "every app has a manual, and links to it, on its card and on its page" {
     provide { Pack } {
         let s = build()
         let cards = body_str(answer(s, ask("/apps/", [])))
-        let without: u64 = 0
         for p in all_programs() {
             let own = body_str(answer(s, ask("/apps/${p.name}/", [])))
             let href = manual_of(p)
-            if href == "" { without += 1; assert !own.contains("Read the manual"); continue }
             assert cards.contains("href=\"$href\"") && own.contains("href=\"$href\"") && own.contains("Read the manual")
         }
-        assert without == 1
         assert manual_of(program_of("hsal")) == "https://publisher.twin.tf/osblood/system-sal/"
         assert manual_of(program_of("hmail")) == "https://publisher.twin.tf/osblood/communicator/#page-3"
     }
@@ -264,11 +261,11 @@ test "every app says how to install it, and the new ones do not show their code"
             assert own.contains("sh -s -- $files") || files == ""
         }
         let site = MANUAL
-        for (name, book) in [("hmeet", "videoconf"), ("hacp", "acp"), ("haibroker", "aibroker"), ("hledger", "ledger"), ("hbuilder", "builder"), ("bloodscript", "")] {
+        for (name, book) in [("hmeet", "videoconf"), ("hacp", "acp"), ("haibroker", "aibroker"), ("hledger", "ledger"), ("hbuilder", "builder"), ("bloodscript", "bloodscript")] {
             let p = program_of(name)
             let own = body_str(answer(s, ask("/apps/$name/", [])))
             assert !own.contains("See the code") && !own.contains("github.com/osblood/${p.repo}") && !own.contains("blood_code/${p.repo}")
-            assert manual_of(p) == (if book == "" { "" } else { "$site$book/" })
+            assert manual_of(p) == "$site$book/"
         }
         assert files_of(program_of("hplanner")) == "hplanner hplanner_ui" && files_of(program_of("hledger")) == "hledger" && files_of(program_of("bloodscript")) == ""
         assert body_str(answer(s, ask("/apps/hledger/", []))).contains("not there for the Mac yet") && !body_str(answer(s, ask("/apps/hmeet/", []))).contains("not there for the Mac yet")
