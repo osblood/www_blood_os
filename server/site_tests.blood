@@ -268,6 +268,6 @@ test "every app says how to install it, and the new ones do not show their code"
             assert manual_of(p) == "$site$book/"
         }
         assert files_of(program_of("hplanner")) == "hplanner hplanner_ui" && files_of(program_of("hledger")) == "hledger" && files_of(program_of("bloodscript")) == ""
-        assert body_str(answer(s, ask("/apps/hledger/", []))).contains("not there for the Mac yet") && !body_str(answer(s, ask("/apps/hmeet/", []))).contains("not there for the Mac yet")
+        assert body_str(answer(s, ask("/apps/hledger/", []))).contains("installs it on Linux or a Mac")
     }
 }

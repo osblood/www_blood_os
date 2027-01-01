@@ -116,5 +116,5 @@ Install it with the line at the top of this page, or build it from [its repo](ht
 - **When the machine itself goes down, the last writes can be lost.** It puts them on the disk in groups of about a hundred, or ten times in a second. The Rust one does the same.
 - **The Redis door has no password.** Whoever reaches it can read and change all. It listens on your own machine only, unless you say otherwise.
 - **Not all of Redis is there:** no publish and subscribe, no `MULTI`, no scripts.
-- The files are not encrypted, and there is no window for it.
+- The files are not encrypted.
 - To pick places from the middle of a very long sorted set is slow, here and in Rust.

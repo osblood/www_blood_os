@@ -1,5 +1,5 @@
 title: Your whole company, all connected.
-line: Customers, deals, invoices, accounts, shares, pay and support. Our largest service: 13 domains and 793 methods.
+line: Customers, deals, invoices, accounts, shares, pay and support. Our largest service: 13 domains and 797 methods.
 shot: biz-overview.webp
 alt: The overview with pipeline, result and invoices of an invented company
 tech: schema,storage
@@ -15,7 +15,7 @@ biz-sales.webp | Deals in seven stages | Sales, from a first word to a signed de
 
 ## Real accounting
 
-Double entry, bank statements, matching, VAT, depreciation, year end. All sums are made in whole numbers, never with decimals that round away a cent. An invoice goes into the books by itself.
+Double entry, bank statements, matching, VAT, depreciation, year end. All sums are made in whole numbers, never with decimals that round away a cent. You press *Send and book*, and the invoice is in the books too.
 
 ```pictures
 biz-accounting.webp | Profit and loss of the invented company | Profit and loss, balance, cash flow and more.

@@ -1,5 +1,5 @@
-title: One command, and all of it is there.
-line: It installs Blood, builds the apps, starts them, and brings them up to date.
+title: One command, and your apps are there.
+line: It gets the apps, or builds them, starts them, and brings them up to date.
 shot: lab-apps.webp
 alt: The apps that are installed on a machine
 tech: one-binary,schema
@@ -13,6 +13,10 @@ hlab update             # everything to the last version
 ```
 
 It gets what is missing, builds it, and starts it. Run it again tomorrow: when nothing is new, nothing happens.
+
+No compiler? `hlab service workstation --download` gets the same apps, built already.
+
+It knows 22 apps. The newest, such as [hmusic](/apps/hmusic/), are not on its list yet: install those with the line on their own page.
 
 ```pictures
 lab-build.webp | A list of apps to build with options | Choose what to build. Whole apps take seconds to a few minutes.

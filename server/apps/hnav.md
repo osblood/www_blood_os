@@ -1,5 +1,5 @@
 title: Your whole Hero in one window.
-line: Services, files, books, a browser and your apps. There is no web view inside: every button is drawn on the graphics card.
+line: Services, files, books and your apps. There is no web view inside: every button is drawn on the graphics card.
 shot: nav-desktop.webp
 alt: The start page of the Navigator with services, books and apps
 tech: windows,schema
@@ -15,12 +15,11 @@ nav-charts.webp | Four charts in the UI studio of the Navigator | Charts in the 
 nav-ask.webp | A conversation in which the assistant made a company and a campaign | Ask AI: you see each tool that it used, and what came back.
 ```
 
-## Read the web without its scripts
+## Read and write in the same window
 
-The browser in the Navigator reads a page, takes the text and the pictures, and draws them with its own parts. Scripts of the page never run. That is not for every site. For reading it is a relief.
+All books of your Hero are in it, with search, bookmarks and the place where you stopped. You write Markdown beside the page that it makes.
 
 ```pictures
-nav-browser.webp | The start page of the browser in the Navigator | The browser, with tabs, bookmarks and history.
 nav-markdown.webp | Markdown source left and the page right | A Markdown editor: write on the left, read on the right.
 nav-dev.webp | Code, a difference and a terminal in the Navigator | Parts for code, differences, data and a terminal.
 ```
@@ -31,4 +30,4 @@ Ask AI needs no account with us. Give it a key of your own for OpenRouter and ch
 
 ## What is not there
 
-No Word or Excel inside: that is [hoffice](/apps/hoffice/), an app of its own. And a web shop will not work in this browser.
+No Word or Excel inside: that is [hoffice](/apps/hoffice/), an app of its own. And no web browser: an earlier version had one, and it is out for now.

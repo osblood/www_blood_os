@@ -35,7 +35,7 @@ pub fn all_programs() -> Vec<Program> {
         Program { name: "hchat", repo: "blood_communicator", group: WORK, what: "Messages and groups of up to 200 people, without a server that reads or keeps them.", state: "Works, but is not easy to set up yet. No files, pictures or calls yet." },
         Program { name: "hcal", repo: "blood_communicator", group: WORK, what: "Your calendar, with invitations that go straight to the Heroes of your guests.", state: "Works, but is not easy to set up yet. No reminders yet, and it repeats by day and by week only." },
         Program { name: "hcontacts", repo: "blood_communicator", group: WORK, what: "Your address book, and the door: here you decide who may write to you.", state: "Works, but is not easy to set up yet. You cannot bring in the contacts of your phone yet." },
-        Program { name: "hmeet", repo: "blood_videoconf", group: WORK, what: "Meet with sound and a shared screen, straight from machine to machine. No company holds the room.", state: "A first version. No webcam yet, and a call between two different machines is not among its tests yet.", public: false, github: false },
+        Program { name: "hmeet", repo: "blood_videoconf", group: WORK, what: "Call somebody, with sound, picture and a shared screen, straight from machine to machine. No company holds the room.", state: "A first version, for two people. The camera works on a Mac only, and we have no record yet of a call between two different machines.", public: false, github: false },
         Program { name: "hcode", repo: "blood_code", group: WORK, what: "A workbench for code: repositories, files, changes, jobs and skills.", state: "A port of hero_code, with a window." },
         Program { name: "hvoice", repo: "blood_voice", group: WORK, what: "Speech to text on your own computer. You talk, it writes, and no sound leaves the machine.", state: "Works. As many mistakes as the app in Rust that it is a port of. The microphone works on a Mac. On Linux it is built in, but not tried on a real one yet." },
         Program { name: "hfreeflow", repo: "blood_freeflow", group: WORK, what: "You make a space for one thing in your life, and put in it only what you need for that.", state: "Early. The first of its steps is under way. Asking in words comes in the second." },
@@ -51,18 +51,18 @@ pub fn all_programs() -> Vec<Program> {
         Program { name: "hproxy", repo: "blood_proxy", group: BASE, what: "The way in from the web. It gives a service a name, and lets visitors in.", state: "Twelve months of development in Rust went into it, and now it is ported to Blood. It serves this site and four others, with https. Renewing a certificate was only tried with the test service of Let's Encrypt.", note: "Twelve months of development in Rust, now in Blood." },
         Program { name: "hfoundry", repo: "blood_foundry", group: BASE, what: "Like Git, but peer to peer, and more efficient with large files. Repositories, issues and boards go from Hero to Hero, without a company in the middle.", state: "Works, and reads and writes the same repositories as the Rust one. Inviting a person was not tried yet." },
         Program { name: "hreflex", repo: "blood_reflex", group: BASE, what: "Turns a request into a checked flow, and runs it.", state: "Developed and used in Rust first, and now ported to Blood. It works on the same files.", note: "Developed in Rust first, now in Blood." },
-        Program { name: "hagent", repo: "blood_agent", group: BASE, what: "An agent with a job. What it wants to write or send waits for your yes.", state: "Early. Phases 1 to 5 of its plan work." },
+        Program { name: "hagent", repo: "blood_agent", group: BASE, what: "An agent with a job. What it wants to write or send waits for your yes.", state: "Early. All eight phases of its plan are made, and not all of it was tried." },
         Program { name: "hacp", repo: "blood_acp", group: BASE, what: "One remote control for coding agents: Claude Code, Codex, Gemini, Kimi and our own.", state: "New. It takes the same calls as the Rust one. Its tests use an agent that we made up, and the real ones come next.", public: false, github: false },
         Program { name: "haibroker", repo: "blood_aibroker", group: BASE, what: "One door to all AI models. It picks one, takes another when that is down, and knows what it cost.", state: "New. Its tests use a seller of models that we made up.", public: false, github: false },
         Program { name: "hcommunicator", repo: "blood_communicator", group: BASE, what: "The service behind mail, chat, calendar and contacts. It brings what you write to other Heroes.", state: "Works between Heroes, tried on one machine. Internet mail, Gmail, Telegram and WhatsApp are coming soon.", note: "Internet mail, Gmail, Telegram and WhatsApp are coming soon." },
-        Program { name: "hsal", repo: "blood_system_sal", group: BASE, what: "The machine itself as calls: files, programs, network, containers and git.", state: "325 of 333 methods are written, and most answers were compared with the Rust one. Some that change a machine never ran." },
+        Program { name: "hsal", repo: "blood_system_sal", group: BASE, what: "The machine itself as calls: files, programs, network, containers and git.", state: "All 333 methods are written, and most answers were compared with the Rust one. Some that change a machine never ran." },
         Program { name: "hdb", repo: "blood_db", group: BASE, what: "The memory of a Hero: values, lists, who belongs to whom, and what looks alike. It speaks Redis.", state: "All 129 methods are written, and 41,167 answers were compared with the Rust one." },
         Program { name: "hindex", repo: "blood_indexer", group: BASE, what: "Finds words in all your texts, also when you type them wrong.", state: "All three domains and the screens are there. 63,181 answers were compared with the Rust one.", note: "Twelve months of development in Rust, now in Blood.", shown: false, github: true },
         Program { name: "hembed", repo: "blood_embedder", group: BASE, what: "Turns a text into numbers, so that a search can find what you mean.", state: "All 21 methods and ten models are there, and compared with the Rust one. On Linux it needs a processor with AVX2. There is a download for a Mac too, but we measured it on Linux only.", note: "Eleven months of development in Rust, now in Blood.", shown: false, github: true },
         Program { name: "hledger", repo: "blood_ledger", group: BASE, what: "Several Heroes keep the same book, and nobody can change it afterwards. Apps run on it as on any Hero.", state: "Research: a prototype that works on four to twenty nodes. Put nothing of value on it.", shown: false, public: false, github: false },
         Program { name: "hdocs", repo: "blood_doc_generator", group: MAKE, what: "Books from folders of Markdown: HTML, EPUB, Word and PDF. It made our manual.", state: "Works." },
         Program { name: "hpub", repo: "blood_publisher", group: MAKE, what: "Finds the books in your repositories, and keeps them on the web, up to date.", state: "Works." },
-        Program { name: "hlab", repo: "blood_lab", group: MAKE, what: "Installs and builds all the rest, and brings it up to date.", state: "Works. This is where you start." },
+        Program { name: "hlab", repo: "blood_lab", group: MAKE, what: "Installs or builds 22 of our apps, starts them, and brings them up to date.", state: "Works. This is where you start." },
         Program { name: "hoschema", repo: "blood_oschema", group: MAKE, what: "Makes a service, its client and its list of methods from a schema.", state: "Works. Our services are made with it.", shown: false },
         Program { name: "hbuildmaster", repo: "blood_buildmaster", group: MAKE, what: "Takes a request for a build, keeps the log, and can try the result in a fresh container.", state: "Works.", shown: false },
         Program { name: "hbuilder", repo: "blood_builder", group: MAKE, what: "Builds and tests a repository, in a closed container when it is in Blood. Runs on Linux and on a Mac.", state: "New, and in use: it builds our own repos on four machines with Linux and one Mac.", shown: false, public: false, github: false },
@@ -92,8 +92,6 @@ pub fn files_of(p: Program) -> str {
     p.name.clone()
 }
 priv const NOT_BUILT: [str; 1] = ["bloodscript"]
-/// Built for Linux only, so far.
-priv fn on_mac(p: Program) -> bool { p.name != "hledger" }
 
 pub fn code_link(mut v: web.View<()>, p: Program, s: str, class: str) {
     if !p.public { return }
@@ -282,7 +280,7 @@ pub fn program_page(all: Vec<Article>, tech: Vec<Article>, a: Article) -> Vec<u8
                     code_link(mut v, p, "See the code", "btn")
                 }
                 if files != "" {
-                    txt(mut v, "p", "", if on_mac(p) { "This line installs it on Linux or a Mac, or brings it up to date:" } else { "This line installs it on Linux, or brings it up to date. It is not there for the Mac yet:" })
+                    txt(mut v, "p", "", "This line installs it on Linux or a Mac, or brings it up to date:")
                     command(mut v, get_line(files))
                 }
             }

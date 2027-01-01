@@ -152,7 +152,7 @@ pub fn start() -> Vec<u8> {
             v.el("ol", class: "steps") { v =>
                 step(mut v, "Read the script", "A dry run only says what it would do.",
                     "curl -sSfL \"https://forge.ourworld.tf/api/v1/repos/blood_code/blood_lab/raw/scripts/hlab_build.sh?ref=development\" -o hlab_build.sh\nless hlab_build.sh\nbash hlab_build.sh --build --dry-run --only-hlab")
-                step(mut v, "Build hlab", "hlab is the tool that gets, builds and starts all the rest. All goes in ~/hero, and Blood itself in ~/.blood.", "bash hlab_build.sh --build --only-hlab")
+                step(mut v, "Build hlab", "hlab is the tool that gets, builds and starts the other apps. All goes in ~/hero, and Blood itself in ~/.blood.", "bash hlab_build.sh --build --only-hlab")
                 step(mut v, "Build something", "Begin with the whiteboard, or see what else there is.", "~/hero/bin/hlab deployments\n~/hero/bin/hlab install hboard")
                 step(mut v, "Read on", "The manual tells how the parts fit together, how to call a service, and how to write one.", "")
             }

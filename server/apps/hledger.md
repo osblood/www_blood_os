@@ -1,5 +1,5 @@
 title: A book that nobody can change afterwards.
-line: Several Heroes keep the same book, and agree on every line before it is written. Research, and a prototype that works.
+line: A blockchain for a group that knows its members. Several Heroes keep the same book, and agree on every line before it is written. Research, and a prototype that works.
 shot: draw-ledger.svg
 alt: A call goes to a few writers drawn by lot, who agree on its place, and then every Hero has the same rows
 tech: storage,schema
@@ -9,6 +9,10 @@ tech: storage,schema
 Some things belong to several people at once. Who owns this name? Who paid whom? Which machines belong to us? Normally one of you keeps that list, or a company does, and the others have to trust it.
 
 With a ledger **everybody has the whole book**, and a line is only written when most of them agree. Nobody can change what stands in it, also not the one who wrote it.
+
+## Is it a blockchain?
+
+**Yes, one with known members.** It has blocks that are tied to each other, votes, signed calls, and contracts. Nobody can spend twice, and no single party is in charge. It has no mining, no coin of its own and no price for a call. Strangers cannot join, and that is on purpose: because you know who takes part, all of that can stay out.
 
 ## A few write, and they change
 
@@ -56,5 +60,5 @@ Spend the same money twice at two nodes, at the same moment. Change the amount o
 - The list of members is fixed at the start. Nobody can join or leave yet.
 - One call that makes an app crash makes it crash at every node. That has to be solved before any real use.
 - Everybody with a copy can read all that is in it. That is how it is meant: put no secrets in it.
-- It is ready to install for Linux only, not for the Mac yet.
+- For the Mac it is built, and not tried there yet. All our tests ran on Linux.
 - Strangers cannot join, and it has no coin of its own. It is for groups who know each other.

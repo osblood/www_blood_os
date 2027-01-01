@@ -20,7 +20,7 @@ Six and a half minutes of Dutch take it 4.5 seconds on a fast Mac.
 English, Dutch, Spanish, Italian and Portuguese in the window. Swedish, Danish, Norwegian, Icelandic and Afrikaans on the command line.
 
 ```bash
-hvoice                                             # the window
+hvoice_ui                                          # the window
 hvoice --file talk.wav --lang nl --paragraphs --names "Incubaid, Mycelium"
 ```
 

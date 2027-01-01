@@ -41,4 +41,4 @@ On a Mac it can stand alone: one file, with its own key and its own place in [ou
 
 It takes the same calls as the builder in Rust, and has been building our own repositories since the last days of 2026: in the first hours of the new year about thirty of them. Four machines with Linux and one Mac do that now. The other machines of our farm still run the one in Rust.
 
-Builds for ARM are written, but not tried on real repositories.
+Builds for Linux on ARM are written, but not tried on real repositories.

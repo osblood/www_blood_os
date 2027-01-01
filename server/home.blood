@@ -115,9 +115,9 @@ pub fn home(all: Vec<Post>, ideas: Vec<Article>) -> Vec<u8> {
                 picture(mut v, Picture { file: "office-sheet.webp", alt: "Blood Office with a household budget in a sheet and a chart beside it", line: "hoffice: a real Excel file." })
                 picture(mut v, Picture { file: "photo-editor.webp", alt: "Blood Photo non-destructive raster photo editor with layers and adjustments", line: "hphoto: non-destructive raster photo editing on the GPU." })
                 picture(mut v, Picture { file: "vector-poster.webp", alt: "Blood Vector studio with paths, shapes, and poster typography", line: "hvector: vector graphics and poster design." })
-                picture(mut v, Picture { file: "cad-flange.webp", alt: "Blood CAD parametric 3D mechanical flange model with feature tree", line: "hcad: parametric 3D CAD with a live feature tree." })
+                picture(mut v, Picture { file: "cad-flange.webp", alt: "A ring with six bolts in Blood CAD, and the list of its steps", line: "hcad: 3D parts, kept as a list of steps." })
                 picture(mut v, Picture { file: "music-studio.webp", alt: "Blood Music studio with tracks, score, and audio generation", line: "hmusic: compose tracks, scores, and generated audio." })
-                picture(mut v, Picture { file: "film-color.webp", alt: "Blood Film timeline and color grading scopes", line: "hfilm: native video timeline and color grading." })
+                picture(mut v, Picture { file: "film-color.webp", alt: "Blood Film timeline and color grading scopes", line: "hfilm: a timeline and colours, for stills and sound." })
             }
             v.div(class: "acts below") { v => to(mut v, "/start/", "btn main", "Run Blood OS"); to(mut v, "/apps/", "btn", "All forty-one apps")
             }

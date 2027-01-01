@@ -6,7 +6,7 @@ tech: schema,windows
 ---
 ## More than sticky notes
 
-Notes, shapes, drawings, text, pictures and web pages. And whole tools as one item: a **kanban board** where you drag cards, a **mind map** that grows with you, a **calendar** with your dates. Connect anything with anything.
+Notes, shapes, drawings, text and documents. And whole tools as one item: a **kanban board** where you drag cards, a **mind map** that grows with you, a **calendar** with your dates. Connect anything with anything.
 
 ```pictures
 board-home.webp | The first page with templates and five boards | Start empty, or with a template. The small pictures are the boards themselves.
@@ -14,7 +14,7 @@ board-home.webp | The first page with templates and five boards | Start empty, o
 
 ## Made for more than one person
 
-- **You see who is there** and where they look. You can present frame by frame, and they follow.
+- **You see who is there** and where they look. You can show the board frame by frame, as slides in your window.
 - **Two people can move two cards** in the same kanban board. Nobody writes over the other.
 - **One step is one step.** Paste forty things, and undo takes back the forty. Nobody ever sees half of it.
 - Comments, votes, reactions, a timer, and versions to go back to.
@@ -26,3 +26,8 @@ Each step gives the board its next number. A window that lost its connection ask
 ## Agents can draw too
 
 The board in the picture above was not drawn by hand. A short script made it, with one call. An agent can do the same with your meeting notes.
+
+## What is not there
+
+- Pictures do not show yet. The board keeps the address, and you see an empty frame.
+- The window makes a link to share, but has no field to open one.

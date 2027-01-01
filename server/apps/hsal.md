@@ -14,7 +14,7 @@ What takes long does not keep you waiting. You get a number at once, and can ask
 
 ## Compared, answer by answer
 
-It has the contract of our Rust service: 333 methods, and 325 of them are written. We sent the same requests to both. Of 1,258 cases none differed, apart from a list of differences that we know and name. Git alone was 720 of them.
+It has the contract of our Rust service: 333 methods, and all of them are written. We sent the same requests to both. Of 1,265 cases none differed, apart from a list of differences that we know and name. Git alone was 720 of them.
 
 ```chart
 title: Milliseconds for a piece of work. Lower is better.
@@ -29,6 +29,7 @@ So it is not faster in everything. For most small calls you will notice nothing.
 
 ## What does not work yet
 
-- **Eight methods are not written.** Four build things with our Rust library, four replace services that run. They say so when you call them.
-- **Some were never really run:** making and deleting accounts, installing packages, snapshots of a disk, and work on another machine. We did not want to try those on the machine where we made it. The commands that they would give are tested.
+- **Some were never really run:** work on another machine, packages on anything but Ubuntu, and limits on the use of a disk, among others. The commands that they would give are tested.
+- **Some ran only in containers:** making and deleting accounts, and installing packages. We did not want to try those on the machine where we made it.
+- **To build a Rust repo it calls our Rust tool `lab`.** Without that on your machine, it says so.
 - On a Mac, containers were not tried.

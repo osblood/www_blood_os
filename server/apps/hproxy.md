@@ -21,6 +21,8 @@ Visitors can write anything in a request. "I am the owner", for instance. The pr
 
 A door to a name that is public must say which services it gives. Another door cannot even be stored.
 
+There is one way in for yourself: a door with a password, such as for your own Navigator. Who has that password may do all that your Hero may, so take a long one.
+
 ## One loop for 8,192 visitors
 
 One thread reads, decides and passes on, for everybody at the same time. A visitor with a slow phone does not hold up others, and does not fill the memory.

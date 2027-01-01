@@ -8,16 +8,15 @@ tech: windows,router
 
 You are repairing a house. You need the to-do list, the bills and the people who do the work. You do not need forty apps.
 
-In `hfreeflow` you make a space for the house and put those three in it. They come from the services that you have already: a list from the planner, bills from the books. Each is a small part of an app, and not the whole.
+In `hfreeflow` you make a space for the house and put those three in it. They come from the services that you have already: the planner open at your list, the books open at your bills.
 
 ```pictures
 free-space.webp | The screen to make a new space, with a name, a description and the services it works with | You say what it is about, and what it may use.
-free-add.webp | A choice of a board, a to-do list and bills to add to a space | Then you add what you need, as a card, a row or a page.
 ```
 
 ## It remembers
 
-Each thing that you do is a step. You can go back and forward, and send somebody a link to one step. All of it is kept on your Hero and not in the window, so another computer of yours can go on where you were.
+Each thing that you do is a step. You can go back and forward, and copy a link to one step, for another computer of yours. All of it is kept on your Hero and not in the window, so another computer of yours can go on where you were.
 
 ## How far it is
 
@@ -28,4 +27,4 @@ We build it in four steps, and somebody uses each one before we begin the next.
 3. **Together.** You let others in.
 4. **Further.** Things of several Heroes in one space, and your voice.
 
-So today you cannot ask it anything yet. The service and the window are there, and the list of what must be true before step 1 is done is still open.
+So today you cannot ask it anything yet. And what you put in a space is still the whole page of an app. Small parts, such as a card with only your bills, come when the services offer them. The service and the window are there, and the list of what must be true before step 1 is done is still open.

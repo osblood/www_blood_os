@@ -20,7 +20,7 @@ code-today.webp | Open work and the last commits in four repositories | Today: o
 - **Skills and contexts** for coding agents: what they should know, found by a few words.
 - **A network drive.** A repository or a scratchpad can be opened as a folder by any app that knows WebDAV.
 
-Repositories in Git and repositories in [Foundry](/apps/hfoundry/) stand side by side, and work the same.
+Repositories in Git and repositories in [Foundry](/apps/hfoundry/) stand side by side, and you open and edit both in the same way. Comparing and searching is for Git only.
 
 ## How far it is
 

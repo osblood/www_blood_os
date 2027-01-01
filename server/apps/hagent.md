@@ -28,4 +28,8 @@ A change to code comes with proof: a test that failed before and passes now, on 
 
 ## How far it is
 
-Early. Phases 1 to 5 of its plan work: reading, writing, coding beside you, work that comes back every week, and solving an issue alone up to the question whether it may be published.
+Early. All eight phases of its plan are made, and not all of it was tried.
+
+- **Works:** reading, writing after your yes, coding beside you, work that comes back every week, and solving an issue alone up to the question whether it may be published. It keeps notes, and its work is checked before you see it.
+- **Made, not tried:** a pull request on a real Forge, a mail to a real person, and learning from the mail of a real person. So no employee works without asking yet.
+- **Not made:** trying out a new version of a coder on examples.
