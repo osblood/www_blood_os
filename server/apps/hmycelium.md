@@ -64,7 +64,7 @@ row: the slowest 1% | 1532 | 3112
 
 "Far away" is made on the same machine: 20 ms there and back, and one packet in a thousand gets lost. There the link sets the limit, and the lead is small. **The slowest 1% of the answers under load is then worse than in Rust: 246 ms against 98.**
 
-Read this with care. The machine was busy, and between runs the numbers differ by a factor of two. The order stayed the same. We do not know why the Rust app needs so much processor time here; it may do better elsewhere. With real network cards we have not measured. [All numbers, and how they were made](https://github.com/osblood/blood_mycelium/blob/development/docs/blood_mycelium_manual/09_measured.md).
+Read this with care. The machine was busy, and between runs the numbers differ by a factor of two. The order stayed the same. We do not know why the Rust app needs so much processor time here; it may do better elsewhere. With real network cards we have not measured. [All numbers, and how they were made](https://publisher.twin.tf/osblood/mycelium/).
 
 ## Over QUIC, when the line is bad
 
