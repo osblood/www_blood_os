@@ -10,7 +10,7 @@ Most music from AI is one closed file. `hmusic` also gives you the score. Move a
 
 ```pictures
 music-studio.webp | Notes on a grid, and a mixer with vocals, drums, bass and harmony | The notes, and four tracks to mix.
-music-spin.webp | A record with buttons for style, instrument and mood | Or let it go on, one song after the other.
+music-spin.webp | A record with buttons for style, instrument and mood | It plays a song while the record turns.
 ```
 
 You get the song as FLAC or WAV, the four tracks apart, MIDI for another app, and sheet music to print. There are 200 examples to begin with.

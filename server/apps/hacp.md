@@ -25,9 +25,10 @@ One more is a small text file. For each it says whether it is ready, has to be i
 ```bash
 hacp agents                               # which there are, and whether they are ready
 hacp new claude ~/hero/code/my_app        # open a session in this folder
-hacp prompt 0001 "add a test for dates"
-hacp show 0001                            # what it did
-hacp allow 0001 7 allow_once                   # it asked, and you say yes
+S=...                                     # the name of the session, which `new` gives
+hacp prompt $S "add a test for dates"
+hacp transcript $S                        # what it did
+hacp approve $S 7 allow_once              # it asked, and you say yes
 ```
 
 ## It asks you, and waits
@@ -37,7 +38,7 @@ When an agent wants to do something that needs a yes, the session stops and says
 You can say beforehand what is always fine: this tool, or this tool only for this folder. Such a rule holds for the tool that you meant. Another one that calls itself the same does not get through.
 
 - **Files that it asks us for stay inside the folder** of the session. Also a link that points outside does not help.
-- **Your keys are taken out** of what it writes down. They come from the encrypted secrets of [the router](/apps/hrouter/).
+- **Your keys are taken out** of the errors that it writes down. They come from the encrypted secrets of [the router](/apps/hrouter/).
 - **An agent starts its own commands itself**, with your rights. That we cannot see. Who wants a closed room for that looks at [hagent](/apps/hagent/).
 
 ## It stays when you go

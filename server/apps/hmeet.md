@@ -17,7 +17,7 @@ You never type an address of a machine. There are three ways to reach somebody, 
 | You have | What it is |
 |---|---|
 | **a contact** | press Call, and it rings there |
-| **a name** | such as `@elena.hero`, or a link to a room |
+| **a name** | such as `@elena.hero`, for who is in your contacts |
 | **the key itself** | it stays the same wherever that person goes |
 
 A contact that you did not check yet says so. Compare the short form of the key once, for instance over the phone, and it is marked as checked.
@@ -28,8 +28,8 @@ On the same network two copies find each other by themselves.
 
 - **All faces, one speaker, or a screen.** You switch on top.
 - **Share your screen**, as the system itself gives it. No part of a browser is in between.
-- **A waiting room**, and a lock on the door.
-- **Chat, votes and raised hands.**
+- **A lock on the door** of the room.
+- **Chat, votes and raised hands** are in the window already, but the other does not see them yet.
 
 ```pictures
 meet-network.webp | The meeting with a panel that shows the links to the others and the state of the sound | The panel of the network. It shows how your packets go, and lets you try out a bad line.
@@ -45,7 +45,7 @@ What arrives too late is thrown away. So you hear what is said now, and not what
 
 **This is a first version of 1 January 2027.** The people in the pictures are drawn, and the meeting is made up.
 
-What its tests show: two copies on one machine join, chat, talk and share a screen, over the real network code. The echo is taken out of a made-up sound.
+What its tests show: two copies on one machine ring, talk and share a screen, over the real network code. The echo is taken out of a made-up sound.
 
 What is not there yet, or was not tried:
 
@@ -53,4 +53,5 @@ What is not there yet, or was not tried:
 - **A call between two different machines** is not among its tests yet.
 - **The sound is packed in a simple way**, which takes more of your line than it should.
 - **It has its own piece of network inside.** It should use [our network](/tech/network/) as the other apps do, and that is being prepared.
-- Nobody from outside has looked at the encryption.
+- **Two people at most**, for now.
+- **The encryption is not good enough for secrets yet**, and nobody from outside has looked at it.
