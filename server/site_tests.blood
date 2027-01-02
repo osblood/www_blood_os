@@ -261,7 +261,7 @@ test "every app says how to install it, and the new ones do not show their code"
             assert own.contains("sh -s -- $files") || files == ""
         }
         let site = MANUAL
-        for (name, book) in [("hmeet", "videoconf"), ("hacp", "acp"), ("haibroker", "aibroker"), ("hledger", "ledger"), ("hbuilder", "builder"), ("bloodscript", "bloodscript")] {
+        for (name, book) in [("hmeet", "meet"), ("hacp", "acp"), ("haibroker", "aibroker"), ("hledger", "ledger"), ("hbuilder", "builder"), ("bloodscript", "bloodscript")] {
             let p = program_of(name)
             let own = body_str(answer(s, ask("/apps/$name/", [])))
             assert !own.contains("See the code") && !own.contains("github.com/osblood/${p.repo}") && !own.contains("blood_code/${p.repo}")
